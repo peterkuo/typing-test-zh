@@ -2,7 +2,7 @@
 
 [所有 App](https://peterkuo.github.io/webApps/)
 
-網站初次快取後，只有在 **？ → 檢查更新並安裝** 才會下載新版。下次開啟時生效，測驗不會中斷。另存的 HTML 不會自行更新。
+瀏覽器每次開啟或重載都會自動查版，有新版才更新。主畫面安裝版使用獨立快取，只有在 **？ → 檢查更新並安裝** 才會下載新版。下次開啟時生效，測驗不會中斷。另存的 HTML 不會自行更新。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 

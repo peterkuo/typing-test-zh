@@ -1666,9 +1666,9 @@ applyUiPrefs();generateAutoDoc();reset();renderDocs();renderHistory();renderWeak
 <script>
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v002';
+  const APP_VERSION = 'v003';
   const labels = {
-  "zh-TW": ["使用說明", "檢查更新並安裝", "檢查中…", "已是最新版。", "新版已下載，下次開啟時生效。", "更新失敗，請確認連線後再試。"]
+  "zh-TW": ["使用說明","檢查更新並安裝","檢查中…","已是最新版。","新版已下載，下次開啟時生效。","更新失敗，請確認連線後再試。","瀏覽器每次開啟都會自動查版，有新版就更新。","安裝版保留目前版本。按上方按鈕才會檢查並安裝新版。","離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。"]
 };
   const el = id => document.getElementById(id);
   const help = el('appHelp');
@@ -1680,13 +1680,15 @@ applyUiPrefs();generateAutoDoc();reset();renderDocs();renderHistory();renderWeak
     return labels[code] || labels[code.split('-')[0]] ||
       (/^zh/i.test(code) ? labels[/Hans|CN/i.test(code) ? 'zh-CN' : 'zh-TW'] : labels.en);
   }
+  const installedMode = navigator.standalone === true ||
+  (typeof matchMedia === 'function' && matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches);
   let message;
   function render() {
     const t = text();
     help.setAttribute('aria-label', t[0]);
     el('appVersion').textContent = APP_VERSION;
     button.textContent = t[1];
-    status.textContent = t[message] || '';
+    status.textContent = t[message] || (location.protocol === 'file:' ? t[8] : installedMode ? t[7] : t[6]);
   }
   render();
   help.onclick = () => { render(); el('appGuide').showModal(); };
@@ -1694,7 +1696,12 @@ applyUiPrefs();generateAutoDoc();reset();renderDocs();renderHistory();renderWeak
   if (location.protocol === 'file:' || !('serviceWorker' in navigator)) return;
   const workers = navigator.serviceWorker;
   workers.register('./sw.js', {updateViaCache:'none'}).catch(() => { message = 5; render(); });
-  button.hidden = false;
+  // On a first, uncontrolled visit the network has already supplied this page.
+  if (!workers.controller) {
+    workers.ready.then(reg => reg.active.postMessage(installedMode ? 'prime-installed' : 'prime-browser'))
+      .catch(()=>{});
+  }
+  button.hidden = !installedMode;
   button.onclick = async () => {
     if (button.disabled) return;
     button.disabled = true;
