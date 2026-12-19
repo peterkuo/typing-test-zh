@@ -1,7 +1,15 @@
 // Browser worker checks must never change the user's installed app release.
 const prefix = 'webapp:' + self.registration.scope + ':';
 const installed = prefix + 'manual';
-const files = ['./', './index.html'];
+const files = [
+  './', './index.html', './manifest.webmanifest',
+  './manifest-zh-TW.webmanifest', './manifest-zh-CN.webmanifest', './manifest-ja.webmanifest',
+  './manifest-ko.webmanifest', './manifest-es.webmanifest', './manifest-pt.webmanifest',
+  './manifest-fr.webmanifest', './manifest-de.webmanifest', './manifest-it.webmanifest',
+  './manifest-ru.webmanifest', './manifest-tr.webmanifest', './manifest-ar.webmanifest',
+  './manifest-hi.webmanifest', './manifest-bn.webmanifest', './manifest-id.webmanifest',
+  './manifest-vi.webmanifest', './manifest-th.webmanifest',
+];
 
 async function versionOf(response) {
   if (!response?.ok) throw Error('Missing version');

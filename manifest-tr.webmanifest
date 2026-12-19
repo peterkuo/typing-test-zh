@@ -1,0 +1,9 @@
+{
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "name": "Çince yazma testi",
+  "short_name": "Çince yazma testi",
+  "lang": "tr",
+  "dir": "ltr"
+}

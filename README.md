@@ -33,3 +33,7 @@
 ## 授權
 
 本專案採用 [MIT License](./LICENSE) 釋出，自由使用、修改與再散布皆歡迎。
+
+## Home Screen names
+
+The test remains in Traditional Chinese. The suggested Home Screen name uses the lang query parameter, then the browser’s preferred language, with English as fallback. After editing `homeNames` in `index.html` or the base manifest, run `node tools/home.mjs` to refresh the 18 static manifests. Keep both HTML copies identical.

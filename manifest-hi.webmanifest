@@ -1,0 +1,9 @@
+{
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "name": "चीनी टाइपिंग",
+  "short_name": "चीनी टाइपिंग",
+  "lang": "hi",
+  "dir": "ltr"
+}

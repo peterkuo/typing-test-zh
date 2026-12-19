@@ -1,0 +1,9 @@
+{
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "name": "Escritura en chino",
+  "short_name": "Escritura en chino",
+  "lang": "es",
+  "dir": "ltr"
+}

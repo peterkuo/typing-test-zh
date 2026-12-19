@@ -1,0 +1,9 @@
+{
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "name": "ทดสอบพิมพ์ภาษาจีน",
+  "short_name": "ทดสอบพิมพ์ภาษาจีน",
+  "lang": "th",
+  "dir": "ltr"
+}

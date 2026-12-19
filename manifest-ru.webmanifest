@@ -1,0 +1,9 @@
+{
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "name": "Печать на китайском",
+  "short_name": "Печать на китайском",
+  "lang": "ru",
+  "dir": "ltr"
+}

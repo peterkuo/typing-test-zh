@@ -1,0 +1,9 @@
+{
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "name": "চীনা টাইপিং",
+  "short_name": "চীনা টাইপিং",
+  "lang": "bn",
+  "dir": "ltr"
+}

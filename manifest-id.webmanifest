@@ -1,0 +1,9 @@
+{
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "name": "Tes ketik Mandarin",
+  "short_name": "Tes ketik Mandarin",
+  "lang": "id",
+  "dir": "ltr"
+}

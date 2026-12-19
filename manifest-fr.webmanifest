@@ -1,0 +1,9 @@
+{
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "name": "Saisie en chinois",
+  "short_name": "Saisie en chinois",
+  "lang": "fr",
+  "dir": "ltr"
+}

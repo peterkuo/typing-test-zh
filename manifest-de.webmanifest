@@ -1,0 +1,9 @@
+{
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "name": "Tipptest Chinesisch",
+  "short_name": "Tipptest Chinesisch",
+  "lang": "de",
+  "dir": "ltr"
+}

@@ -1,0 +1,9 @@
+{
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "name": "중국어 타자 시험",
+  "short_name": "중국어 타자 시험",
+  "lang": "ko",
+  "dir": "ltr"
+}

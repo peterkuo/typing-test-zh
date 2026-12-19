@@ -1,0 +1,9 @@
+{
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "name": "中文打字测速",
+  "short_name": "中文打字测速",
+  "lang": "zh-CN",
+  "dir": "ltr"
+}

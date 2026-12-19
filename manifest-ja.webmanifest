@@ -1,0 +1,9 @@
+{
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "name": "中国語入力テスト",
+  "short_name": "中国語入力テスト",
+  "lang": "ja",
+  "dir": "ltr"
+}
