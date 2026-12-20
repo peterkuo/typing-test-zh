@@ -1712,9 +1712,9 @@ applyUiPrefs();generateAutoDoc();reset();renderDocs();renderHistory();renderWeak
 <script>
 // Keep the current session intact. New files take effect on the next launch.
 (() => {
-  const APP_VERSION = 'v006';
+  const APP_VERSION = 'v007';
   const labels = {
-  "zh-TW": ["使用說明","檢查更新並安裝","檢查中…","已是最新版。","新版已下載，下次開啟時生效。","更新失敗，請確認連線後再試。","瀏覽器每次開啟都會自動查版，有新版就更新。","安裝版保留目前版本。按上方按鈕才會檢查並安裝新版。","離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。"]
+  "zh-TW": ["使用說明","檢查更新並安裝","檢查中…","已是最新版。","新版已下載，下次開啟時生效。","更新失敗，請確認連線後再試。","連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。","主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。","離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。"]
 };
   const el = id => document.getElementById(id);
   const help = el('appHelp');
@@ -1734,7 +1734,7 @@ applyUiPrefs();generateAutoDoc();reset();renderDocs();renderHistory();renderWeak
     help.setAttribute('aria-label', t[0]);
     el('appVersion').textContent = APP_VERSION;
     button.textContent = t[1];
-    status.textContent = t[message] || (location.protocol === 'file:' ? t[8] : installedMode ? t[7] : t[6]);
+    status.textContent = t[message] || (location.protocol === 'file:' ? t[8] : installedMode && "serviceWorker" in navigator ? t[7] : t[6]);
   }
   render();
   help.onclick = () => { render(); el('appGuide').showModal(); };
