@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>字速練習室｜中打測速（防背題版）</title>
+  <meta name="apple-mobile-web-app-title" content="中文打字測速">
+  <meta name="application-name" content="中文打字測速">
+
+  <script>
+  (() => {
+    // The Chinese test has no language switch. Only the install name is localized.
+    const homeNames = {
+      "en": "Chinese typing test",
+      "zh-TW": "中文打字測速",
+      "zh-CN": "中文打字测速",
+      "ja": "中国語入力テスト",
+      "ko": "중국어 타자 시험",
+      "es": "Escritura en chino",
+      "pt": "Digitação em chinês",
+      "fr": "Saisie en chinois",
+      "de": "Tipptest Chinesisch",
+      "it": "Scrittura in cinese",
+      "ru": "Печать на китайском",
+      "tr": "Çince yazma testi",
+      "ar": "الكتابة بالصينية",
+      "hi": "चीनी टाइपिंग",
+      "bn": "চীনা টাইপিং",
+      "id": "Tes ketik Mandarin",
+      "vi": "Gõ tiếng Trung",
+      "th": "ทดสอบพิมพ์ภาษาจีน"
+    };
+
+    function updateInstallName(code) {
+      const name = homeNames[code];
+      document.title = name;
+      for (const meta of document.querySelectorAll('meta[name="apple-mobile-web-app-title"],meta[name="application-name"]')) {
+        meta.content = name;
+      }
+      const link = document.getElementById('installManifest');
+      if (!link || location.protocol === 'file:') return;
+      const url = code === 'en' ? './manifest.webmanifest' : './manifest-' + code + '.webmanifest';
+      if (link.getAttribute('href') !== url) link.setAttribute('href', url);
+    }
+
+    function matchLanguage(tag) {
+      if (!tag) return;
+      const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
+      if (base === 'zh') {
+        if (parts.includes('hant')) return 'zh-TW';
+        if (parts.includes('hans')) return 'zh-CN';
+        return parts.some(part => ['tw', 'hk', 'mo'].includes(part)) ? 'zh-TW' : 'zh-CN';
+      }
+      if (Object.hasOwn(homeNames, base)) return base;
+    }
+
+    const chosen = matchLanguage(new URLSearchParams(location.search).get('lang'));
+    updateInstallName(chosen || matchLanguage(navigator.languages?.[0] || navigator.language) || 'en');
+  })();
+  </script>
+<style>
+:root{--ink:#182d35;--muted:#61767c;--green:#146d59;--line:#dce5df;--paper:#fffefb;--bg:#f1f4ef;--red:#a53035}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:10px 16px;background:white;color:var(--ink);font-weight:600}button:hover:not(:disabled){border-color:var(--green);background:#eef7f2}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--green);color:#fff;border-color:var(--green)}button.primary:hover:not(:disabled){background:#105746}button:focus-visible,a:focus-visible{outline:3px solid #81c6b5;outline-offset:3px}textarea:focus,select:focus,input:focus{outline:2px solid #75b8a5;outline-offset:1px}header{background:var(--ink);color:white;padding:30px max(24px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px}.eyebrow{font-size:12px;letter-spacing:3px;color:#9fd7bd;margin-bottom:8px}h1{font-size:27px;letter-spacing:2px;margin:0;font-weight:650}header p{color:#c5d3d4;font-size:14px;margin:9px 0 0}.header-tag{border:1px solid #58716e;padding:9px 15px;border-radius:30px;white-space:nowrap;font-size:13px;color:#d9ede4}main{max-width:1228px;padding:26px 24px 50px;margin:auto}.top{display:grid;grid-template-columns:1fr 330px;gap:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:23px;box-shadow:0 3px 12px #17352604}h2{font-size:17px;margin:0 0 15px}.step{display:inline-grid;place-items:center;width:25px;height:25px;background:#e6efe6;color:var(--green);border-radius:7px;font-size:12px;margin-right:8px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row.between{justify-content:space-between}select{background:white;border:1px solid #ccd9d2;padding:11px;border-radius:8px;min-width:0;max-width:100%}.document-picker{width:100%;margin-bottom:12px}.small{font-size:13px;color:var(--muted);line-height:1.7}.subtle{font-size:12px;color:var(--muted)}.controls{margin-top:13px;border-top:1px solid var(--line);padding-top:14px}.controls label{font-size:13px;display:inline-flex;align-items:center;gap:5px}input[type=checkbox]{accent-color:var(--green);width:16px;height:16px}.timer{text-align:center;display:flex;flex-direction:column;justify-content:center}.clock{font-size:62px;letter-spacing:2px;line-height:1.1;font-variant-numeric:tabular-nums;font-weight:650;margin:10px 0}.clock.urgent{color:var(--red)}.timer .row{justify-content:center}.timer-note{min-height:21px;margin:12px 0 0;font-size:13px;color:var(--muted)}progress{width:100%;height:5px;accent-color:var(--green);margin-bottom:17px}.workspace{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.workspace .card{min-width:0}.reading{height:330px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:21px;line-height:1.95;letter-spacing:1px;padding:16px 18px;background:#f5f7f1;border:1px solid #e3e9df;border-radius:10px;user-select:none}.typing{display:block;width:100%;height:330px;resize:vertical;padding:16px 18px;border:1px solid #cddbd3;border-radius:10px;color:var(--ink);background:#fff;font-size:21px;line-height:1.95;letter-spacing:1px}.typing:disabled{background:#f7f8f5}.workspace h2{margin:0}.workspace .row{margin-bottom:15px}.hint{margin:12px 0 0;min-height:22px}.status{margin-top:16px;font-size:14px;padding:12px 16px;background:#e4eee7;border-radius:9px;color:#365c4e}.results{margin-top:18px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}.stat{background:#f1f5ef;border-radius:11px;padding:18px}.stat b{font-size:34px;display:block;margin:7px 0;color:var(--green);font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--muted)}.counts{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;margin:18px 0}.diff{font-size:20px;line-height:2.05;letter-spacing:1px;overflow-wrap:anywhere;background:#fafbf8;border:1px solid var(--line);border-radius:9px;padding:16px;max-height:380px;overflow:auto}.diff .ok{color:#176241}.diff .sub{color:#a32c32;background:#fce5e4;border-bottom:2px solid #c36c66}.diff .ins{color:#815408;background:#fff0ce;border-bottom:2px solid #bd983b}.diff .del{color:#6b50a1;background:#eee6fd;border-bottom:2px dashed #9373c2}.diff .tail{color:#879393}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;margin:15px 0}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.details{margin-top:20px;color:var(--muted);font-size:13px;line-height:1.9}.details summary{cursor:pointer;color:var(--ink);font-weight:600}.details p{margin:10px 0}.details ul{padding-left:22px}.history{margin-top:18px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}td,th{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}dialog{width:min(650px,calc(100% - 30px));border:1px solid var(--line);border-radius:16px;padding:26px;color:var(--ink)}dialog::backdrop{background:#152f3577}dialog label{display:block;font-size:14px;margin:12px 0 7px}dialog input,dialog textarea{width:100%;padding:11px;border:1px solid #cddbd3;border-radius:8px}dialog textarea{height:260px;resize:vertical}dialog .row{margin-top:18px;justify-content:flex-end}.hidden,[hidden]{display:none!important}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}.pill{font-size:12px;background:#edf2ed;color:#557266;padding:5px 9px;border-radius:20px}.danger{color:var(--red)}@media(max-width:780px){.top,.workspace{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}main{padding:18px 14px}header{padding:23px 18px}.header-tag{display:none}.card{padding:18px}.reading,.typing{height:260px}.clock{font-size:52px}.timer{padding:18px}.stat b{font-size:29px}}@media print{header, .top,.workspace,footer,.history,.details,button{display:none!important}.results{display:block!important}body{background:white}.card{border:0;box-shadow:none}.diff{max-height:none}.stats{grid-template-columns:repeat(4,1fr)}}
+
+/* Shared text geometry: same font, border, padding, wrapping and scrollbar gutter. */
+:root{--type-size:21px;--type-line:40px;--field-height:360px}
+.workspace{align-items:start}.workspace .card{min-width:0}.text-surface{font-family:ui-monospace,"SFMono-Regular",Consolas,"Noto Sans Mono CJK TC","Microsoft JhengHei",monospace;font-size:var(--type-size);font-weight:400;font-style:normal;line-height:var(--type-line);letter-spacing:0;word-spacing:0;text-align:left;text-indent:0;text-transform:none;white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere;line-break:anywhere;tab-size:4;font-variant-ligatures:none;box-sizing:border-box;width:100%;padding:16px 18px;border:1px solid #cddbd3;border-radius:10px;overflow-y:scroll;overflow-x:hidden;scrollbar-gutter:stable;scrollbar-width:auto;scroll-behavior:auto}
+.reading.text-surface{height:var(--field-height);background:#f5f7f1;margin:0}.typing-stack{position:relative;height:var(--field-height);background:#fff;border-radius:10px;isolation:isolate}.typing-stack:has(textarea:disabled){background:#f7f8f5}.typing.text-surface,.input-mirror{position:absolute;inset:0;height:100%;margin:0;resize:none}.typing.text-surface{z-index:2;background:transparent;color:var(--ink);caret-color:#102f26;appearance:none;-webkit-appearance:none}.typing.text-surface:disabled{background:transparent;color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1}.input-mirror{z-index:1;pointer-events:none;color:transparent;background:transparent;scrollbar-color:transparent transparent;border-color:transparent}.input-mirror::-webkit-scrollbar-thumb,.input-mirror::-webkit-scrollbar-track{background:transparent}.input-mirror span{color:transparent}.input-mirror .input-sub{background:#ffd9d9;text-decoration:underline wavy #ba373b;text-decoration-skip-ink:none;text-underline-offset:4px}.input-mirror .input-ins{background:#ffe6ad;text-decoration:underline wavy #986500;text-decoration-skip-ink:none;text-underline-offset:4px}.input-mirror .missing-before{box-shadow:inset 2px 0 #8c55bd}.input-mirror .missing-end{display:inline;position:relative}.input-mirror .missing-end::after{content:"";position:absolute;left:0;top:0;height:1.15em;border-left:2px solid #8c55bd}.ref-char{border-radius:2px}.ref-char.read-ok{color:#40705c;background:#e8f0e6}.ref-char.read-sub{background:#ffd9d9;color:#91343a}.ref-char.read-del{background:#eee0fa;color:#76449a;text-decoration:underline dotted #8c55bd;text-underline-offset:4px}.ref-char.target-current{outline:2px solid #2b8968;outline-offset:-1px;background:#d8edce;color:#143e2c}.follow-label{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);white-space:nowrap}.field-heading{min-height:30px}.workspace .field-heading{gap:7px}.source-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.typing-legend{display:flex;gap:12px;flex-wrap:wrap;line-height:1.6;margin-top:10px;font-size:12px;color:var(--muted)}.typing-legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}.typing-legend .wrong::before{background:#f0a8a8}.typing-legend .extra::before{background:#e8c277}.typing-legend .missing::before{background:#bb91dd}.live-bar{position:static;display:grid;grid-template-columns:1.18fr 1fr 1fr 1fr;gap:0;padding:13px 8px;margin-bottom:18px;border:1px solid #cfddd3;border-radius:14px;background:var(--paper);box-shadow:0 3px 12px #1735260a}.live-item{padding:0 18px;border-left:1px solid #dfe8df;min-width:0}.live-item:first-child{border-left:0}.live-item .live-label{display:block;font-size:12px;color:#60766b;white-space:nowrap}.live-value{font-size:29px;line-height:1.35;color:#17654f;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.live-unit{font-size:11px;color:#6a7b72;font-weight:400;margin-left:5px}.live-state{font-size:11px;font-weight:500;color:#698375;margin-left:9px}.live-value.urgent{color:#a53035}.results{scroll-margin-top:18px}.top{scroll-margin-top:18px}#typingHint{min-height:44px}.layout-info{margin-top:10px}.live-pending{opacity:.68}
+@media(max-width:780px){:root{--field-height:300px}.live-bar{padding:10px 0;margin-bottom:14px}.live-item{padding:0 9px}.live-value{font-size:20px}.live-state{display:none}.live-unit{display:block;margin:0;font-size:10px}.live-item .live-label{font-size:11px}.workspace{grid-template-columns:minmax(0,1fr)}.text-surface{padding:14px 12px}.results{scroll-margin-top:18px}}@media(max-width:380px){.live-item{padding:0 6px}.live-value{font-size:18px}.field-heading h2{font-size:15px}}@media print{.live-bar{display:none!important}}
+.mode-tabs{display:inline-flex;background:#edf2ed;padding:3px;border-radius:10px;gap:3px}.mode-tab{border:0;background:transparent;padding:6px 12px;border-radius:7px;font-size:13px;color:var(--muted);font-weight:600}.mode-tab:hover:not(:disabled){background:#e2ebe4;color:var(--ink)}.mode-tab.active{background:#fff;color:var(--green);box-shadow:0 1px 4px #17352614}.gen-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gen-field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}.gen-field select{width:100%;padding:9px 10px;font-size:13px;color:var(--ink)}.check-inline{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);cursor:pointer}.empty-custom{padding:14px;border:1px dashed #c8d8ce;border-radius:9px;background:#f7faf6;font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.6}@media(max-width:780px){.gen-grid{grid-template-columns:1fr}}
+.duration-picker{display:flex;justify-content:center;gap:6px;margin:2px 0 8px;flex-wrap:wrap}.dur-btn{padding:6px 12px;font-size:13px;border-radius:8px;border:1px solid var(--line);background:#f7faf7;color:var(--muted);font-weight:600}.dur-btn.active{background:var(--green);border-color:var(--green);color:#fff}.dur-btn:hover:not(:disabled):not(.active){border-color:var(--green);color:var(--ink);background:#eef7f2}
+.live-progress{grid-column:1/-1;height:4px;background:#e4ede6;border-radius:99px;overflow:hidden;margin:10px 14px 0}.live-progress-fill{height:100%;width:100%;background:var(--green);transition:width .12s linear}.live-progress-fill.urgent{background:var(--red)}
+.test-footer{display:none}
+/* 全螢幕／專注測驗模式：嚴格 100dvh 零捲動，精簡上下列，讓原文與輸入區永遠保留最大可視行數 */
+body.test-mode{overflow:hidden!important;background:var(--bg)}
+body.test-mode header,body.test-mode .top,body.test-mode #notice,body.test-mode #results,body.test-mode .details,body.test-mode .history,body.test-mode .weakness,body.test-mode footer{display:none!important}
+body.test-mode main{max-width:none;width:100%;height:100dvh;padding:6px 12px;margin:0;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+body.test-mode .live-bar{position:static;flex-shrink:0;margin:0;padding:5px 6px 4px;border-radius:10px;box-shadow:0 2px 8px #183d3010}
+body.test-mode .live-item{padding:0 12px}
+body.test-mode .live-item .live-label{font-size:11px;line-height:1.2}
+body.test-mode .live-value{font-size:19px;line-height:1.2}
+body.test-mode .live-unit{font-size:10px}
+body.test-mode .live-progress{margin:4px 8px 0;height:3px}
+body.test-mode .workspace{flex:1;min-height:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch;overflow:hidden}
+body.test-mode .workspace .card{display:flex;flex-direction:column;height:100%;min-height:0;padding:8px 12px;border-radius:10px;overflow:hidden}
+body.test-mode .workspace .field-heading{flex-shrink:0;margin-bottom:5px;min-height:20px}
+body.test-mode .workspace h2{font-size:14px}
+body.test-mode .step{width:21px;height:21px;font-size:11px;margin-right:6px}
+body.test-mode .reading.text-surface{flex:1;height:auto;min-height:0;padding:10px 14px}
+body.test-mode .typing-stack{flex:1;height:auto;min-height:0}
+body.test-mode .typing.text-surface,body.test-mode .input-mirror{padding:10px 14px}
+body.test-mode .layout-info,body.test-mode #typingHint,body.test-mode .typing-legend{display:none}
+body.test-mode .test-footer{display:flex;flex-shrink:0;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;padding:5px 12px;background:var(--paper);border:1px solid #cfddd3;border-radius:10px;box-shadow:0 -2px 10px #183d300d;overflow:hidden}
+body.mp-racing #fsResetBtn{display:none}
+.tf-left{display:flex;align-items:center;gap:8px;min-width:0;font-size:12px;color:var(--muted);overflow:hidden}
+.tf-title{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.tf-meta{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+.tf-legend{display:inline-flex;align-items:center;gap:8px;font-size:11px;flex-shrink:0}
+.tf-legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px}
+.tf-legend .wrong::before{background:#f0a8a8}.tf-legend .extra::before{background:#e8c277}.tf-legend .missing::before{background:#bb91dd}
+.tf-note{font-size:11px;color:#365c4e;background:#e8f1eb;padding:2px 8px;border-radius:99px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tf-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.tf-actions button{padding:5px 10px;font-size:12px}
+@media(max-width:1100px){.tf-note,.tf-legend{display:none}}
+@media(max-height:680px){body.test-mode .live-value{font-size:17px}body.test-mode .workspace .field-heading{display:none}}
+@media(max-width:780px){body.test-mode main{padding:6px 8px;gap:5px}body.test-mode .workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 1fr;gap:6px}body.test-mode .workspace .card{padding:6px 8px}body.test-mode .workspace .field-heading{display:none}body.test-mode .test-footer{padding:4px 8px}.tf-title,.tf-legend,.tf-note{display:none}}
+/* 頂部快捷列（字級、主題、多人對戰） */
+.header-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.tool-group{display:inline-flex;align-items:center;background:#ffffff14;border:1px solid #ffffff26;border-radius:10px;padding:3px;gap:2px}
+.tool-btn{border:0;background:transparent;color:#d9ede4;padding:6px 10px;border-radius:7px;font-size:12px;font-weight:600;white-space:nowrap}
+.tool-btn:hover:not(:disabled){background:#ffffff24;color:#fff;border-color:transparent}
+.tool-btn.active{background:#fff;color:var(--ink)}
+.mp-entry-btn{background:linear-gradient(135deg,#1d8a6f,#146d59);color:#fff;border:1px solid #59c3a7;padding:8px 15px;border-radius:10px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 3px 10px #00000028}
+.mp-entry-btn:hover:not(:disabled){background:linear-gradient(135deg,#229e80,#188068);border-color:#89dec7;color:#fff}
+.fs-tool-btn{padding:6px 10px!important;font-size:12px!important}
+/* 護眼主題（柔和暖紙色） */
+body[data-theme="eyecare"]{--ink:#2c2920;--muted:#6d6759;--green:#2d6a4f;--line:#dcd5c2;--paper:#f7f3e8;--bg:#ece6d6;--red:#a63636}
+body[data-theme="eyecare"] header{background:#2d3a33}
+body[data-theme="eyecare"] .reading.text-surface{background:#f0eadb;border-color:#d8d0bc}
+body[data-theme="eyecare"] .typing-stack{background:#fbf8ef}
+body[data-theme="eyecare"] .typing-stack:has(textarea:disabled){background:#f2ecde}
+body[data-theme="eyecare"] .text-surface{border-color:#d4cbb5}
+body[data-theme="eyecare"] button{background:#fbf8ef;color:var(--ink);border-color:#d4cbb5}
+body[data-theme="eyecare"] button.primary{background:var(--green);color:#fff;border-color:var(--green)}
+body[data-theme="eyecare"] select,body[data-theme="eyecare"] dialog input,body[data-theme="eyecare"] dialog textarea{background:#fbf8ef;color:var(--ink);border-color:#d4cbb5}
+body[data-theme="eyecare"] .mode-tabs{background:#e6dfce}
+body[data-theme="eyecare"] .mode-tab.active{background:#fbf8ef}
+body[data-theme="eyecare"] .stat,body[data-theme="eyecare"] .diff{background:#efe9da}
+body[data-theme="eyecare"] .status,body[data-theme="eyecare"] .tf-note{background:#e3ebd9;color:#2f553f}
+body[data-theme="eyecare"] .pill{background:#e5e2d3;color:#4f5e50}
+body[data-theme="eyecare"] dialog{background:var(--paper);color:var(--ink)}
+/* 深色主題 */
+body[data-theme="dark"]{--ink:#e4eceb;--muted:#93a6ab;--green:#38b593;--line:#2b3b40;--paper:#172226;--bg:#0f171a;--red:#f06d72}
+body[data-theme="dark"] header{background:#0b1215;border-bottom:1px solid #223136}
+body[data-theme="dark"] .card,body[data-theme="dark"] .live-bar,body[data-theme="dark"] .test-footer,body[data-theme="dark"] dialog{background:var(--paper);border-color:var(--line);color:var(--ink)}
+body[data-theme="dark"] .step{background:#1e3631;color:#6be0be}
+body[data-theme="dark"] button{background:#1e2c31;color:var(--ink);border-color:#304349}
+body[data-theme="dark"] button:hover:not(:disabled){background:#26393f;border-color:var(--green)}
+body[data-theme="dark"] button.primary{background:#1c8a6d;color:#fff;border-color:#26a584}
+body[data-theme="dark"] button.primary:hover:not(:disabled){background:#229f7e}
+body[data-theme="dark"] select,body[data-theme="dark"] dialog input,body[data-theme="dark"] dialog textarea{background:#121b1e;color:var(--ink);border-color:#304349}
+body[data-theme="dark"] .mode-tabs{background:#111a1d}
+body[data-theme="dark"] .mode-tab{color:var(--muted)}
+body[data-theme="dark"] .mode-tab.active{background:#213238;color:#6be0be}
+body[data-theme="dark"] .dur-btn{background:#1c292e;border-color:#304349;color:var(--muted)}
+body[data-theme="dark"] .dur-btn.active{background:#1c8a6d;border-color:#26a584;color:#fff}
+body[data-theme="dark"] .reading.text-surface{background:#121c1f;border-color:#2b3b40;color:#d6e2e0}
+body[data-theme="dark"] .typing-stack{background:#10181b}
+body[data-theme="dark"] .typing-stack:has(textarea:disabled){background:#131d21}
+body[data-theme="dark"] .typing.text-surface{caret-color:#6be0be}
+body[data-theme="dark"] .text-surface{border-color:#2f4348}
+body[data-theme="dark"] .ref-char.read-ok{color:#7bd8ba;background:#19352d}
+body[data-theme="dark"] .ref-char.read-sub{background:#4f2126;color:#ff9ea3}
+body[data-theme="dark"] .ref-char.read-del{background:#35244d;color:#d0b0ff}
+body[data-theme="dark"] .ref-char.target-current{outline-color:#44c9a3;background:#204c3f;color:#e6fff7}
+body[data-theme="dark"] .input-mirror .input-sub{background:#522026;text-decoration-color:#ff7b80}
+body[data-theme="dark"] .input-mirror .input-ins{background:#4f3c16;text-decoration-color:#f2be5c}
+body[data-theme="dark"] .live-item{border-left-color:#26363b}
+body[data-theme="dark"] .live-value{color:#56d6b1}
+body[data-theme="dark"] .live-value.urgent{color:#ff7d82}
+body[data-theme="dark"] .live-progress{background:#223237}
+body[data-theme="dark"] .status,body[data-theme="dark"] .tf-note{background:#1a302b;color:#93d9c3}
+body[data-theme="dark"] .pill{background:#223237;color:#a5c7be}
+body[data-theme="dark"] .stat,body[data-theme="dark"] .diff,body[data-theme="dark"] .empty-custom{background:#121b1e;border-color:#2b3b40}
+body[data-theme="dark"] .diff .ok{color:#6be0be}
+body[data-theme="dark"] .diff .sub{background:#4f2126;color:#ff9ea3;border-bottom-color:#c95f65}
+body[data-theme="dark"] .diff .ins{background:#4c3915;color:#ffd479;border-bottom-color:#c99b3b}
+body[data-theme="dark"] .diff .del{background:#34234a;color:#d2b3ff;border-bottom-color:#9373c2}
+body[data-theme="dark"] .weak-chip{background:#121b1e;border-color:#2b3b40}
+body[data-theme="dark"] .mp-card,body[data-theme="dark"] .mp-lane,body[data-theme="dark"] .mp-player-chip,body[data-theme="dark"] .mp-podium-item{background:#121b1e;border-color:#2b3b40}
+body[data-theme="dark"] .mp-track-bar{background:#223237}
+body[data-theme="dark"] .mp-code-banner{background:#122420;border-color:#275247}
+/* 常錯字統計（弱點分析） */
+.weakness{margin-top:18px}
+.weak-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px;margin-top:12px}
+.weak-chip{background:#f7f9f5;border:1px solid var(--line);border-radius:11px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.weak-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.weak-char{font-size:24px;font-weight:700;color:var(--red);line-height:1.1}
+.weak-cnt{font-size:12px;font-weight:600;color:var(--muted)}
+.weak-sub{font-size:11px;color:var(--muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 多人即時賽車對戰 */
+.mp-dialog{width:min(760px,calc(100% - 24px));max-height:92dvh;overflow:auto}
+.mp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.mp-head h2{margin:0;font-size:20px}
+.mp-close{padding:6px 11px;font-size:14px}
+.mp-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:12px}
+.mp-card{background:#f6f9f5;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.mp-card h3{margin:0;font-size:15px}
+.mp-card label{margin:0;font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.mp-card textarea{height:92px;font-size:13px}
+.mp-code-input{font-family:ui-monospace,Consolas,monospace;font-size:20px;font-weight:700;letter-spacing:4px;text-transform:uppercase;text-align:center}
+.mp-status{margin-top:12px;padding:10px 14px;border-radius:9px;background:#e4eee7;color:#2e5546;font-size:13px;min-height:40px;display:flex;align-items:center}
+.mp-code-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;background:#e8f4ef;border:1px solid #b8dccf;border-radius:12px;margin-bottom:14px}
+.mp-code-big{font-family:ui-monospace,Consolas,monospace;font-size:30px;font-weight:800;letter-spacing:5px;color:var(--green);cursor:pointer}
+.mp-players{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:12px 0 16px}
+.mp-player-chip{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#f7faf6;border:1px solid var(--line);border-radius:10px}
+.mp-player-name{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-badge{font-size:11px;padding:2px 7px;border-radius:99px;background:#e4eee7;color:#2f5c4a;white-space:nowrap}
+.mp-badge.host{background:#fef1d4;color:#8a5a00}
+/* 頂端精簡多人排行條（依已打字數即時排序，人多也不佔垂直空間） */
+.mp-race-track{display:none;flex-shrink:0;background:var(--paper);border:1px solid #cfddd3;border-radius:10px;padding:5px 10px;gap:8px;align-items:center}
+body.mp-racing .mp-race-track{display:flex}
+.mp-track-head{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);flex-shrink:0;white-space:nowrap}
+.mp-lanes{display:flex;align-items:center;gap:6px;flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:1px 0}
+.mp-rank-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:#f4f8f4;border:1px solid var(--line);font-size:12px;white-space:nowrap;flex-shrink:0}
+.mp-rank-pill.me{border-color:var(--green);background:#e6f4ee;font-weight:700}
+.mp-rank-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.mp-rank-pos{font-weight:700;color:var(--muted)}
+.mp-rank-name{color:var(--ink);max-width:96px;overflow:hidden;text-overflow:ellipsis}
+.mp-rank-chars{font-weight:700;color:var(--green);font-variant-numeric:tabular-nums}
+body[data-theme="dark"] .mp-rank-pill{background:#121b1e;border-color:#2b3b40}
+body[data-theme="dark"] .mp-rank-pill.me{background:#19352d;border-color:#44c9a3}
+body[data-theme="dark"] .mp-rank-chars{color:#56d6b1}
+.mp-flag{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:12px;opacity:.75}
+.mp-lane-stat{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+/* 3-2-1 倒數遮罩 */
+.mp-countdown{position:fixed;inset:0;z-index:200;background:rgba(15,25,28,.82);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:12px}
+.mp-countdown-num{font-size:112px;font-weight:800;line-height:1;letter-spacing:2px;color:#7ae8c7;text-shadow:0 6px 30px rgba(0,0,0,.4)}
+.mp-countdown-sub{font-size:18px;color:#d6ebe4}
+/* 頒獎台 */
+.mp-podium-top3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.mp-podium-item{background:#f7faf6;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.mp-podium-item.rank1{border-color:#e2b243;box-shadow:0 4px 16px #e2b24328}
+.mp-podium-medal{font-size:28px;line-height:1}
+.mp-podium-speed{font-size:22px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+.mp-podium-rest{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+@media(max-width:780px){.mp-grid{grid-template-columns:1fr}.mp-lane{grid-template-columns:28px 76px 1fr 94px}.header-tools{justify-content:flex-start}}
+</style>
+<style>
+body { padding-top: calc(env(safe-area-inset-top,0px) + clamp(14px,3svh,32px)) }
+#appHelp, #closeGuide { width: 44px; height: 44px; flex-shrink: 0; border: 1px solid currentColor; color: inherit; background: transparent; border-radius: 50%; font: bold 20px system-ui; cursor: pointer }
+#appGuide { margin: auto; background: #fff; color: #193a33; width: min(88vw,360px); box-sizing: border-box; padding: 18px; border: none; border-radius: 18px }
+#appGuide::backdrop { background: #10282470 }
+#closeGuide { float: inline-end }
+.app-release { font: 16px/1.5 system-ui; text-align: start; overflow-wrap: anywhere }
+#appVersion { line-height: 44px; margin-inline-end: 12px }
+#update:not([hidden]) { display: block; padding: 10px 16px; font: inherit; background: #206150; color: white; border: 0; border-radius: 12px; cursor: pointer; min-height: 44px }
+#updateStatus:not(:empty) { margin-top: 8px }
+</style>
+</head>
+<body>
+<header><div><div class="eyebrow">CHINESE TYPING TEST · ANTI-MEMORIZATION</div><h1>字速練習室</h1><p>每次依詞頻即時組句，沒有固定題庫可背，測出真實中打速度。</p></div><div class="header-tools"><button type="button" id="appHelp" aria-haspopup="dialog" aria-label="Help">?</button><div class="tool-group" role="group" aria-label="字體大小"><button type="button" class="tool-btn" id="fontDecBtn" title="縮小字體">A-</button><button type="button" class="tool-btn" id="fontLabelBtn" title="重設字體大小">21px</button><button type="button" class="tool-btn" id="fontIncBtn" title="放大字體">A+</button></div><div class="tool-group" role="group" aria-label="色彩主題"><button type="button" class="tool-btn active" data-theme-btn="light">☀️ 明亮</button><button type="button" class="tool-btn" data-theme-btn="eyecare">🌿 護眼</button><button type="button" class="tool-btn" data-theme-btn="dark">🌙 深色</button></div><button type="button" class="mp-entry-btn" id="mpOpenBtn">🏁 多人對戰</button></div></header>
+<main>
+<div class="live-bar" aria-label="即時測驗統計">
+<div class="live-item"><span class="live-label">剩餘時間<span class="live-state" id="liveState">準備就緒</span></span><span id="liveClock" class="live-value" role="timer" aria-label="即時剩餘時間">03:00</span></div>
+<div class="live-item"><span class="live-label">正確字速</span><span class="live-value" id="liveNet">0.0</span><span class="live-unit">正確字／分</span></div>
+<div class="live-item"><span class="live-label">輸入字速</span><span class="live-value" id="liveGross">0.0</span><span class="live-unit">輸入字／分</span></div>
+<div class="live-item"><span class="live-label">正確率</span><span class="live-value" id="liveAccuracy">—</span><span class="live-unit" id="liveCounts">尚未輸入</span></div>
+<div class="live-progress" aria-hidden="true"><div class="live-progress-fill" id="liveProgressFill"></div></div>
+</div>
+<div id="mpRaceTrack" class="mp-race-track" aria-label="多人即時排行">
+<div class="mp-track-head"><strong id="mpTrackRoomLabel">🏁 房號</strong></div>
+<div id="mpRaceLanes" class="mp-lanes"></div>
+<button type="button" id="mpTrackLeaveBtn" class="fs-tool-btn" style="flex-shrink:0">🚪 離開</button>
+</div>
+<div class="top">
+<section class="card"><div class="row between" style="margin-bottom:14px"><h2 style="margin:0"><span class="step">01</span>選擇測驗來源</h2><div class="mode-tabs" role="tablist" aria-label="測驗來源模式"><button type="button" role="tab" id="modeAutoBtn" class="mode-tab active" aria-selected="true">語法短句生成</button><button type="button" role="tab" id="modeCustomBtn" class="mode-tab" aria-selected="false">自訂文章</button></div></div><div id="autoPanel"><div class="gen-grid"><label class="gen-field">詞頻分布<select id="freqProfile"><option value="zipf" selected="">真實詞頻加權（Zipf）</option><option value="balanced">輕度加權（較均衡）</option><option value="uniform">均勻抽樣（多樣詞彙）</option></select></label><label class="gen-field">主題範圍<select id="vocabTier"><option value="all" selected="">綜合全部（24 主題）</option><option value="work">職場・科技・財經・工程</option><option value="life">居家・通勤・消費・旅遊</option><option value="growth">學習・校園・心理・醫學</option><option value="society">社會・法政・科學・地理</option><option value="humanities">歷史・文學・哲學・藝文建築</option></select></label><label class="gen-field">目標字數<select id="genLength"><option value="400">400 字</option><option value="600" selected="">600 字</option><option value="800">800 字</option><option value="1000">1000 字</option><option value="1500">1500 字</option><option value="2000">2000 字</option></select></label></div><div class="row" style="margin-top:12px"><button type="button" class="primary" id="regenBtn">換一篇（重新生成）</button><label class="check-inline"><input type="checkbox" id="autoRegen" checked="">再測一次自動換新篇</label></div></div><div id="customPanel" hidden=""><div id="customEmpty" class="empty-custom" hidden="">目前尚未加入自訂文章。你可以點下方「匯入 TXT／MD」或「貼上文章」建立自己的題庫。</div><select id="docSelect" class="document-picker" aria-label="測驗文章"></select><div class="row"><button id="importBtn">匯入 TXT／MD</button><button id="addBtn">貼上文章</button><button id="editBtn">編輯</button><button id="deleteBtn" class="danger">刪除</button><button id="randomBtn">隨機選文</button></div><input id="fileInput" type="file" accept=".txt,.md,text/plain,text/markdown" multiple="" hidden=""><div class="row" style="margin-top:12px"><label for="encoding" class="small">檔案編碼 <select id="encoding"><option value="utf-8">UTF-8</option><option value="big5">Big5</option></select></label><button id="exportBtn">下載含題庫的 HTML</button></div></div><div class="row controls"><label><input type="checkbox" id="ignorePunc">忽略標點符號</label></div><p class="small" id="docInfo"></p><p class="subtle" id="storageNote">設定、自訂文章與最近成績只保存在這個瀏覽器；離線即可使用。</p></section>
+<section class="card timer"><div class="subtle" id="phase">準備就緒</div><div id="clock" class="clock" role="timer" aria-label="剩餘時間">03:00</div><div class="duration-picker" role="group" aria-label="測驗時間長度"><button type="button" class="dur-btn" data-sec="60">1 分</button><button type="button" class="dur-btn active" data-sec="180">3 分</button><button type="button" class="dur-btn" data-sec="300">5 分</button><button type="button" class="dur-btn" data-sec="600">10 分</button></div><progress id="progress" max="180" value="180" aria-label="剩餘時間進度"></progress><div class="row"><button class="primary" id="startBtn">開始測驗</button><button id="finishBtn" disabled="">提前交卷</button><button id="resetBtn" disabled="">重來</button></div><p class="timer-note" id="timerNote">按開始自動全螢幕，第一次輸入才計時</p></section>
+</div>
+<div class="workspace">
+<section class="card"><div class="row between field-heading"><h2><span class="step">02</span>照著文章輸入</h2><div class="source-meta"><label class="follow-label"><input type="checkbox" id="autoFollow" checked="">自動跟隨</label><span class="pill" id="sourceCount">0 字</span></div></div><div class="reading text-surface" id="reference" tabindex="0" aria-label="測驗原文"></div><p class="small hint layout-info">綠框是目前輸入位置。兩區同字型、字級與寬度；空白與段落換行已移除，自動折行。</p></section>
+<section class="card"><div class="row between field-heading"><h2><span class="step">03</span>你的輸入</h2><span class="pill" id="inputCount">已輸入 0 字</span></div><div class="typing-stack"><div id="inputMirror" class="input-mirror text-surface" aria-hidden="true"></div><textarea class="typing text-surface" id="typing" placeholder="從原文第一個字開始輸入…" aria-label="打字測驗輸入區" aria-describedby="typingHint" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" wrap="soft" disabled=""></textarea></div><div class="typing-legend"><span class="wrong">紅底：錯字</span><span class="extra">黃底：多字</span><span class="missing">紫線：此處漏字（原文標紫底）</span></div><p class="small hint" id="typingHint">選字確認後即時比對；組字本身不判錯，前面已確認的錯字持續標示。可用退格修正，不必按 Enter 換行。</p></section>
+</div>
+<div id="testFooter" class="test-footer" aria-label="測驗控制列">
+<div class="tf-left">
+<span class="tf-title" id="tfTitle">語法短句</span>
+<span class="tf-meta"><span class="pill" id="tfProgress">已輸入 0 / 0 字</span></span>
+<div class="tf-legend" aria-hidden="true"><span class="wrong">錯字</span><span class="extra">多字</span><span class="missing">漏字</span></div>
+<span class="tf-note" id="tfNote">輸入第一個按鍵／開始組字時啟動計時</span>
+</div>
+<div class="tf-actions">
+<label class="follow-label"><input type="checkbox" id="fsIgnorePunc">忽略標點符號</label>
+<label class="follow-label"><input type="checkbox" id="fsAutoFollow" checked="">自動跟隨</label>
+<button type="button" id="fsFontDecBtn" class="fs-tool-btn" title="縮小字體">A-</button>
+<button type="button" id="fsFontIncBtn" class="fs-tool-btn" title="放大字體">A+</button>
+<button type="button" id="fsThemeBtn" class="fs-tool-btn" title="切換主題">☀️ 明亮</button>
+<button type="button" id="fsToggleBtn">退出全螢幕</button>
+<button type="button" id="fsResetBtn">重來</button>
+<button type="button" class="primary" id="fsFinishBtn" disabled="">提前交卷</button>
+</div>
+</div>
+<div id="notice" class="status" role="status" aria-live="polite">已重設，按開始即可重新測驗。</div>
+<section class="card results" id="results" hidden="" tabindex="-1"><div class="row between"><h2>這次的練習成果</h2><span class="small" id="resultTitle"></span></div><div class="stats"><div class="stat"><span>正確字速</span><b id="netSpeed">0.0</b><span>正確字／分</span></div><div class="stat"><span>輸入字速</span><b id="grossSpeed">0.0</b><span>輸入字／分</span></div><div class="stat"><span>正確率</span><b id="accuracy">0%</b><span>漏字也納入計算</span></div><div class="stat"><span>測驗用時</span><b id="elapsed">3:00</b><span id="finishReason">時間到</span></div></div><div class="counts" id="counts"></div><div class="legend"><span><i style="background:#73a78a"></i>正確</span><span><i style="background:#e99e9c"></i>錯字【原→輸入】</span><span><i style="background:#dbc071"></i>多字【＋字】</span><span><i style="background:#b69cd8"></i>漏字【缺：字】</span><span><i style="background:#b4bfbc"></i>尚未輸入</span></div><div id="diff" class="diff" aria-label="逐字對齊結果"></div><p class="small">修正後的最終文字才計分。若文章有重複字句，會選擇修改最少、相同字較多的對齊方式。</p></section>
+<details class="card details"><summary>怎麼計分？為什麼不會像其他測速軟體「錯一字就錯一大段」？</summary><p>許多傳統中打測速軟體是「按固定位置逐字比對」（第 1 字對第 1 字、第 2 字對第 2 字），只要中間不小心漏打或多打一個字，後面整段文字全部錯位，明明只錯 1 字卻被算錯一整大段，成績瞬間大失真。</p><p>本工具改採「最小編輯距離」逐字序列對齊：自動找出兩邊能重新接起來的相同片段，容許中間出現錯字、漏字或多字。替換、漏字、多字各只算 1 個錯誤，錯一字後立刻接回原文，不會連鎖判錯；同時每次依詞頻即時重組語法短句，沒有固定文章可以背題庫，更能真實反映平常的中文輸入速度。</p><ul><li>正確字速＝對齊後正確字數 ÷ 實際測驗分鐘數。</li><li>輸入字速＝最終輸入字數 ÷ 實際測驗分鐘數。修正掉的字不重複累加。</li><li>正確率＝正確字數 ÷（正確＋錯字＋多字＋漏字）× 100%。完全沒輸入時顯示 0%。</li><li>原文會自動跟隨輸入游標捲動，可取消「自動跟隨」自行瀏覽。輸入區以紅底標錯字、黃底標多字；漏字用紫色細線標示，原文的漏字則標為紫底。中文輸入法正在組字的部分暫不判錯，其他已確認文字的錯誤標示會持續保留。從原文開頭對齊到最可能的輸入終點；中途跳過的字算漏字，終點以後尚未打到的文章不扣分。同分時，優先選正確字較多、與輸入長度較接近的終點。</li><li>例如原文「今天天氣很好」，輸入「今天天很好」：5 字正確、1 字漏打，正確率 83.3%；後面的「很好」仍算正確。</li><li>原文與輸入區使用相同字型、字級、行高、寬度及捲軸留白。空白、全形空白與換行會自動移除，兩區皆依同一方式折行。標點預設計分；勾選忽略後，原文與已確認的輸入也會移除標點；全形與半形標點在計分時視為不同字。不自動轉換繁簡體。</li><li>可自由選擇 1、3、5、10 分鐘測驗時長；按「開始測驗」會自動切換全螢幕並將原文與輸入區等比排滿畫面，提前交卷依實際用時計算。切換視窗仍繼續計時；輸入法尚未確認的組字不計入，時間到後不能補字。</li><li>語法短句生成採用 Zipf-Mandelbrot 詞頻加權抽樣，涵蓋職場、科技、財經、工程、居家、通勤、旅遊、學習、校園、心理、醫學、社會、法政、自然科學、地理、歷史、文學、哲學、藝術、建築等 24 大大學畢業生以上閱讀語境，搭配多元書面與日常句型動態組句，兼顧注音上下文選字與防背題；勾選「忽略標點符號」可改打純字流。</li><li>支援 UTF-8 或 Big5 純文字 TXT／MD 自訂文章（匯入 `.md` 會自動清除 `#`、`**`、清單、連結網址與程式碼區塊等 Markdown 語法，只保留正文）。每篇最多 8,000 個有效字元、最多 50 篇；每次輸入上限 4,000 個有效字元。</li></ul></details>
+<section class="card history" id="historySection"><div class="row between"><h2>最近練習</h2><button id="clearHistory">清除紀錄</button></div><div class="table-wrap"><table><thead><tr><th>時間</th><th>文章</th><th>正確字／分</th><th>正確率</th><th>用時</th></tr></thead><tbody id="historyBody"></tbody></table></div></section>
+<section class="card weakness" id="weaknessSection" hidden=""><div class="row between"><div><h2 style="margin:0">常錯字統計（弱點分析）</h2><p class="small" id="weakSummary" style="margin:4px 0 0">累計記錄每次測驗中打錯或漏打的字，幫你找出最常卡關的字元。</p></div><div class="row"><button type="button" class="primary" id="practiceWeakBtn">🎯 針對弱點生成加強篇</button><button type="button" id="clearWeakBtn">清除弱點統計</button></div></div><div class="weak-grid" id="weakGrid"></div></section>
+<footer>不需安裝、不需連線（多人對戰會透過公開即時通道同步）。文章與練習紀錄僅保存在本機瀏覽器。</footer>
+</main>
+<dialog id="mpModal" class="mp-dialog">
+  <div class="mp-head">
+    <div><h2>🏁 多人即時賽車對戰</h2><p class="small" style="margin:4px 0 0">免安裝、零伺服器！房主開房分享房號或連結，2～20 人即時同步 3-2-1 飆速對決。</p></div>
+    <button type="button" class="mp-close" id="mpCloseBtn" aria-label="關閉">✕</button>
+  </div>
+  <div id="mpPaneEntry">
+    <label for="mpNickInput" style="margin-top:0">你的賽車手暱稱</label>
+    <input id="mpNickInput" maxlength="16" placeholder="例如：小明、快手阿杰" value="">
+    <div class="mp-grid">
+      <div class="mp-card">
+        <h3>👑 我當房主開房</h3>
+        <label>比賽題型
+          <select id="mpRaceMode">
+            <option value="all" selected="">⚡ 綜合防背題短句（24 主題）</option>
+            <option value="work">💼 職場・科技・財經・工程</option>
+            <option value="life">🌿 居家・通勤・消費・旅遊</option>
+            <option value="growth">🎓 學習・校園・心理・醫學</option>
+            <option value="society">🌍 社會・法政・科學・地理</option>
+            <option value="humanities">📚 歷史・文學・哲學・藝文</option>
+            <option value="custom">📜 自訂文章／貼上短文飆速</option>
+          </select>
+        </label>
+        <div class="row" style="margin:0">
+          <label style="flex:1">比賽時間
+            <select id="mpDuration">
+              <option value="60">1 分鐘</option>
+              <option value="180" selected="">3 分鐘</option>
+              <option value="300">5 分鐘</option>
+            </select>
+          </label>
+          <label id="mpLenWrap" style="flex:1">目標字數
+            <select id="mpWordLen">
+              <option value="200">200 字（極速短跑）</option>
+              <option value="400" selected="">400 字（標準賽）</option>
+              <option value="600">600 字（耐力賽）</option>
+            </select>
+          </label>
+        </div>
+        <div id="mpCustomWrap" hidden="">
+          <label>貼上比賽文章
+            <textarea id="mpCustomText" placeholder="貼上任何文章、短文或試題…"></textarea>
+          </label>
+        </div>
+        <button type="button" class="primary" id="mpCreateBtn">🚀 建立對戰房間</button>
+      </div>
+      <div class="mp-card">
+        <h3>🎮 加入朋友房間</h3>
+        <p class="small" style="margin:0">向房主取得 6 碼房號，或直接開啟房主分享的邀請連結。</p>
+        <label>6 碼房號
+          <input id="mpRoomInput" class="mp-code-input" maxlength="8" placeholder="輸入房號" autocomplete="off">
+        </label>
+        <button type="button" class="primary" id="mpJoinBtn">⚡ 加入房間</button>
+      </div>
+    </div>
+  </div>
+  <div id="mpPaneLobby" hidden="">
+    <div class="mp-code-banner">
+      <div>
+        <div class="subtle">點擊房號即可複製 · 同瀏覽器多開分頁或跨裝置皆可同步</div>
+        <div class="mp-code-big" id="mpLobbyCode" title="點擊複製房號">------</div>
+      </div>
+      <div class="row" style="margin:0">
+        <button type="button" id="mpCopyCodeBtn">📋 複製房號</button>
+        <button type="button" id="mpCopyLinkBtn">🔗 複製邀請連結</button>
+      </div>
+    </div>
+    <div class="row between"><strong id="mpLobbyMeta">已加入的賽車手</strong><span class="pill" id="mpPlayerCount">1 人</span></div>
+    <div class="mp-players" id="mpLobbyPlayers"></div>
+    <div class="row between" style="margin-top:12px">
+      <button type="button" id="mpLeaveBtn">🚪 離開房間</button>
+      <div class="row" style="margin:0">
+        <span class="small" id="mpWaitHostMsg" hidden="">⏳ 等待房主按下開始比賽…</span>
+        <button type="button" class="primary" id="mpStartRaceBtn" hidden="">🏁 開始比賽 (3-2-1)</button>
+      </div>
+    </div>
+  </div>
+  <div class="mp-status" id="mpStatusMsg">尚未連線。可建立新房間或輸入房號加入。</div>
+</dialog>
+<dialog id="mpPodiumModal" class="mp-dialog">
+  <div class="mp-head">
+    <div><h2>🏆 對戰即時頒獎台</h2><p class="small" id="mpPodiumSub" style="margin:4px 0 0">所有參賽者的即時完賽成績會持續更新。</p></div>
+    <button type="button" class="mp-close" id="mpPodiumCloseBtn" aria-label="關閉">✕</button>
+  </div>
+  <div class="mp-podium-top3" id="mpPodiumTop3"></div>
+  <div class="mp-podium-rest" id="mpPodiumRest"></div>
+  <div class="row between" style="margin-top:14px">
+    <button type="button" id="mpPodiumLeaveBtn">🚪 離開房間</button>
+    <div class="row" style="margin:0">
+      <span class="small" id="mpPodiumWaitMsg" hidden="">⏳ 等待房主發起下一局…</span>
+      <button type="button" class="primary" id="mpRematchBtn" hidden="">🔄 再戰一局 (3-2-1)</button>
+    </div>
+  </div>
+</dialog>
+<div id="mpCountdown" class="mp-countdown" hidden="">
+  <div class="mp-countdown-num" id="mpCountdownNum">3</div>
+  <div class="mp-countdown-sub" id="mpCountdownSub">準備就緒，即將起跑！</div>
+</div>
+<dialog id="editor"><form id="editorForm"><h2 id="editorTitle">新增文章</h2><label for="articleName">文章名稱</label><input id="articleName" maxlength="100" required="" value=""><label for="articleText">文章正文</label><textarea id="articleText" required="" placeholder="貼上想練習的文章…"></textarea><p class="small" id="editorError" role="alert"></p><div class="row"><button id="cancelEditor" type="button">取消</button><button class="primary" type="submit">儲存文章</button></div></form></dialog>
+<script id="embeddedData" type="application/json">{"id":"typing-room-v2","docs":[]}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), VALID_DURATIONS=[60,180,300,600], MAX_DOC=8000, MAX_INPUT=4000;
+let duration=180;
+const embedded=JSON.parse($('embeddedData').textContent), key='typing-room:'+embedded.id;
+/* 繁體中文高中畢業生程度詞頻語法短句引擎（14 大語境領域＋進階書面與成語修飾＋11 種自然句型） */
+const SHARED={
+  time:['今天早上','今天下午','剛剛','昨天晚上','這幾天','最近','這週','平常','每次','前幾天','週末','下班以後','中午休息時','月底前','開會前','出門前','睡前','上週','有空的時候','接下來','這陣子','偶爾','一有時間','近年來','長久以來','每逢換季','期中過後','放學以後','假日時段','清晨時分','傍晚的時候'],
+  pastTime:['今天早上','今天下午','剛剛','昨天晚上','前幾天','上週','這週末','中午休息時','下班以後','這幾天','上個月','前陣子','不久前','那天下午'],
+  modal:['決定','打算','準備','需要','應該','想要','開始','試著','記得','必須','預計','只好','順便','提早','趕緊','習慣','盡量','設法','著手','傾向','選擇'],
+  manner:['仔細','重新','提前','逐步','快速','簡單','順手','徹底','好好','稍微','認真','盡快','直接','固定','定期','循序漸進地','有條不紊地','深入淺出地','從容不迫地','實事求是地','耐心地','冷靜地','全面地','謹慎地','系統性地','客觀地','靈活地','一絲不苟地','抽絲剝繭地','去蕪存菁地','按部就班地','審慎地','嚴謹地','精準地','果斷地','妥善地','切實地','深入地','細膩地','穩健地','積極地','主動地','從旁','反覆'],
+  causeOpen:['因為','由於','考量到','眼看','有鑑於','隨著','加上','鑑於','基於'],
+  resultLink:['所以','因此','於是','最後','連帶使','進而讓'],
+  concessOpen:['雖然','儘管','即使','固然','縱使'],
+  turnLink:['不過','但是','可是','然而','只是','卻仍'],
+  condOpen:['如果','要是','只要','假使','若'],
+  purposeLink:['希望可以','這樣比較能','以便','同時也能','藉此','好讓','進而','以利'],
+  idiomAdv:['不知不覺','久而久之','相較之下','換句話說','整體而言','事實上','從長遠來看','無形之中','歸根究柢','進一步來看','平心而論','客觀來說','毋庸置疑','顯而易見','由此可見','綜上所述','追根究柢','循此脈絡','長遠而言','舉凡此類']
+};
+const DOMAINS=[
+  {
+    id:'work',group:'work',label:'職場協作',
+    subjects:['我們','團隊','大家','同事','主管','專案小組','負責人','窗口','部門','企劃人員','業務同事','新進人員','跨部門小組','顧問團隊','主辦單位'],
+    actions:[
+      {v:['整理','確認','核對','更新','檢視','彙整','補齊','修訂','歸檔','重寫','審閱','草擬'],o:['會議紀錄','專案進度','工作清單','報價單','合約條款','簡報內容','結案報告','需求文件','排程表','預算明細','交接清單','客戶資料','績效指標','採購規格','年度計畫','風險評估表']},
+      {v:['討論','協調','調整','規劃','評估','確認','重新安排','落實','推進','釐清','統整'],o:['執行細節','分工方式','上線時程','合作方案','下一階段目標','人力配置','開發優先順序','溝通流程','應變計畫','驗收標準','權責範圍','資源分配','跨組介面','里程碑']},
+      {v:['回覆','寄出','轉寄','追蹤','聯絡','提醒','告知','同步'],o:['重要信件','客戶詢問','廠商報價','合作窗口','審核進度','待辦事項','會議通知','簽核流程','異動說明','結算憑證','議程大綱']}
+    ],
+    causes:['這週的截止時間比較緊湊','客戶臨時提出新的需求','前一次開會還有幾個細節沒定案','下個月要啟動新專案','最近跨部門的溝通量增加不少','原本的排程稍微落後了一點','廠商那邊剛更新了報價條件','新進同事剛接手這部分的業務','季度檢討會即將在下週召開','外部合作夥伴調整了交付規格','手邊同時有好幾個專案並行推進','前階段的驗收回饋提出不少修改建議'],
+    goals:['避免後續流程出現遺漏','對齊最新的執行方向','避免交接時產生誤會','縮短來回確認的時間','讓整體進度保持在掌握之中','提早發現潛在的風險','讓下一次簡報更順利','確保每個環節都能準時完成','建立可複製的標準作業流程','降低臨時插單帶來的衝擊','讓決策依據更具體透明','提升團隊彼此之間的信任感'],
+    outcomes:['整體效率明顯提升不少','來回溝通的成本少了一大半','大家對後續分工清楚很多','原本卡住的地方終於順利推進','臨時狀況也比較容易掌握','團隊合作的節奏順暢許多','最後比預期提早完成交件','後續追蹤起來省力很多','跨組協作的默契漸漸建立起來','簡報現場的提問都能從容應對','整個季度的交付品質穩定許多','同事們都覺得流程清楚了不少']
+  },
+  {
+    id:'tech',group:'work',label:'科技系統',
+    subjects:['我們','工程師','開發團隊','系統管理員','設計師','同事','技術窗口','測試人員','使用者','資安團隊','架構師'],
+    actions:[
+      {v:['檢查','更新','調整','重設','備份','清理','優化','測試','確認','監控','強化'],o:['系統設定','軟體版本','帳號權限','雲端空間','網路連線','瀏覽器外掛','資料庫索引','快取檔案','安全憑證','密碼規則','通知設定','同步狀態','防火牆策略','加密協定','效能瓶頸','排程任務']},
+      {v:['修復','排查','追蹤','記錄','回報','解決','重現','分析'],o:['登入異常','連線延遲','介面跑版','記憶體過載','匯出錯誤','表單驗證問題','搜尋效能瓶頸','檔案損毀狀況','權限設定漏洞','跨瀏覽器相容問題','資料不同步現象','異常流量高峰']},
+      {v:['安裝','設定','切換','整合','部署','管理','維護','升級'],o:['開發環境','測試伺服器','自動化排程','版本控制工具','防毒軟體','無線路由器','外接硬碟','雙重驗證','遠端桌面','雲端備援機制','監控儀表板','資料傳輸介面']}
+    ],
+    causes:['系統昨晚剛釋出安全性更新','最近開啟網頁的速度變得有點慢','硬碟剩餘空間已經快要見底','剛換了一台新的工作用筆電','測試環境突然出現預期外的錯誤','這幾天收到不少異常登入的通知','資料庫的查詢量比平常多出兩倍','原本使用的工具即將停止維護','最近網路釣魚與資安事件層出不窮','行動裝置與桌機的版面需求差異很大','新功能上線前需要完成壓力測試','舊版介面已經難以負荷目前的資料規模'],
+    goals:['避免重要檔案意外遺失','讓系統運作更穩定流暢','降低日後維護的麻煩','確保帳號與資料的安全','縮短每次載入等待的時間','讓團隊在各種裝置上都能順利操作','提早排除可能影響上線的異常','減少重複手動操作的失誤','強化整體架構的擴充彈性','讓故障發生時能快速回滾復原','提升資料檢索的準確度','兼顧操作直覺與資安防護'],
+    outcomes:['整個操作手感流暢很多','開啟大型檔案幾乎不用等待','原本偶爾閃退的問題再也沒出現','跨裝置同步資料變得相當方便','異常警報的次數明顯下降','整體安全性讓人放心不少','日常處理資料的速度快了一倍','後來交接維護也容易許多','尖峰時段的伺服器依然穩如泰山','使用者回饋的滿意度明顯上升','系統紀錄變得清楚又好追查','省下大量重複除錯的寶貴時間']
+  },
+  {
+    id:'home',group:'life',label:'居家日常',
+    subjects:['我','我們','家人','室友','大家','家裡的人','爸媽'],
+    actions:[
+      {v:['整理','清理','打掃','收拾','檢查','擦拭','分類','收納'],o:['客廳桌面','廚房流理台','衣櫃裡的衣服','書架上的雜物','冰箱裡的食材','陽台空間','玄關鞋櫃','電腦桌周圍','抽屜裡的發票','儲藏室紙箱','浴室排水孔','窗溝與紗窗','舊書與雜誌']},
+      {v:['採買','補齊','挑選','準備','購買','囤貨'],o:['當季水果','新鮮蔬菜','日常用品','衛生紙與清潔劑','早餐食材','咖啡豆','牛奶和麵包','常用藥品','換季衣物','文具用品','廚房調味料','環保購物袋','除濕盒與濾網']},
+      {v:['煮','準備','外帶','簡單做','自己做','料理'],o:['一頓家常晚餐','明天的便當','熱呼呼的湯品','清爽的沙拉','一鍋咖哩飯','簡單的麵食','一杯手沖咖啡','一壺熱紅茶','清蒸鮮魚','炒高麗菜','燉牛肉','涼拌小菜']}
+    ],
+    causes:['最近天氣忽冷忽熱變化很大','家裡的日用品剛好都快用完了','這幾天忙到沒什麼時間整理房間','週末有朋友要來家裡作客','冰箱裡還剩不少前幾天買的青菜','換季的時候衣服總是特別難收','晚上不想再點太油膩的外送','桌上堆滿了這週收到的包裹和信件','連日陰雨讓室內濕氣變得特別重','廚房抽油煙機已經一陣子沒清了','陽台種的盆栽最近長得特別茂盛','趁著連假剛好把家裡徹底斷捨離'],
+    goals:['讓家裡的動線看起來更清爽','避免食材放過期造成浪費','省下明天早上出門前找東西的時間','讓下班回家時能真正好好放鬆','維持乾淨舒適的居住環境','少花一點不必要的餐飲開銷','讓每天的生活節奏更有條理','避免急用的時候臨時找不到','減少室內灰塵與過敏原累積','養成隨手歸位的居家好習慣','讓居住空間更通風明亮','替家人多保留一點相處的餘裕'],
+    outcomes:['整個房間看起來寬敞不少','找東西再也不用翻箱倒櫃','每天待在家裡的心情舒服很多','自己下廚其實比想像中還要省時','生活品質不知不覺提升了一大截','這週的外食開銷少了一大半','空間變乾淨後做事也比較專心','連睡眠品質都跟著變好了','客廳採光變得比以前柔和明亮','冰箱打開一目了然非常舒心','家人回家看到都稱讚清爽許多','原來每天花十分鐘維持就綽綽有餘']
+  },
+  {
+    id:'commute',group:'life',label:'通勤交通',
+    subjects:['我','我們','通勤族','大家','同事','家人','朋友','旅客'],
+    actions:[
+      {v:['改搭','轉乘','提前出門搭','搭','選擇搭乘'],o:['捷運去市區','公車到公司','高鐵南下','區間車回家','接駁車去車站','計程車趕場','客運回老家','輕軌沿線移動','公共自行車接駁']},
+      {v:['查詢','確認','留意','避開','查看','掌握'],o:['即時路況','公車到站時間','天氣預報','尖峰塞車路段','停車場空位','班次異動資訊','降雨機率','捷運轉乘路線','車站出口位置','颱風動態','國道壅塞情形','末班車時刻']},
+      {v:['帶上','記得帶','收好','檢查','準備好'],o:['折疊雨傘','悠遊卡','薄外套','保溫水壺','行動電源','耳機和鑰匙','安全帽與雨衣','防曬用品','車票與證件','備用口罩','輕便背包']}
+    ],
+    causes:['氣象預報說午後會有短暫陣雨','今天剛好遇到連假前的下班車潮','主要幹道附近正在進行道路施工','早上起床的時候比平常晚了十分鐘','最近鋒面通過氣溫掉得很快','車站周邊的停車位一向不好找','今天要拜訪的地點離捷運站有點距離','尖峰時段的公車常常要等比較久','跨縣市開會需要精準銜接轉乘班次','夏季午後雷陣雨常常來得又急又猛','大型活動散場時周邊路段容易回堵','寒流來襲早晚溫差特別明顯'],
+    goals:['避免在半路塞車耽誤時間','避免臨時下雨淋成落湯雞','讓轉車銜接更順暢','省去繞路找車位的麻煩','確保能準時抵達約定地點','讓通勤過程少一點焦慮','避免手機沒電聯絡不到人','讓早上的出門流程更從容','降低長途移動的疲憊感','把通勤零碎時間運用得更有效率','減少臨時改路線的手忙腳亂','確保行車與步行的安全'],
+    outcomes:['結果比平常早了十幾分鐘到達','整趟路程意外地相當順暢','剛好避開最擁擠的尖峰時段','在車上還順便讀完幾篇文章','沒有因為天氣變化而手忙腳亂','省下不少等待與轉乘的時間','整天出門在外的節奏輕鬆許多','以後遇到類似天氣就知道怎麼安排了','轉乘銜接得剛剛好完全沒白等','搭大眾運輸反而比開車還省心','沿途看看窗外風景心情也跟著沉澱','準時赴約讓整天開了個好頭']
+  },
+  {
+    id:'study',group:'growth',label:'學習閱讀',
+    subjects:['我','我們','大家','學生','同學','上班族','身邊的朋友','自學者','讀者'],
+    actions:[
+      {v:['整理','複習','重看','補充','歸納','翻閱','精讀','摘錄'],o:['重點筆記','課程講義','專業文章','英文單字','考古題','讀書心得','操作手冊','參考資料','錯題紀錄','專案案例','經典著作','評論專欄','學術論文摘要','圖表數據']},
+      {v:['練習','培養','精進','強化','累積','建立','鍛鍊'],o:['中文打字速度','簡報表達技巧','英文聽力','時間管理習慣','資料分析能力','閱讀專注力','邏輯思考能力','寫作手感','跨領域知識','批判性思考','速讀理解力','口語論述能力']},
+      {v:['報名','參加','安排','規劃','完成','旁聽'],o:['線上課程','讀書會','實作工作坊','週末講座','證照考試','每週學習進度','課後練習題','專題討論','寫作挑戰','外語會話練習']}
+    ],
+    causes:['最近工作中常碰到不熟悉的領域','下個月就要參加重要的檢定考試','先前學過的內容太久沒用有點生疏','覺得自己每天滑手機的時間太多了','剛買了幾本一直想讀的專業書籍','想把零碎的通勤時間好好利用起來','每次做簡報時都希望能表達得更精準','發現有系統地做筆記真的差很多','資訊爆炸的時代更需要深度閱讀','想透過跨領域學習拓展自己的視野','單靠死背硬記很難應付靈活的實務問題','看到朋友持續進修讓自己也很受啟發'],
+    goals:['把容易混淆的觀念徹底釐清','讓輸入與輸出形成正向循環','避免臨時抱佛腳壓力太大','每天累積一點看得見的進步','把學到的知識真正用在實務上','養成穩定且長久的學習節奏','提升解決複雜問題的信心','保持對新事物的好奇心','建立屬於自己的知識架構','訓練自己用簡潔語言說清楚複雜概念','減少碎片化閱讀帶來的焦慮','讓每次練習都有明確的回饋與方向'],
+    outcomes:['一段時間後明顯覺得順手很多','很多原本卡關的觀念突然豁然開朗','閱讀長篇文章時也比較不容易分心','實際運用在工作上馬上就派上用場','每天花二十分鐘其實比想像中容易堅持','回頭翻看筆記時很有成就感','表達想法變得比以前更有條理','慢慢找到最適合自己的學習節奏','原本生硬的專有名詞也變得親切許多','寫報告時引用觀點更加得心應手','發現持之以恆遠比一時衝刺更有效','整個人對未知領域不再那麼畏懼']
+  },
+  {
+    id:'campus',group:'growth',label:'校園升學',
+    subjects:['高中生','我們班','同學們','社團幹部','指導老師','學長姐','小組成員','考生','大家'],
+    actions:[
+      {v:['準備','討論','修改','排練','提交','整合','完成'],o:['探究與實作報告','學習歷程檔案','科展實驗海報','社團成果發表','分組簡報','英文口說測驗','模擬考檢討','自主學習計畫','校刊專題採訪','畢業典禮籌備']},
+      {v:['請教','訪談','蒐集','分析','比對','查閱'],o:['大學科系簡介','歷屆學測題型','實驗數據誤差','圖書館館藏文獻','學長姐的選組經驗','跨校交流心得','志願落點分析','推薦書單']},
+      {v:['利用','善用','安排','調整','維持'],o:['課後自習時間','圖書館安靜座位','社團練習空檔','考前衝刺複習表','小組分工進度','筆記共筆系統']}
+    ],
+    causes:['距離期中考試只剩下不到兩個禮拜','選組與升學志願的截止日期越來越近','社團年度成發剛好撞上段考複習週','實驗課的數據結果和課本預期不太一樣','學習歷程檔案需要整理整學期的反思紀錄','班上正在籌備跨班級的專題發表會','模擬考結束後發現有幾個章節特別薄弱','老師鼓勵大家從生活現象發想研究題目'],
+    goals:['在課業與社團之間取得平衡','把抽象的課本理論和實際操作連結起來','找出自己真正感興趣的科系方向','避免報告前夕才熬夜趕工','讓團隊每個成員都能發揮所長','把平時的點滴累積轉化為具體成果','建立面對大考的穩定心態','提升獨立蒐集資料與查證的能力'],
+    outcomes:['上台發表時獲得老師與同學的一致肯定','原本對未來很迷惘的心情踏實了許多','透過實作才真正體會到課本原理的奧妙','和組員反覆磨合後彼此默契變得超好','段考成績果然比上一次進步了不少','翻開滿滿的筆記本覺得這學期沒白過','學會分配時間後壓力減輕了一大半','這段共同努力的回憶成了高中最珍貴的收穫']
+  },
+  {
+    id:'finance',group:'life',label:'理財消費',
+    subjects:['我','我們','大家','上班族','家人','朋友','小資族','消費者'],
+    actions:[
+      {v:['核對','整理','檢查','記錄','檢視','盤點'],o:['信用卡帳單','每月開銷','水電瓦斯費','發票明細','儲蓄進度','保單內容','訂閱服務清單','轉帳紀錄','報稅資料','家庭收支表','年度固定開支','折舊與維修費用']},
+      {v:['比較','評估','篩選','查詢','研究','衡量'],o:['不同方案的價格','各家賣場的評價','退換貨規定','電信資費方案','長期理財配置','租屋條件','家電耗電量','保險保障範圍','匯率波動趨勢','分期付款利率','商品保固條款']},
+      {v:['控制','調整','規劃','預留','分配','建立'],o:['日常飲食預算','旅遊基金','緊急預備金','每月固定支出','年底採購計畫','定期定額投資','退休儲蓄比例','自我進修預算']}
+    ],
+    causes:['月底結算時發現開銷比預期高了一些','最近各類生活物價都有上漲的趨勢','之前訂閱了好幾個很少使用的線上服務','年底前有一筆較大的固定支出要繳','想趁著換約前重新檢視手上的方案','平常刷卡很方便但容易忘記累計金額','打算明年安排一趟比較長的旅行','報稅季快到了得先把憑證收齊','通膨環境下單靠活存很難維持購買力','網路購物促銷活動太多容易衝動下單','換季家電汰舊換新需要一筆預算','剛出社會想及早建立正確的財務觀念'],
+    goals:['避免月底手頭突然變得緊繃','把錢花在真正重視的地方','減少衝動購物帶來的後悔','清楚掌握每個月的現金流向','替未來多留一點彈性空間','避免重複扣款或忘記繳費','找出能長期省錢又不影響品質的做法','讓財務狀況保持透明安心','分散單一市場波動帶來的風險','區分想要與必要的消費界線','為突發狀況提前做好安全緩衝','讓資產隨著時間穩健累積'],
+    outcomes:['仔細一看才發現省下不少小額浪費','每個月能存下來的比例穩定增加','遇到臨時支出時心裡踏實許多','取消用不到的訂閱後帳單清爽很多','買東西前多想三秒真的少踩很多雷','年底結算時比去年多出不少結餘','理財習慣建立後其實不需要每天盯盤','對未來的生活規劃也更有底氣','原來記帳不只是省錢更是了解自己','財務界線清楚後生活反而更自由','這筆省下來的費用剛好成了進修基金','長期堅持下來複利效應真的很有感']
+  },
+  {
+    id:'health',group:'growth',label:'健康作息',
+    subjects:['我','我們','大家','上班族','朋友','家人','現代人'],
+    actions:[
+      {v:['調整','維持','建立','改善','留意','記錄'],o:['固定作息時間','每天喝水量','睡眠品質','坐姿與螢幕高度','飲食均衡','肩頸放鬆習慣','用眼休息頻率','日常步數','血壓與體脂變化','蛋白質攝取量','午休伸展節奏']},
+      {v:['去','安排去','到','規律去'],o:['公園慢跑半小時','健身房做重訓','附近散步放鬆','泳池游泳','操場快走','診所做例行檢查','家裡做伸展操','練習核心肌群','河濱步道騎單車','上瑜珈課伸展筋骨']},
+      {v:['減少','避免','控制','戒掉','降低'],o:['熬夜滑手機','過量攝取咖啡因','太晚吃宵夜','久坐不動的習慣','過度依賴手搖飲','睡前還在回工作訊息','高油高糖的加工食品','長時間低頭看螢幕']}
+    ],
+    causes:['這陣子常覺得下午特別容易疲倦','整天盯著電腦螢幕肩頸變得非常僵硬','前陣子加班太晚導致作息整個亂掉','年度健檢報告提醒要注意幾項數值','最近天氣轉涼關節容易覺得緊繃','每天坐著的時間幾乎超過八個小時','晚上太晚喝咖啡結果翻來覆去睡不著','覺得體力好像比前幾年下降了一些','季節交替時過敏與感冒特別容易找上門','長時間外食導致蔬果攝取明顯不足','壓力一大就容易靠甜食來紓壓','久未運動爬個樓梯竟然開始氣喘吁吁'],
+    goals:['讓白天的專注力更持久','減少身體長期累積的疲勞','避免小毛病拖成大問題','讓晚上入睡變得更自然順利','維持穩定的新陳代謝與體能','讓工作再忙也能照顧好基本健康','讓情緒和壓力有適當的出口','養成受用一輩子的好習慣','改善腰痠背痛與眼睛乾澀','讓免疫系統保持在良好狀態','找回輕盈有活力的身體感受','預防慢性病提早找上門'],
+    outcomes:['持續兩週後早上起床精神好很多','肩頸痠痛的情況明顯舒緩不少','晚上的睡眠品質變得沉穩許多','下午不用猛灌咖啡也能保持清醒','整個人看起來氣色好了不少','壓力大的時候動一動心情真的會變輕','體能慢慢回來後做什麼事都更有勁','這才發現規律作息比補品更有用','健檢追蹤時幾項紅字都順利回到正常','流完汗洗個熱水澡全身通體舒暢','專注工作的續航力比以前強了一截','身體變輕鬆後連脾氣都溫和了許多']
+  },
+  {
+    id:'psychology',group:'growth',label:'心理溝通',
+    subjects:['我們','每個人','現代人','朋友之間','團隊成員','職場新人','家人之間','大家'],
+    actions:[
+      {v:['練習','學習','試著','建立','保持','培養'],o:['情緒覺察','換位思考','理性溝通','健康的人際界線','深度傾聽','正向自我對話','壓力調適方法','接納不完美的心態','適度拒絕的勇氣','誠實表達感受']},
+      {v:['面對','處理','釐清','放下','緩解','克服'],o:['內心的焦慮感','無謂的比較心理','職場人際衝突','完美主義的執念','對未知的恐懼','溝通產生的誤解','突如其來的挫折','長期的情緒內耗','過度迎合他人的壓力']},
+      {v:['透過','藉由','善用','運用'],o:['寫日記沉澱思緒','深呼吸穩定情緒','散步轉換心情','與信任的朋友深談','條列式拆解煩惱','暫時遠離社群媒體']}
+    ],
+    causes:['社群媒體上到處都是光鮮亮麗的比較','面對高壓環境時很容易陷入自我懷疑','有時一句無心的話卻引發雙方的誤會','習慣把所有責任往自己身上攬讓人喘不過氣','生活中難免會遇到努力卻不如預期的時刻','忙碌久了常常忽略自己內心真實的感受','世代觀念的差異讓家庭對話變得敏感','過度追求每件事都滿分反而寸步難行'],
+    goals:['避免情緒累積到最後一次爆發','讓彼此在尊重的前提下說出真心話','把注意力拉回自己能掌控的事情上','減少胡思亂想消耗掉的心理能量','在逆境中維持心理韌性與彈性','建立更真誠且長久的人際關係','學會區分事實與主觀臆測','讓自己在獨處時也能感到平靜踏實'],
+    outcomes:['說開之後才發現很多誤會其實微不足道','心態轉個彎整個世界頓時海闊天空','不再盲目和別人比較後輕鬆了許多','原本緊繃的關係慢慢找回自在的距離','面對批評時也能客觀吸收而不再玻璃心','每天睡前腦袋安靜多了不再反覆內耗','發現溫柔而堅定其實最有溝通力量','整個人散發出更沉穩自信的氣場']
+  },
+  {
+    id:'leisure',group:'life',label:'休閒社交',
+    subjects:['我','我們','朋友','大家','家人','幾個老同學'],
+    actions:[
+      {v:['約朋友去','安排去','去','順道去'],o:['巷口咖啡店坐坐','美術館看展覽','郊區走步道','夜市逛逛吃東西','書店翻翻新書','電影院看場電影','海邊吹吹風','老街散步拍照','餐廳聚餐聊天','公園野餐曬太陽','獨立音樂演出現場']},
+      {v:['預訂','確認','查詢','安排','規劃'],o:['週末住宿','來回車票','餐廳座位','一日遊行程','展覽門票','聚會時間和地點','伴手禮清單','行李打包項目','露營裝備清單','攝影取景路線']}
+    ],
+    causes:['這幾個禮拜一直忙著趕進度都沒休息','好久沒和以前的朋友見面聊聊天了','難得遇上天氣晴朗又涼爽的週末','最近市區剛好有個口碑不錯的新展覽','想趁著連假前把行程先敲定下來','聽同事推薦了一間氣氛很好的小店','這陣子一直待在室內很想出門透透氣','再過兩週就是朋友的生日聚會','秋高氣爽正是適合走訪郊山的好時節','想趁著淡季避開人潮好好放空幾天'],
+    goals:['讓緊繃的心情好好充電一下','避開熱門時段大排長龍的困擾','替忙碌的日常留下一點期待','和大家敘敘舊分享最近的生活','換個環境激發一點新的靈感','讓整趟出門輕鬆自在不趕行程','拍些照片記錄難得的相聚時光','順便探索平常很少經過的街區','享受慢步調的假日氛圍','把累積已久的疲勞徹底釋放'],
+    outcomes:['回來之後整個人重新充滿電','和朋友聊完天覺得很多煩惱都變小了','實際走訪後比網路上的評價還要喜歡','沒有把行程排太滿反而玩得最盡興','意外發現巷子裡藏著很棒的小店','度過了一個非常放鬆愉快的週末','回來上班時心情比平常輕快許多','大家還約好下個月再一起出門走走','相機裡存滿了讓人會心一笑的風景','這才發現短暫抽離日常其實非常必要']
+  },
+  {
+    id:'travel',group:'life',label:'旅遊飲食',
+    subjects:['旅客','我們','這趟旅程中的夥伴','當地居民','攝影愛好者','登山客','家人'],
+    actions:[
+      {v:['造訪','探訪','漫步','走訪','深入'],o:['花東縱谷稻田','山城古老茶館','北海岸奇岩地景','南部百年老街','高山森林步道','漁港直送市場','原住民文化部落','鐵道支線小站','溫泉鄉山谷','離島潮間帶']},
+      {v:['品嘗','尋找','體驗','紀錄','感受'],o:['在地傳統小吃','手採高山烏龍茶','季節限定農產','手工柴燒窯烤麵包','夜市人氣攤位','漁村現撈海鮮','古早味甜品冰店','慢活民宿早餐','職人手作工藝','山林晨霧光影']}
+    ],
+    causes:['平常待在鋼筋水泥的城市裡太久了','各地農產隨著四季更迭展現不同風味','台灣雖然不大卻擁有山海相連的多變地形','越來越多人喜歡放慢步調的深度小旅行','老街巷弄裡藏著許多世代傳承的手藝','鐵道沿線的小站往往保留著純樸風情','趁著花季盛開總想親自到現場看一看','聽聞這間傳承三代的老店味道始終如一'],
+    goals:['用雙腳重新認識這片土地的細節','支持用心經營的在地小農與職人','避開走馬看花的觀光行程','在自然山海之間找回內心的寧靜','記錄不同鄉鎮獨特的飲食記憶','體驗課本上讀不到的風土人情','讓每一次旅行都留下深刻的感官印象','與旅伴共享難得無拘無束的時光'],
+    outcomes:['一口咬下濃郁的在地香氣令人回味無窮','站在山頂俯瞰雲海瞬間忘卻所有塵囂','和老闆閒聊聽見許多動人的地方故事','放慢腳步後連微風與蟬鳴都格外清晰','這趟小旅行成了今年最難忘的記憶','帶回家的不只是伴手禮更是滿滿能量','原來不必飛出國身邊就有絕美風景','回來後忍不住開始翻地圖計畫下一站']
+  },
+  {
+    id:'society',group:'society',label:'社會公共',
+    subjects:['社會大眾','公民團體','地方政府','專家學者','媒體記者','社區居民','年輕世代','政策制定者','研究機構'],
+    actions:[
+      {v:['關注','探討','檢視','關心','研究','監督','追蹤'],o:['公共運輸規劃','行人交通安全','居住正義與社會住宅','高齡化長照資源','偏鄉教育差距','勞動權益保障','數位落差問題','都市更新透明度','食安檢驗制度','網路假訊息防制']},
+      {v:['強化','建立','提升','改善','落實','修正'],o:['媒體識讀能力','公民參與機制','跨世代對話管道','無障礙公共空間','防災預警系統','法規執行效率','社區互助網絡','公開資料透明度','消費者保護條例']}
+    ],
+    causes:['近年來超高齡社會與少子化趨勢越來越明顯','網路資訊傳播極快卻常夾雜未經查證的謠言','城市發展過程中常面臨開發與保存的兩難','許多公共議題牽涉不同族群的切身利益','極端天氣讓基礎設施的防災韌性備受考驗','隨著產業結構轉變新型態勞動關係不斷湧現','公眾對於施政透明與程序正義的期待日益提高','地方創生需要青年返鄉與在地資源共同配合'],
+    goals:['在多元意見中尋求最大公約數','避免偏頗資訊誤導公共討論的方向','讓弱勢群體的聲音也能被制度看見','確保政策執行兼顧效率與公平正義','提升整體社會面對危機的應變能力','縮小城鄉之間的資源與機會落差','鼓勵更多民眾主動關心身邊的公共事務','為下一代打造更安全友善的生活環境'],
+    outcomes:['理性思辨的風氣讓公共討論更有建設性','透過多方協商終於擬出兼顧各界的折衷方案','社區居民齊心參與讓閒置空間重獲新生','資訊公開透明後民眾的信任度明顯提升','越來越多青年願意投入地方創生與志願服務','制度逐步完善讓第一線執行人員更有依循','查證習慣普及後謠言的擴散速度大幅減緩','這證明每一個公民的小小行動都能累積改變']
+  },
+  {
+    id:'science',group:'society',label:'自然科學',
+    subjects:['科學家','研究團隊','氣象專家','生態保育員','環境工程師','天文愛好者','跨國實驗室','學者們'],
+    actions:[
+      {v:['觀測','分析','追蹤','模擬','研究','驗證','監測'],o:['全球氣候變遷趨勢','海洋酸化與珊瑚白化','太陽能與風力發電效率','地震板塊活動規律','候鳥遷徙路線','空氣品質與懸浮微粒','再生能源儲能技術','生物多樣性指標','深海生態系統','太空望遠鏡影像']},
+      {v:['推動','研發','導入','評估','落實','推廣'],o:['循環經濟模式','減碳淨零技術','水資源回收系統','濕地生態復育','塑膠替代材料','智慧電網調度','環境影響評估','節能建築設計','永續農業耕作']}
+    ],
+    causes:['全球平均氣溫近年屢創歷史新高','極端乾旱與強降雨對農業與水庫構成嚴峻挑戰','化石燃料過度消耗加劇了溫室效應','人類活動開發正不斷壓縮野生動物的棲地','海洋廢棄物與微塑膠已進入食物鏈循環','能源轉型需要兼顧供電穩定與環境友善','人工智慧與大數據為科學觀測帶來嶄新工具','跨領域合作讓過去難以解開的謎題露出曙光'],
+    goals:['減緩極端氣候對人類與生態的衝擊','找出兼顧經濟發展與環境永續的平衡點','提高自然災害預警的準確度與反應時間','守護珍貴的原生種與脆弱棲地','降低工業製程的碳排放與資源浪費','讓再生能源成為穩定可靠的日常電力來源','把深奧的科學數據轉化為大眾易懂的知識','為地球留下一套可長久運作的生態防線'],
+    outcomes:['經過多年復育原本瀕危的物種數量逐漸回升','新世代儲能技術讓綠電調度更加穩定可靠','精準的氣象模型成功協助各地提早防災避險','越來越多人開始在日常生活中實踐減塑節能','這項突破性發現為能源領域開啟了全新可能','長期監測數據成為制定環境政策的重要依據','跨國資料共享大幅加速了科學驗證的進程','自然與科技的良性共生展現出令人振奮的前景']
+  },
+  {
+    id:'culture',group:'humanities',label:'歷史人文',
+    subjects:['策展團隊','文史工作者','作家','建築師','藝術家','觀眾','歷史研究者','博物館志工','讀者們'],
+    actions:[
+      {v:['修復','保存','記錄','整理','詮釋','呈現','推廣'],o:['百年歷史古蹟','地方口述歷史','傳統工藝技法','當代文學作品','古典音樂演出','台灣美術史料','老戲院建築美學','原住民神話傳說','戲劇舞台創作','珍貴黑白老照片']},
+      {v:['透過','運用','結合','藉由'],o:['沉浸式展覽設計','數位典藏技術','跨界藝術合作','走讀導覽活動','紀錄片影像敘事','社區文史工作坊']}
+    ],
+    causes:['許多見證時代變遷的老建築正面臨拆遷危機','隨著老一輩匠師逐漸凋零傳統技藝急需傳承','現代生活節奏飛快讓人很少停下來感受美學','不同族群交會的歷史塑造了台灣豐富的文化底蘊','數位科技讓珍貴文物得以突破時空限制被看見','一場好的展覽往往能開啟跨世代的情感共鳴','文字與影像承載著一座城市共同的集體記憶','重新回望歷史脈絡有助於理解當下的社會現象'],
+    goals:['讓逐漸被遺忘的地方故事重新被聽見','在傳統工藝與現代設計之間找到新生命','培養大眾欣賞多元藝術與建築美學的眼光','完整保留珍貴的史料供後世研究參考','拉近藝術場館與日常生活的距離','透過文化交流促進不同族群之間的理解','讓年輕世代對自身土地的歷史產生認同感','替快速變動的時代留下溫柔而深刻的人文註腳'],
+    outcomes:['老宅活化後成為結合書店與展演的熱門據點','展覽開幕後吸引許多親子與學生前來細細品味','傳統紋樣融入當代設計竟然激盪出驚豔火花','聽完導覽後走在熟悉的街道上頓時有了全新感受','數位典藏上線讓世界各地的讀者都能自由查閱','這部紀錄片細膩的敘事讓全場觀眾動容不已','文化資產不再只是冰冷的標本而是活在日常裡','原來理解過去正是我們走向未來最穩固的力量']
+  },
+  {
+    id:'law',group:'society',label:'法政司法',
+    subjects:['執業律師','檢察官','法官','法學教授','立法院委員會','法務團隊','當事人','監察委員','公證人','仲裁庭','行政機關'],
+    actions:[
+      {v:['審理','審查','研擬','檢視','闡釋','適用','援引','釐清','修訂'],o:['憲法解釋案','民事契約爭議','著作權侵權訴訟','行政救濟程序','刑事舉證責任','商標註冊條例','專利授權條款','個人資料保護法','勞動基準規範','強制執行裁定','消費者權益法案','環境法規罰則','國家賠償要件','跨國司法互助協議']},
+      {v:['進行','推動','落實','啟動','聲請','完成'],o:['庭前調解與和解','證據保全程序','法制評估與聽證','合憲性審查','辯護策略討論','公開裁判書檢索','國民法官制度宣導','智慧財產權佈局','合規稽核作業']}
+    ],
+    causes:['科技演進衍生出許多現行法條尚未涵蓋的灰色地帶','契約簽署前若未逐條核對很容易埋下履約糾紛','社群時代的言論邊界與名譽權保護經常產生拉鋸','跨國電子商務蓬勃發展讓管轄權與稅務認定變得棘手','司法訴訟往往耗時費力讓當事人承受沉重煎熬','人工智慧生成內容的著作權歸屬正引發全球熱議','企業併購與授權交易涉及龐雜的法規遵循義務','民眾對於司法透明度與量刑一致性的期待越來越高'],
+    goals:['確保程序正義與實體公平並重','避免模糊條文在實務上引發無謂爭訟','保障創作者與消費者的合法權益','建立明確且具可預測性的法治環境','透過和解與仲裁大幅降低社會訴訟成本','讓一般民眾更容易理解艱澀的法律用語','防範權力濫用並維護憲政分權制衡','使法規修訂能夠與時俱進貼合社會脈動'],
+    outcomes:['雙方在調解庭上達成共識免去了漫長官司','判例確立後業界終於有明確的法遵依循','條文修正後過去常見的消費陷阱大幅減少','公開透明的審理過程贏得了社會大眾的信賴','及早做好契約審閱成功替公司擋下鉅額賠償風險','法學界與實務界的對話讓制度漏洞得以補齊','判決理由層次分明令正反雙方皆心服口服','法治精神落實於日常才能撐起穩固的公民社會']
+  },
+  {
+    id:'medicine',group:'growth',label:'醫學生技',
+    subjects:['主治醫師','臨床研究員','藥師','護理團隊','公衛專家','生技團隊','病理科醫師','復健師','營養師','醫療機構'],
+    actions:[
+      {v:['進行','評估','追蹤','執行','優化','分析','驗證'],o:['基因定序檢測','臨床試驗數據','精準醫療療程','免疫療法反應','病理切片判讀','流行病學調查','疫苗保護力評估','微創手術預後','神經傳導檢查','內分泌代謝指標','抗生素抗藥性監測','早期癌症篩檢']},
+      {v:['關注','研擬','強化','調整','推廣','建立'],o:['罕見疾病照護網','用藥安全與劑量控制','術後物理復健計畫','院內感染管制機制','遠距醫療診療平台','銀髮族失智預防','心理創傷干預方案','急診分級轉診制度','器官捐贈登錄流程']}
+    ],
+    causes:['全球人口高齡化使慢性病與退化性神經疾病日益普遍','新型病原體變異快速讓防疫與疫苗研發刻不容緩','過度依賴廣效抗生素正逐漸催生棘手的超級細菌','許多重大疾病初期症狀極為隱微容易錯失黃金治療期','臨床診斷除了儀器數據還需綜合考量病患的體質差異','醫療人力長期吃緊亟需透過智慧輔助工具減輕負擔','網路流傳的偏方常讓病患延誤正規診療的寶貴時機','跨國藥廠與學術機構正加速投入基因編輯與細胞治療'],
+    goals:['大幅提高重症早期發現與治癒的機率','降低侵入性治療帶來的副作用與併發症','讓偏鄉與行動不便者也能享有同等醫療品質','避免藥物交互作用危害病患的生理機能','建立以病患為中心的全人照護與醫病信任','縮短新藥從實驗室走向臨床應用的審查週期','普及正確的衛教觀念破除似是而非的健康謠言','減輕家屬在長期照護過程中的身心與經濟壓力'],
+    outcomes:['微創技術成熟讓病患術後恢復期縮短了一大半','精準用藥成功大幅減輕化療期間的不適症狀','透過定期篩檢許多潛在病變都在初期便妥善處置','遠距會診上線後偏鄉診所也能即時獲得醫學中心支援','醫護團隊細心衛教讓病患與家屬安心配合療程','臨床數據證實新療法在安全性與療效上皆表現亮眼','跨科別整合門診省去長輩反覆奔波掛號的辛勞','醫學進步與人文關懷並行才是最溫暖的治癒力量']
+  },
+  {
+    id:'economy',group:'work',label:'總經貿易',
+    subjects:['經濟學家','中央銀行','分析師','跨國企業','出口廠商','金融機構','產業協會','投資團隊','貿易談判代表'],
+    actions:[
+      {v:['研判','追蹤','評估','因應','調整','分析','檢視'],o:['全球景氣循環','央行利率決策','匯率劇烈波動','關稅壁壘衝擊','供應鏈重組趨勢','通貨膨脹壓力','貿易逆差結構','債券殖利率倒掛','原物料價格震盪','外資資金流向','財政赤字風險','勞動市場供需']},
+      {v:['推動','佈局','強化','拓展','加速','執行'],o:['半導體先進製程','產業數位轉型','企業併購與策略聯盟','新興市場出口通路','高附加價值品牌','跨境資本運作','反壟斷合規審查','綠能供應鏈認證','專利護城河建構']}
+    ],
+    causes:['地緣政治緊張促使各國重新審視關鍵零組件的供應安全','主要經濟體連續升息對消費動能與房市估值造成深遠影響','原物料與海運運價起伏不定大幅壓縮製造業的毛利空間','人工智慧算力需求暴增帶動伺服器與晶圓代工產能滿載','人口紅利消退讓傳統勞力密集產業不得不加速自動化','匯率短期急升急貶直接牽動出口導向企業的帳面損益','碳關稅機制逐步上路使綠色製造從口號變成入場門票','全球資金在高利率環境下更傾向尋找穩健且具現金流的標的'],
+    goals:['分散單一市場與單一產區的系統性風險','在通膨與經濟成長之間拿捏精準的政策平衡','提升台灣關鍵產業在國際價值鏈中的不可替代性','降低匯兌損失與原物料波動對營運的衝擊','協助中小企業順利跨越轉型門檻開拓海外商機','維護資本市場的流動性與價格發現機能','確保金融體系具備足夠的資本緩衝抵禦黑天鵝事件','創造長期且具包容性的實質薪資成長'],
+    outcomes:['提前分散生產據點讓企業在變局中依然穩健出貨','毛利率在導入高階產品線後創下近五年新高','審慎的避險操作成功守住整年度的營業利益','產業升級不僅擺脫削價競爭更打入歐美一線大廠供應鏈','穩定的貨幣政策有效安撫市場恐慌並抑制物價預期','研發投入開花結果讓公司在國際展會上大放異彩','透明的財報揭露贏得長期機構法人的青睞與支持','這波景氣逆風反而成為檢驗企業體質的絕佳試金石']
+  },
+  {
+    id:'philosophy',group:'humanities',label:'哲學思辨',
+    subjects:['哲學家','思想家','大學生','評論者','人文學者','思考者','研究者','講座講者','辯論隊員'],
+    actions:[
+      {v:['探討','反思','檢視','辨析','思辨','追問','批判','詮釋'],o:['道德倫理困境','因果推論謬誤','自由意志與決定論','功利主義的極限','知識論的驗證邊界','科學典範的轉移','演繹與歸納邏輯','科技發展的人本價值','語言與思考的關係','藝術美學的本質','正義與平等的權衡','存在意義的追尋']},
+      {v:['拆解','釐清','建構','挑戰','驗證','比較'],o:['論證背後的隱含前提','二元對立的思維盲點','主觀偏見與客觀事實','東西方哲學傳統','社會契約的合理性','直覺判斷與理性分析','演算法決策的倫理責任']}
+    ],
+    causes:['現代社會習慣追求快速標準答案卻很少停下來檢視前提','人工智慧與基因科技正不斷衝擊人類原有的倫理邊界','許多網路論戰之所以各說各話往往源於核心概念定義模糊','功利取向的衡量標準有時會忽略無形卻珍貴的人文尊嚴','面對複雜的道德兩難單靠非黑即白的立場難以服人','回顧思想史常會發現當代的困惑其實早有先哲深思過','資訊同溫層容易讓人把習慣的偏見誤認為理所當然的真理','在高度專業分工的時代更需要跨領域的哲學反思來整合視野'],
+    goals:['培養獨立思考與辨識邏輯謬誤的能力','在傾聽異見的過程中拓寬自身的認知邊界','學會區分情緒宣洩與有理有據的理性論證','於科技浪潮中守住以人為本的核心價值','跳脫慣性框架重新審視習以為常的假設','在充滿不確定性的世界裡安頓內心的價值座標','讓公共辯論從立場攻防昇華為深度的思想交流','鍛鍊抽絲剝繭直指問題本質的洞察力'],
+    outcomes:['經過層層辯證原本混沌不清的爭點終於豁然開朗','學會檢視隱藏前提後看新聞評論不再輕易被帶風向','課堂上激烈的蘇格拉底式提問激盪出許多驚喜火花','這場對談讓不同背景的聽眾都帶回了值得反覆咀嚼的課題','哲學訓練看似抽象卻在面對人生重大抉擇時格外受用','當人們願意承認認知有限真正的理解與包容才得以開始','反覆推敲命題的嚴謹態度連帶提升了寫作與決策品質','原來提出一個好問題往往比急著給出答案更有力量']
+  },
+  {
+    id:'literature',group:'humanities',label:'文學出版',
+    subjects:['小說家','散文家','詩人','文學評論家','資深編輯','譯者','獨立書店店長','出版團隊','讀者'],
+    actions:[
+      {v:['撰寫','推敲','賞析','校勘','翻譯','出版','編輯','評析'],o:['長篇歷史小說','抒情散文集','現代詩韻律與意象','古典詩詞典故','敘事視角與伏筆','隱喻與象徵修辭','經典文學新譯本','作家珍貴手稿','深度書評專欄','地方誌與非虛構寫作','文言文白話注釋','劇本對白節奏']},
+      {v:['舉辦','策劃','推動','參與','維持','探索'],o:['獨立書店朗讀夜','新書發表座談會','文學獎評審討論','紙本書裝幀設計','有聲書與電子書排版','跨語種版權交流','閱讀推廣計畫']}
+    ],
+    causes:['短影音盛行讓大眾花在靜心閱讀長篇文本上的時間日益稀缺','優秀的文學作品往往能以細膩筆觸照見時代底層的微光','翻譯經典著作不只是字面轉換更考驗譯者對文化語境的拿捏','實體書店雖然面臨營運考驗卻依然是城市裡無可取代的精神綠洲','一部結構嚴謹的小說常在開頭就埋下令人拍案叫絕的伏筆','從手稿修訂、編輯校對到封面裝幀每本書都凝聚了無數心血','重讀少年時代看過的經典往往會隨著閱歷增長讀出截然不同的況味','母語書寫與方言詞彙承載著土地最真實的呼吸與情感溫度'],
+    goals:['在喧囂的時代裡保留一方慢下來與文字對話的靜土','透過精準而富感染力的修辭傳達難以言喻的生命經驗','讓優質的本土原創作品有機會跨越語言走向國際書市','幫助讀者欣賞文本背後的歷史脈絡與敘事巧思','維持出版品質在字斟句酌中守住文字的尊嚴','吸引更多年輕讀者走進書店感受翻閱紙頁的觸感','透過多元書寫替被忽略的族群與記憶留下見證','讓閱讀成為滋養想像力與同理心的日常習慣'],
+    outcomes:['這本小說以克制卻飽含張力的筆觸讀來令人掩卷嘆息','細膩的譯筆完整保留了原作的機智幽默與節奏韻味','朗讀會現場書友們熱烈分享各自被某句話擊中的瞬間','講究的紙質與留白排版讓整本書本身就像一件藝術品','經過編輯反覆校勘與潤飾全書的敘事流暢度躍升一階','這篇非虛構報導引發廣大迴響也促成後續的社會關注','深夜泡一杯熱茶沉浸在字裡行間是最奢侈的療癒時光','好文字總能在多年以後依然跨越時空輕輕叩響讀者的心門']
+  },
+  {
+    id:'architecture',group:'humanities',label:'建築空間',
+    subjects:['建築師','空間設計師','結構技師','都市規劃師','營造團隊','景觀設計師','文資審議委員','住戶'],
+    actions:[
+      {v:['規劃','設計','檢討','評估','優化','打造','修繕'],o:['建築自然採光與通風','鋼骨結構耐震性能','清水模與紅磚立面','傳統木構大木作','街角騎樓與步行廊道','綠建築隔熱與節能','老屋結構補強工法','室內隔音與聲學配置','社區共享中庭空間','城市天際線與景觀軸線','無障礙坡道與動線','雨水回收與透水鋪面']},
+      {v:['勘查','測繪','協調','落實','呈現'],o:['歷史街區風貌保存','基地日照與風場模擬','建材耐久性與維護成本','施工品質與工地安全','空間尺幅與人體工學','自然光影隨四季的變化']}
+    ],
+    causes:['台灣位處地震帶且氣候濕熱潮濕對建築結構與通風提出雙重考驗','高密度都會區裡每一吋公共綠地與採光縫隙都顯得彌足珍貴','過去只重坪效的封閉格局已難以滿足現代人對彈性生活的需求','老舊街區在都市更新與歷史肌理保存之間往往需要細膩權衡','極端高溫讓建築外殼的遮陽隔熱與節能減碳成為首要課題','一座優秀的公共建築不該只是華麗地標更要能友善擁抱街頭行人','天然木石與紅磚在歲月洗禮下會呈現出人造建材難以取代的溫潤質感','良好的聲學隔音與流暢動線會默默決定居住者每天的幸福感'],
+    goals:['讓陽光與自然風自由穿梭在室內的每個角落','兼顧結構安全、施工品質與長遠的維護便利性','賦予閒置老建築符合當代機能的嶄新生命','透過退縮廣場與綠蔭廊道改善街區的微氣候','在預算與基地條件限制下創造最大空間餘裕','讓建築與周邊山海地景和諧共鳴而非突兀聳立','降低空調與照明能耗實踐真正的永續綠建築','打造讓人走進去就自然放慢腳步的溫暖場域'],
+    outcomes:['午後斜陽穿過格柵在清水模牆面投下迷人的幾何光影','引入自然對流後即使盛夏室內也比改造前涼爽了三度','老倉庫改建成的圖書館成了居民週末最愛流連的客廳','這棟兼顧耐震與美學的作品一舉奪下年度建築大獎','打開原本封閉的隔間後整個家變得寬敞通透又好互動','重新鋪設的透水步道讓豪雨過後不再積水難行','細膩的工藝收邊經得起近距離檢視也更耐用好清潔','好的空間設計總能在無聲無息中溫柔形塑人們的生活方式']
+  },
+  {
+    id:'arts',group:'humanities',label:'藝術電影',
+    subjects:['導演','攝影師','樂團指揮','畫家','陶藝家','舞台設計師','配樂師','劇團演員','藝評人','觀眾'],
+    actions:[
+      {v:['創作','編排','雕琢','演繹','捕捉','呈現','鑑賞'],o:['交響樂團宏偉樂章','弦樂四重奏細膩對話','水墨畫的留白意境','油畫厚重色彩層次','手工拉坯陶藝器皿','版畫與雕塑造型張力','電影長鏡頭調度','剪輯節奏與蒙太奇','舞台燈光與音效氛圍','攝影構圖與光影對比','原創配樂情感鋪陳','實驗劇場肢體語言']},
+      {v:['籌備','排練','觀賞','記錄','剖析','探索'],o:['美術館大型回顧展','國際影展競賽片','戶外草地音樂會','幕後花絮與訪談','跨界多媒體裝置藝術','傳統戲曲當代改編']}
+    ],
+    causes:['一幅打動人心的畫作往往在寫實與抽象之間保留了想像空間','電影透過畫面、剪輯與配樂的精密交織能在兩小時內濃縮一生悲歡','現場音樂會的空氣震動與呼吸共鳴是任何錄音串流都無法完全複製的','手作陶藝從練土、拉坯、上釉到窯燒每一步都充滿不可預期的驚喜','當代藝術越來越多地打破單一媒材界線結合影像、聲音與空間互動','舞台劇演員在無數次彩排中反覆打磨語氣停頓只為現場那一刻的真實','好的攝影構圖懂得做減法讓觀者視線自然聚焦在最有故事的主體上','週末走進美術館或電影院能讓麻木的感官重新被美感喚醒'],
+    goals:['突破既定審美框架展現獨樹一幟的藝術語彙','透過細膩的光影與聲音設計引領觀眾進入故事核心','在商業市場與創作純粹性之間找到可長可久的平衡','讓藝術走出象牙塔成為大眾都能自在親近的日常養分','精準掌控節奏留白讓情緒有足夠空間發酵迴盪','藉由跨界合作激盪出超越單一領域的感官體驗','忠實記錄創作過程中的掙扎、靈感與自我突破','留下經得起時間考驗且能反覆玩味的經典作品'],
+    outcomes:['最後一顆長鏡頭緩緩拉遠全場觀眾久久不願離席','弦樂與管樂在音樂廳穹頂下交織出令人起雞皮疙瘩的和聲','出窯瞬間釉色呈現出獨一無二的溫潤冰裂紋理令人驚豔','這場融合科技與水墨的沉浸特展讓大人小孩都流連忘返','演員絲絲入扣的內心戲讓台下不少人紅了眼眶','極簡卻充滿張力的舞台燈光完美烘托出劇本的荒誕與深情','看完展覽走出館外連街頭尋常的夕陽都變得像幅畫','藝術或許無法立刻解決現實難題卻能替靈魂撐開一片遼闊天空']
+  },
+  {
+    id:'geography',group:'society',label:'地理農林',
+    subjects:['地理學者','水土保持技師','青農','林務人員','海洋生態學家','地質調查員','氣象觀測員','茶農','漁村青年'],
+    actions:[
+      {v:['調查','測繪','守護','復育','管理','觀察','記錄'],o:['河川流域沖積平原','活動斷層與火山地形','黑潮洋流與潮汐變化','沿海紅樹林濕地','珊瑚礁生態系健康','高海拔檜木原始林相','山坡地梯田與茶園','古圳水利灌溉系統','農田土壤肥力與微生物','野生動物生態廊道','季風氣候與降雨分布']},
+      {v:['推廣','實踐','導入','推動','檢視'],o:['友善土地有機農法','休耕輪作與綠肥栽培','山坡地水土保持工法','里山倡議與生態旅遊','責任漁業與限漁規範','原生樹種造林計畫','農產品產銷履歷制度']}
+    ],
+    causes:['台灣島嶼面積雖小卻在短短數十公里內涵蓋熱帶海岸到寒帶高山','陡峭地形加上豐沛颱風豪雨讓山區邊坡與河川整治始終是一大考驗','黑潮暖流沿著東岸北上孕育了豐富多樣的洄游魚類與鯨豚生態','長年慣行農法過度施用化肥與農藥正悄悄削弱農田土壤的自我修復力','沿海濕地與紅樹林不僅是候鳥中繼站更是抵擋暴潮侵襲的天然屏障','高山茶園在雲霧繚繞與日夜溫差滋養下孕育出層次分明的甘醇茶韻','氣候異常使梅雨季與乾旱期變得難以捉摸直接考驗水庫與農灌調度','越來越多返鄉青年結合科學監測與傳統農藝為偏鄉農村注入新活水'],
+    goals:['在農業生產與自然棲地保育之間取得永續平衡','減緩海岸線退縮與山坡地土石流的潛在威脅','恢復土壤健康並減少化學藥劑對水源的汙染','保存珍貴的原生植物多樣性與百年水利文化','建立透明的產地溯源機制讓消費者買得更安心','透過環境教育讓大眾認識腳下這座島嶼的地質脈動','協助傳統農漁村發展兼具生態與經濟價值的特色產業','讓山林溪流與海洋資源得以生生不息地傳給下一代'],
+    outcomes:['改採草生栽培後果園裡重新出現螢火蟲與蛙鳴的熱鬧景象','紅樹林復育有成讓冬季前來棲息的候鳥族群數量年年攀升','精準滴灌系統上線後不僅省水三成作物甜度還明顯提高','實地走訪斷層露頭與河階地形課本上的地理名詞頓時鮮活起來','友善耕作的當季稻米與蔬果憑藉紮實風味贏得市場口碑','完善的水土保持工程讓山區聚落安然度過數次豪雨考驗','淨灘與生態監測行動串聯起在地學校與居民的守護力量','敬畏自然並順應地景節奏才是與這座島嶼長久共處的智慧']
+  },
+  {
+    id:'engineering',group:'work',label:'能源工程',
+    subjects:['研發工程師','物理學家','航太團隊','能源專家','材料科學家','機械技師','自動化團隊','研究員'],
+    actions:[
+      {v:['研發','測試','改良','優化','模擬','部署','驗證'],o:['離岸風電與地熱發電','高密度固態鋰電池','綠氫製程與燃料電池','高效率光電轉換元件','超導體材料特性','量子運算糾錯演算法','低軌衛星通訊軌道','無人機自主避障系統','工業機器人精密產線','奈米塗層散熱技術','高功率雷射加工設備','光纖高速傳輸網路']},
+      {v:['校準','檢驗','強化','分析','突破'],o:['熱力學轉換效率','電磁波干擾屏蔽','感測器量測精度','結構疲勞與耐用極限','電網儲能削峰填谷','極端低溫與真空耐受度']}
+    ],
+    causes:['淨零碳排目標正推動全球能源結構從化石燃料大步邁向多元綠能','再生能源受天候影響具間歇性因此大型儲能系統成為成敗關鍵','航太與半導體製程對零件公差的要求已精細到微米甚至奈米等級','低軌衛星星座快速擴張讓偏遠山區與遠洋船隻也能享有高速連網','傳統矽基晶片微縮逐漸逼近物理極限促使學界探索全新材料架構','自動化智慧工廠需整合感測器、機器視覺與即時控制才能穩定運轉','極端高溫與強風鹽害對離岸風機葉片與基座材料形成嚴苛考驗','核融合與超導研究雖然挑戰重重卻承載著人類終極潔淨能源的夢想'],
+    goals:['大幅提升能源轉換效率並降低單位發電成本','強化關鍵零組件的自主研發與量產良率','確保高精密儀器在嚴苛環境下依然穩定運作','縮短無人載具與機器人的反應延遲提高作業安全','突破材料散熱與電池壽命瓶頸延長設備服役週期','建立兼具韌性與智慧調度能力的現代化電網','將實驗室的前瞻物理原理轉化為可落地的工程產品','為產業升級與永續能源奠定無可撼動的技術基石'],
+    outcomes:['新一代電池模組通過嚴格穿刺與高溫測試安全性大幅躍升','導入自動光學檢測後產線良率從九成二穩定攀升至九成九','低軌衛星終端成功在深山測得流暢訊號大幅改善防災通訊','精密感測器即時回傳振動頻譜提前預警了軸承磨損危機','這套智慧儲能系統在用電尖峰順利扛起區域穩壓重任','歷經數百次風洞模擬修正新翼型設計讓發電效率提升近一成','跨國研究團隊發表的突破性論文為材料工程開啟全新篇章','紮實的基礎科學與一絲不苟的工程精神終究會結出碩果']
+  },
+  {
+    id:'history',group:'humanities',label:'歷史考古',
+    subjects:['歷史學者','考古團隊','博物館員','人類學家','田野調查員','文獻修復師','教授','史學愛好者'],
+    actions:[
+      {v:['考證','發掘','解讀','比對','修復','整理','梳理'],o:['史前文化層遺址','青銅器銘文與甲骨文','大航海時代貿易港口','絲綢之路商旅文獻','文藝復興思想脈絡','工業革命社會變遷','清代契約與古碑銘','近代憲政與啟蒙運動','航海日誌與古地圖','傳統宗族遷徙譜系','古老民俗祭典儀式','百年殖民建築史料']},
+      {v:['運用','結合','進行','推動','展示'],o:['放射性碳定年法','三維雷射掃描建檔','跨國檔案館史料比對','口述歷史田野訪談','考古現場教育導覽','珍貴紙本文物脫酸修復']}
+    ],
+    causes:['地底沉睡千年的陶片與遺跡往往能補齊官方正史未曾記載的常民生活','每一份泛黃的古契約與航海日誌都是還原當時社會經濟的第一手證據','十七世紀以降的海洋貿易網絡早已將東亞島嶼與歐洲世界緊密相連','歷史詮釋並非一成不變新出土的考古證據經常顛覆過去的刻板印象','文藝復興與啟蒙運動留下的理性思潮至今仍深刻形塑現代制度','工業革命雖然大幅提升生產力卻也引發勞工權益與都市化等全新課題','傳統祭典與口述記憶若不及早系統記錄很可能在世代更迭中悄然失傳','唯有把單一事件放回宏觀的全球史座標中才能看清因果的來龍去脈'],
+    goals:['以嚴謹的史料交叉比對還原最接近真實的歷史面貌','妥善保存脆弱文物避免溫濕度變化造成不可逆損壞','打破單一視角呈現多元族群互動交會的豐富歷程','讓冷硬的年代考證化為生動且具臨場感的故事敘述','協助現代人從歷史興衰與制度演變中汲取借鏡','培養查證一手史料與分辨歷史敘事立場的素養','串聯國內外館藏資源建構更完整的數位歷史資料庫','使跨越百年的文化記憶在當代依然能與我們產生對話'],
+    outcomes:['碳十四定年結果將這處史前聚落的年代往前推進了數百年','修復師耗時數月細心修補終於讓殘破的古地圖重現清晰輪廓','比對荷蘭與明清兩方檔案後許多長年懸而未決的貿易細節水落石出','這場以海洋貿易為主軸的特展徹底翻轉了觀眾對島嶼歷史的想像','田野訪談錄下的耆老口述成為研究地方社會變遷最珍貴的資產','透過三維數位模型民眾即使在家也能仔細端詳青銅器的細密紋飾','深入理解工業革命後的勞資演變讓人對當代科技轉型更有感觸','以史為鏡不僅是懷舊更是為了在紛亂變局中看清前行的方向']
+  }
+];
+const EXTRA_POOLS={
+  work:{
+    actions:[
+      {v:['稽核','盤點','簽署','核銷','撥款','催收','申報','歸納','彙報','督導'],o:['差旅費用憑證','年度財務報表','採購招標文件','委外承包契約','員工績效考核','跨國匯兌明細','營業稅申報書','機密文件權限','供應商評鑑紀錄','倉儲盤點差異']}
+    ],
+    outcomes:['董事會對這份簡報的嚴謹度讚譽有加','審計作業順利過關沒有任何缺失項目','廠商配合度提高後交貨準點率大幅攀升','新制度推行半年就替公司省下可觀營運開支']
+  },
+  tech:{
+    actions:[
+      {v:['編譯','封裝','解密','壓縮','串流','渲染','索引','擷取','剖析','驗證'],o:['高畫質影音串流','分散式微服務架構','網頁非同步請求','容器化部署腳本','語音辨識模型','影像壓縮演算法','數位簽章憑證','網路封包流量','自動化回歸測試','離線快取資料庫']}
+    ],
+    outcomes:['系統吞吐量翻倍卻只消耗原本一半的記憶體','資安滲透測試全數通過順利取得國際認證','介面響應速度飛快連老舊手機也能順暢滑動']
+  },
+  home:{
+    actions:[
+      {v:['修繕','擦拭','清洗','更換','晾曬','浸泡','烘乾','消毒','除垢'],o:['冷氣濾網與葉片','棉被與枕頭套','不鏽鋼鍋具油垢','木質地板刮痕','浴室磁磚縫隙','窗簾與沙發套','飲水機濾芯','陽台排水孔落葉','廚房抽油煙機濾網','毛巾與抹布']},
+      {v:['燉煮','清炒','烘烤','醃漬','沖泡','熬煮'],o:['薑絲蛤蜊湯','麻油雞與米糕','蒜香炒菠菜','紅燒牛肉與蘿蔔','黑糖薑茶與桂圓','鮮蝦蒸蛋','蔥爆牛肉','涼拌小黃瓜與木耳','燕麥堅果優格','焦糖布丁與司康']}
+    ],
+    outcomes:['滿室飄散的飯菜香氣讓疲憊瞬間煙消雲散','家裡一塵不染連赤腳踩在地板上都倍感舒爽']
+  },
+  commute:{
+    actions:[
+      {v:['閃避','禮讓','減速通過','穿越','沿著','停靠'],o:['蜿蜒山路髮夾彎','施工圍籬與三角錐','校園周邊減速坡','雨天濕滑標線','地下道與高架橋','河堤自行車專用道','窄巷轉角盲區','平交道柵欄']}
+    ]
+  },
+  study:{
+    actions:[
+      {v:['背誦','默寫','推導','演練','檢討','彙編','批註','摘記'],o:['微積分定理推導','統計迴歸模型','古文名篇注釋','外語動詞時態變化','有機化學反應式','總體經濟圖形分析','心理學經典實驗','社會學田野方法','憲法增修條文','英文學術寫作句型']}
+    ]
+  },
+  campus:{
+    actions:[
+      {v:['籌辦','策劃','主持','參與','記錄','協調'],o:['跨校辯論邀請賽','迎新露營與晚會','管弦樂團公演','熱舞社成果展','偏鄉服務隊志工營','模擬聯合國會議','校園文學徵文獎','畢業專題展覽']}
+    ]
+  },
+  finance:{
+    actions:[
+      {v:['申購','贖回','質押','攤提','試算','配置','避險','追蹤'],o:['指數型股票基金','公債與公司債','外幣定存匯差','房貸本息攤還表','勞退自提節稅額度','意外險與實支實付','股息再投入複利','通貨膨脹實質報酬']}
+    ]
+  },
+  health:{
+    actions:[
+      {v:['舒緩','鍛鍊','伸展','保養','調理','檢測'],o:['脊椎與腰部核心','膝蓋半月板與腳踝','頸椎僵硬與落枕','腸胃消化與益生菌','視網膜與乾眼症狀','自律神經失調','心血管耐力與肺活量','牙齦健康與口腔清潔']}
+    ]
+  },
+  psychology:{
+    actions:[
+      {v:['覺察','接納','轉化','撫平','傾吐','釋放'],o:['潛意識裡的防衛機制','原生家庭留下的印記','冒牌者症候群焦慮','過度敏感與自我苛責','悲傷失落的哀悼期','職場倦怠與無力感','孤獨感與歸屬渴望']}
+    ]
+  },
+  leisure:{
+    actions:[
+      {v:['體驗','嘗試','享受','沉浸於','參與'],o:['手作皮革縫製','手沖單品咖啡品鑑','桌遊推理聚會','密室逃脫解謎','深夜爵士樂演出','野溪溫泉露營','星空攝影夜拍','獨立電影座談','單車環島挑戰']}
+    ]
+  },
+  travel:{
+    actions:[
+      {v:['漫遊','探尋','飽覽','拍攝','駐足'],o:['峭壁懸崖與壯闊峽谷','雲海翻騰的高山稜線','古色古香的三合院聚落','浪花拍岸的礫石海灣','金黃搖曳的稻浪梯田','霧氣瀰漫的檜木神木群','燈火通明的港灣夜景','四季綻放的櫻花與楓紅']},
+      {v:['品嚐','尋訪','推薦','外帶'],o:['現烤炭火胡椒餅','濃郁虱目魚肚粥','手工現桿蔥油餅','古法釀造醬油滷味','鮮甜蚵仔麵線','綿密芋圓豆花','清甜愛玉檸檬冰','香氣撲鼻的擔仔麵','酥脆鹽酥雞與甜不辣','溫潤四神湯與刈包']}
+    ]
+  },
+  society:{
+    actions:[
+      {v:['審議','辯論','倡導','檢討','關注','評估'],o:['最低工資調漲幅度','能源補貼與電價結構','育兒津貼與托育量能','動物保護與流浪犬貓絕育','偏鄉醫療與交通平權','假帳號與深偽影像管制','職業安全與過勞防治','稅制公平與貧富差距']}
+    ]
+  },
+  science:{
+    actions:[
+      {v:['觀測','解析','模擬','驗證','探索','測繪'],o:['黑洞重力波訊號','系外行星大氣光譜','粒子加速器碰撞軌跡','北極永凍土融化速率','深海熱泉微生物群落','地震波傳遞與液化潛勢','基因剪輯精準定位','分子結構與催化反應','大氣臭氧層修復進度','太陽黑子與磁暴現象']}
+    ]
+  },
+  culture:{
+    actions:[
+      {v:['典藏','考據','重現','傳習','策展','欣賞'],o:['傳統布袋戲偶雕刻','歌仔戲唱腔與身段','廟宇剪黏與交趾陶','原住民族織布圖騰','客家藍染工藝美學','書法篆刻與碑帖臨摹','漆器與竹編生活器皿','古琴與南管絲竹樂韻']}
+    ]
+  },
+  law:{
+    actions:[
+      {v:['提起','駁回','撤銷','裁定','抗告','上訴','辯論','鑑定'],o:['假處分與假扣押聲請','無罪推定與違法取證排除','妨害名譽與合理評論界線','繼承順位與遺囑效力','營業秘密外洩賠償','競業禁止條款合理性','行政處分訴願決定','醫療糾紛過失鑑定']}
+    ]
+  },
+  medicine:{
+    actions:[
+      {v:['診斷','治療','預防','追蹤','篩檢','分析'],o:['心律不整與心肌梗塞','腦中風黃金搶救期','糖尿病視網膜病變','甲狀腺機能亢進','骨質疏鬆與關節退化','異位性皮膚炎與蕁麻疹','睡眠呼吸中止症','胃食道逆流與幽門桿菌','帕金森氏症與阿茲海默症','自體免疫紅斑性狼瘡']}
+    ]
+  },
+  economy:{
+    actions:[
+      {v:['剖析','預測','因應','衡酌','追蹤','調整'],o:['停滯性通膨隱憂','量化寬鬆與縮表步調','主權債務違約風險','加密資產監管框架','碳權交易與綠色金融','跨境電商課稅規則','人工智慧伺服器資本支出','房地產信用管制措施']}
+    ]
+  },
+  philosophy:{
+    actions:[
+      {v:['省思','辨明','詰問','闡發','評析','融通'],o:['儒家仁恕與道家無為','康德義務論與道德律','尼采價值重估命題','存在主義的焦慮與自由','科學可證偽性原則','現象學的知覺經驗','美學崇高感與悲劇淨化','後現代語境與權力論述']}
+    ]
+  },
+  literature:{
+    actions:[
+      {v:['品讀','剖析','摹寫','吟詠','編選','註釋'],o:['唐詩格律與對仗平仄','宋詞婉約與豪放詞風','明清章回小說人物刻畫','現代主義意識流筆法','魔幻寫實敘事張力','自然書寫與生態散文','推理小說詭計與線索','報導文學的田野現場']}
+    ]
+  },
+  architecture:{
+    actions:[
+      {v:['融合','運用','雕琢','檢驗','配置','修護'],o:['閩南燕尾屋脊與馬背','日式木造宿舍雨淋板','巴洛克式山牆浮雕','雙層玻璃帷幕隔熱','懸臂陽台與遮陽百葉','斜屋頂排水與防水層','耐震阻尼器與制震壁','無樑板大跨距空間']}
+    ]
+  },
+  arts:{
+    actions:[
+      {v:['詮釋','賞析','演練','構思','運用','融合'],o:['巴洛克複調音樂對位','印象派戶外光影筆觸','浮世繪構圖與留白','雕塑青銅翻模與拋光','黑白銀鹽暗房沖印','紀錄片跟拍與剪輯敘事','京劇臉譜與武打鑼鼓','現代舞肢體張力與呼吸']}
+    ]
+  },
+  geography:{
+    actions:[
+      {v:['踏查','記錄','監測','維護','研究','守護'],o:['石灰岩鐘乳石洞穴','玄武岩柱狀節理地貌','泥火山噴發與惡地地形','高山冰斗與圈谷遺跡','河口沙洲與潟湖濕地','東北季風與焚風效應','穿山甲與台灣黑熊棲地','櫻花鉤吻鮭溪流復育']}
+    ]
+  },
+  engineering:{
+    actions:[
+      {v:['研製','模擬','測試','優化','整合','驗證'],o:['極紫外光微影曝光機','碳化矽高壓功率元件','航太複合碳纖維機身','磁浮列車電磁推進','深海探測無人載具','生醫微流道檢測晶片','主動式降噪聲學演算法','高精準度雷達與光達']}
+    ]
+  },
+  history:{
+    actions:[
+      {v:['考掘','梳理','譯註','比對','復原','探討'],o:['新石器時代玉器與陶罐','羅馬帝國法典與水道橋','唐宋海上陶瓷貿易路線','明清海禁與渡台開墾史','明治維新與東亞近代化','兩次世界大戰國際秩序','冷戰時期地緣政治格局','戰後台灣經濟奇蹟與民主化']}
+    ]
+  }
+};
+for(const d of DOMAINS){
+  const ex=EXTRA_POOLS[d.id];
+  if(!ex)continue;
+  if(ex.actions)d.actions.push(...ex.actions);
+  if(ex.outcomes)d.outcomes.push(...ex.outcomes);
+}
+const DOMAIN_MAP=Object.fromEntries(DOMAINS.map(d=>[d.id,d]));
+let mode='auto', genConfig={profile:'zipf',tier:'all',length:600,autoRegen:true}, autoDoc={id:'auto',name:'語法短句',text:'',sentenceCount:0,domainCount:0};
+let uiPrefs={theme:'light',fontSize:21}, weakness={}, mpNick='';
+const FONT_SIZES=[16,18,21,24,28,32], THEMES=['light','eyecare','dark'], THEME_LABELS={light:'☀️ 明亮',eyecare:'🌿 護眼',dark:'🌙 深色'};
+let compositionRange=null;
+let liveTimer=null,liveResult=null,liveText='',liveSeq=0,alignmentWorker=null,workerFailed=false,sourceChars=[],sourceSpans=[],sourceClasses=[],cursorMap=[0],activeSourceIndex=-1,followFrame=0;
+let docs=embedded.docs.map(x=>({...x})), selected=docs[0]?.id||null, history=[], state='ready', started=0, wallStarted=0, tick=null, composing=false, committed='', finalText='', editId=null, session=null, storageOK=true;
+const graphemes=typeof Intl.Segmenter==='function'?new Intl.Segmenter('zh-Hant',{granularity:'grapheme'}):null;
+function chars(s,ignore=false){const clean=s.normalize('NFC').replace(/\s/gu,'').replace(ignore?/\p{P}/gu:/(?!)/gu,'');return graphemes?Array.from(graphemes.segment(clean),x=>x.segment):Array.from(clean);}
+function normalize(s,ignore){return chars(s,ignore).join('');}
+function validDoc(x){return x&&typeof x.id==='string'&&typeof x.name==='string'&&x.name.length>0&&typeof x.text==='string'&&x.text.length<=80000&&chars(x.text).length>0&&chars(x.text).length<=MAX_DOC;}
+try{
+  const saved=JSON.parse(localStorage.getItem('archive:typingTest:v003:' + key)||'null');
+  if(saved&&Array.isArray(saved.docs)&&saved.docs.length<=50&&saved.docs.every(validDoc)){
+    docs=saved.docs;
+    selected=docs.some(x=>x.id===saved.selected)?saved.selected:(docs[0]?.id||null);
+  }
+  if(saved&&Array.isArray(saved.history))history=saved.history.filter(x=>x&&typeof x.name==='string'&&Number.isFinite(x.net)&&Number.isFinite(x.accuracy)&&Number.isFinite(x.seconds)&&Number.isFinite(x.date)).slice(0,20);
+  if(saved&&(saved.mode==='auto'||saved.mode==='custom'))mode=saved.mode;
+  if(saved&&saved.genConfig&&typeof saved.genConfig==='object'){
+    if(['zipf','balanced','uniform'].includes(saved.genConfig.profile))genConfig.profile=saved.genConfig.profile;
+    if(['all','work','life','growth','society','humanities'].includes(String(saved.genConfig.tier)))genConfig.tier=String(saved.genConfig.tier);
+    if([400,600,800,1000,1500,2000].includes(Number(saved.genConfig.length)))genConfig.length=Number(saved.genConfig.length);
+    if(typeof saved.genConfig.autoRegen==='boolean')genConfig.autoRegen=saved.genConfig.autoRegen;
+  }
+  if(saved&&VALID_DURATIONS.includes(Number(saved.duration)))duration=Number(saved.duration);
+  if(saved&&saved.uiPrefs&&typeof saved.uiPrefs==='object'){
+    if(THEMES.includes(saved.uiPrefs.theme))uiPrefs.theme=saved.uiPrefs.theme;
+    if(FONT_SIZES.includes(Number(saved.uiPrefs.fontSize)))uiPrefs.fontSize=Number(saved.uiPrefs.fontSize);
+  }
+  if(saved&&saved.weakness&&typeof saved.weakness==='object')weakness=saved.weakness;
+  if(saved&&typeof saved.mpNick==='string')mpNick=saved.mpNick.slice(0,16);
+}catch(e){storageOK=false;}
+function save(){try{localStorage.setItem('archive:typingTest:v003:' + key,JSON.stringify({docs,selected,history,mode,genConfig,duration,uiPrefs,weakness,mpNick}));}catch(e){storageOK=false;}if(!storageOK)$('storageNote').textContent='瀏覽器無法保存資料；關閉前請用「下載含題庫的 HTML」保留文章。';}
+function applyUiPrefs(){
+  document.body.dataset.theme=uiPrefs.theme;
+  document.documentElement.style.setProperty('--type-size',uiPrefs.fontSize+'px');
+  document.documentElement.style.setProperty('--type-line',Math.round(uiPrefs.fontSize*1.9)+'px');
+  $('fontLabelBtn').textContent=uiPrefs.fontSize+'px';
+  $('fsThemeBtn').textContent=THEME_LABELS[uiPrefs.theme]||'☀️ 明亮';
+  document.querySelectorAll('[data-theme-btn]').forEach(btn=>btn.classList.toggle('active',btn.dataset.themeBtn===uiPrefs.theme));
+  requestAnimationFrame(()=>{renderInputOverlay();scheduleFollow();});
+}
+function stepFontSize(delta){
+  const idx=FONT_SIZES.indexOf(uiPrefs.fontSize);
+  const next=Math.max(0,Math.min(FONT_SIZES.length-1,(idx<0?2:idx)+delta));
+  uiPrefs.fontSize=FONT_SIZES[next];
+  applyUiPrefs();save();
+}
+function setTheme(theme){
+  if(!THEMES.includes(theme))return;
+  uiPrefs.theme=theme;applyUiPrefs();save();
+}
+function recordWeakness(result){
+  for(const op of result.ops){
+    if(op.type==='sub'||op.type==='del'){
+      const ch=op.a;if(!ch)continue;
+      if(!weakness[ch])weakness[ch]={sub:0,del:0,wrongAs:{}};
+      if(op.type==='sub'){
+        weakness[ch].sub=(weakness[ch].sub||0)+1;
+        if(op.b){weakness[ch].wrongAs=weakness[ch].wrongAs||{};weakness[ch].wrongAs[op.b]=(weakness[ch].wrongAs[op.b]||0)+1;}
+      }else{
+        weakness[ch].del=(weakness[ch].del||0)+1;
+      }
+    }
+  }
+}
+function topWeakEntries(limit=20){
+  return Object.entries(weakness)
+    .map(([ch,d])=>({ch,sub:d.sub||0,del:d.del||0,total:(d.sub||0)+(d.del||0),wrongAs:d.wrongAs||{}}))
+    .filter(x=>x.total>0)
+    .sort((a,b)=>b.total-a.total||b.sub-a.sub)
+    .slice(0,limit);
+}
+function renderWeakness(){
+  const list=topWeakEntries(20);
+  $('weaknessSection').hidden=!list.length;
+  const grid=$('weakGrid');grid.replaceChildren();
+  if(!list.length)return;
+  const totalErr=Object.values(weakness).reduce((s,d)=>s+(d.sub||0)+(d.del||0),0);
+  $('weakSummary').textContent='已累計 '+Object.keys(weakness).length+' 個易錯字元（共 '+totalErr+' 次失誤），依頻率排列前 '+list.length+' 名。';
+  const frag=document.createDocumentFragment();
+  for(const item of list){
+    const chip=document.createElement('div');chip.className='weak-chip';
+    const topWrong=Object.entries(item.wrongAs).sort((a,b)=>b[1]-a[1])[0];
+    const detail=topWrong?('常誤打：'+topWrong[0]+' ('+topWrong[1]+')'):(item.del?'常漏打此字':'常打錯此字');
+    chip.innerHTML='<div class="weak-top"><span class="weak-char"></span><span class="weak-cnt"></span></div><div class="weak-sub"></div><div class="weak-sub"></div>';
+    chip.querySelector('.weak-char').textContent=item.ch;
+    chip.querySelector('.weak-cnt').textContent=item.total+' 次';
+    const subs=chip.querySelectorAll('.weak-sub');
+    subs[0].textContent='錯 '+item.sub+' · 漏 '+item.del;
+    subs[1].textContent=detail;
+    frag.append(chip);
+  }
+  grid.append(frag);
+}
+function generateWeaknessDoc(){
+  const weakList=topWeakEntries(15);
+  if(!weakList.length){tell('目前還沒有常錯字紀錄，先測驗一次就會自動累積弱點分析。');return;}
+  const weakSet=new Set(weakList.map(x=>x.ch));
+  const target=genConfig.length||600;
+  /* 先生成多個候選句子，優先挑選包含較多常錯字的句子 */
+  const candidates=[];
+  const savedTier=genConfig.tier, savedLen=genConfig.length;
+  genConfig.tier='all';genConfig.length=400;
+  for(let r=0;r<12;r++){
+    const batch=generateAutoDoc().text.split('。').filter(Boolean);
+    for(const s of batch){
+      let score=0;const hitChars=new Set();
+      for(const ch of s){if(weakSet.has(ch)){score+=hitChars.has(ch)?1:3;hitChars.add(ch);}}
+      candidates.push({s:s+'。',score,hits:hitChars.size});
+    }
+  }
+  genConfig.tier=savedTier;genConfig.length=savedLen;
+  candidates.sort((a,b)=>b.score-a.score||b.hits-a.hits);
+  const seen=new Set();let out='', charCount=0, sentenceCount=0;
+  for(const item of candidates){
+    if(seen.has(item.s))continue;
+    seen.add(item.s);out+=item.s;charCount+=chars(item.s,true).length;sentenceCount++;
+    if(charCount>=target)break;
+  }
+  mode='auto';
+  autoDoc={id:'weak-'+Date.now().toString(36),name:'弱點加強篇（鎖定 '+weakList.slice(0,5).map(x=>x.ch).join('')+' 等字）',text:out,sentenceCount,domainCount:DOMAINS.length};
+  reset();renderDocs();save();
+  tell('已針對你的前 '+weakList.length+' 個常錯字生成專屬加強篇！按「開始測驗」即可練習。');
+  document.querySelector('.top').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function formatClock(sec){const s=Math.max(0,Math.ceil(sec));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function durationLabel(sec=duration){return Math.round(sec/60)+' 分鐘';}
+function updateDurationUI(){
+  const clockStr=formatClock(duration);
+  document.querySelectorAll('.dur-btn').forEach(btn=>{
+    const active=Number(btn.dataset.sec)===duration;
+    btn.classList.toggle('active',active);
+    btn.setAttribute('aria-pressed',String(active));
+  });
+  if(!busy()){
+    $('clock').textContent=clockStr;
+    $('liveClock').textContent=clockStr;
+    $('progress').max=duration;
+    $('progress').value=duration;
+    $('liveProgressFill').style.width='100%';
+    $('liveProgressFill').classList.remove('urgent');
+  }
+}
+function updateFsButton(){
+  const inFs=Boolean(document.fullscreenElement);
+  $('fsToggleBtn').textContent=inFs?'退出全螢幕':'進入全螢幕';
+}
+function enterTestMode(){
+  document.body.classList.add('test-mode');
+  if(!document.fullscreenElement&&document.documentElement.requestFullscreen){
+    try{const p=document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{});}catch(e){}
+  }
+  updateFsButton();
+  requestAnimationFrame(()=>{renderInputOverlay();scheduleFollow();$('typing').focus();});
+}
+function exitTestMode(){
+  document.body.classList.remove('test-mode');
+  if(document.fullscreenElement&&document.exitFullscreen){
+    try{const p=document.exitFullscreen();if(p&&p.catch)p.catch(()=>{});}catch(e){}
+  }
+  updateFsButton();
+  requestAnimationFrame(()=>{renderInputOverlay();scheduleFollow();});
+}
+function pickWeighted(list,profile,avoid){
+  const n=list.length;if(!n)return '';
+  const weights=new Float64Array(n);let total=0;
+  for(let i=0;i<n;i++){
+    const base=profile==='uniform'?1:profile==='balanced'?1/Math.pow(i+4,0.45):1/Math.pow(i+2,0.85);
+    const w=(avoid&&avoid.has(list[i]))?base*0.03:base;
+    total+=w;weights[i]=total;
+  }
+  const r=Math.random()*total;let lo=0,hi=n-1;
+  while(lo<hi){const mid=(lo+hi)>>1;if(weights[mid]<r)lo=mid+1;else hi=mid;}
+  return list[lo];
+}
+function pickAction(domain,profile,avoidV,avoidO,excludeGroup){
+  const groups=excludeGroup&&domain.actions.length>1?domain.actions.filter(g=>g!==excludeGroup):domain.actions;
+  const group=groups[Math.floor(Math.random()*groups.length)];
+  const v=pickWeighted(group.v,profile,avoidV);
+  const o=pickWeighted(group.o,profile,avoidO);
+  avoidV.add(v);avoidO.add(o);
+  return {group,v,o,phrase:v+o};
+}
+function generateAutoDoc(){
+  const pool=genConfig.tier==='all'?DOMAINS:DOMAINS.filter(d=>d.group===genConfig.tier);
+  const activeDomains=pool.length?pool:DOMAINS;
+  const profile=genConfig.profile, target=genConfig.length||600;
+  const usedV=new Set(), usedO=new Set(), usedCause=new Set(), usedGoal=new Set(), usedOut=new Set(), usedTime=new Set();
+  const usedDomains=new Set();
+  let out='', charCount=0, sentenceCount=0, lastPattern=-1, lastDomainId='';
+  let safety=0;
+  while(charCount<target&&safety++<300){
+    const dChoices=activeDomains.length>1?activeDomains.filter(d=>d.id!==lastDomainId):activeDomains;
+    const domain=dChoices[Math.floor(Math.random()*dChoices.length)];
+    lastDomainId=domain.id;
+    usedDomains.add(domain.id);
+    if(usedV.size>55)usedV.clear();
+    if(usedO.size>80)usedO.clear();
+    if(usedTime.size>16)usedTime.clear();
+    let pat=Math.floor(Math.random()*11);
+    if(pat===lastPattern)pat=(pat+1+Math.floor(Math.random()*10))%11;
+    lastPattern=pat;
+    const subj=pickWeighted(domain.subjects,profile,null);
+    const time=pickWeighted(SHARED.time,profile,usedTime);usedTime.add(time);
+    const modal=pickWeighted(SHARED.modal,profile,null);
+    const manner=Math.random()<0.5?pickWeighted(SHARED.manner,profile,null):'';
+    const act1=pickAction(domain,profile,usedV,usedO,null);
+    const cause=pickWeighted(domain.causes,profile,usedCause);usedCause.add(cause);
+    const goal=pickWeighted(domain.goals,profile,usedGoal);usedGoal.add(goal);
+    const outcome=pickWeighted(domain.outcomes,profile,usedOut);usedOut.add(outcome);
+    let sentence='';
+    if(pat===0){
+      const pl=pickWeighted(SHARED.purposeLink,profile,null);
+      sentence=time+'，'+subj+modal+manner+act1.phrase+'，'+pl+goal+'。';
+    }else if(pat===1){
+      const co=pickWeighted(SHARED.causeOpen,profile,null);
+      const rl=pickWeighted(SHARED.resultLink,profile,null);
+      sentence=co+cause+'，'+rl+subj+modal+act1.phrase+'。';
+    }else if(pat===2){
+      const cn=pickWeighted(SHARED.concessOpen,profile,null);
+      const tl=pickWeighted(SHARED.turnLink,profile,null);
+      sentence=cn+cause+'，'+tl+subj+'還是'+manner+act1.phrase+'，'+outcome+'。';
+    }else if(pat===3){
+      const act2=pickAction(domain,profile,usedV,usedO,act1.group);
+      sentence=time+'，'+subj+'先'+act1.phrase+'，再'+act2.phrase+'，'+outcome+'。';
+    }else if(pat===4){
+      const cd=pickWeighted(SHARED.condOpen,profile,null);
+      sentence=cd+'能'+manner+act1.phrase+'，就比較能'+goal+'，'+outcome+'。';
+    }else if(pat===5){
+      const pt=pickWeighted(SHARED.pastTime,profile,usedTime);usedTime.add(pt);
+      const act2=pickAction(domain,profile,usedV,usedO,act1.group);
+      sentence=pt+'，'+subj+'抽空'+act1.phrase+'，也順手'+act2.phrase+'，'+outcome+'。';
+    }else if(pat===6){
+      const act2=pickAction(domain,profile,usedV,usedO,act1.group);
+      sentence='平常除了'+act1.phrase+'之外，'+subj+'也會'+manner+act2.phrase+'，'+goal+'。';
+    }else if(pat===7){
+      const act2=pickAction(domain,profile,usedV,usedO,act1.group);
+      sentence=subj+'不僅'+manner+act1.phrase+'，更進一步'+act2.phrase+'，因此'+outcome+'。';
+    }else if(pat===8){
+      const adv=pickWeighted(SHARED.idiomAdv,profile,null);
+      sentence=cause+'，'+adv+'，'+subj+'更需要'+act1.phrase+'，以'+goal+'。';
+    }else if(pat===9){
+      const act2=pickAction(domain,profile,usedV,usedO,act1.group);
+      sentence='一方面'+subj+'持續'+act1.phrase+'，另一方面也積極'+act2.phrase+'，'+goal+'。';
+    }else{
+      sentence='面對「'+cause+'」的情況，'+subj+'選擇'+manner+act1.phrase+'，結果'+outcome+'。';
+    }
+    /* 清理偶發重複字與口語贅詞 */
+    sentence=sentence
+      .replace(/希望可以讓/g,'希望讓')
+      .replace(/這樣比較能避免/g,'這樣比較不會')
+      .replace(/比較能讓/g,'能讓')
+      .replace(/好讓讓/g,'好讓')
+      .replace(/以讓/g,'以便讓')
+      .replace(/以把/g,'以便把')
+      .replace(/以在/g,'以便在')
+      .replace(/以和/g,'以便和')
+      .replace(/以替/g,'以便替')
+      .replace(/以用/g,'以便用')
+      .replace(/以與/g,'以便與')
+      .replace(/以從/g,'以便從')
+      .replace(/以將/g,'以便將')
+      .replace(/以透過/g,'以便透過')
+      .replace(/以支持/g,'以便支持')
+      .replace(/以享/g,'以便享')
+      .replace(/以順便/g,'並順便')
+      .replace(/連帶使(我們|大家|我|團隊)/g,'所以$1')
+      .replace(/進而讓(我們|大家|我|團隊)/g,'因此$1')
+      .replace(/提早提前/g,'提早')
+      .replace(/抽空抽空/g,'抽空')
+      .replace(/重新重新/g,'重新')
+      .replace(/固定固定/g,'固定')
+      .replace(/開始開始/g,'開始')
+      .replace(/順手順手/g,'順手')
+      .replace(/透過透過/g,'透過')
+      .replace(/去去/g,'去')
+      .replace(/持續持續/g,'持續')
+      .replace(/結果結果/g,'結果')
+      .replace(/，結果(這才發現|原來)/g,'，$1')
+      .replace(/，因此(這才發現|原來)/g,'，$1');
+    out+=sentence;
+    charCount+=chars(sentence,true).length;
+    sentenceCount++;
+  }
+  const profileLabel=profile==='zipf'?'Zipf':profile==='balanced'?'均衡':'均勻';
+  const tierLabel=genConfig.tier==='all'?'綜合全部':genConfig.tier==='work'?'職場財經工程':genConfig.tier==='life'?'生活旅遊':genConfig.tier==='growth'?'學習心理醫學':genConfig.tier==='society'?'社會法政科學':'歷史文學藝文';
+  autoDoc={id:'auto-'+Date.now().toString(36),name:'語法短句（'+profileLabel+'・'+tierLabel+'）',text:out,sentenceCount,domainCount:usedDomains.size};
+  return autoDoc;
+}
+function current(){return mode==='auto'?autoDoc:(docs.find(x=>x.id===selected)||docs[0]||null);}
+function tell(s){$('notice').textContent=s;$('tfNote').textContent=s;}
+function uid(){return 'doc-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);}
+function busy(){return state==='armed'||state==='running';}
+function lock(on){
+  for(const id of ['modeAutoBtn','modeCustomBtn','freqProfile','vocabTier','genLength','regenBtn','autoRegen','docSelect','importBtn','addBtn','editBtn','deleteBtn','randomBtn','encoding','exportBtn'])$(id).disabled=on;
+  document.querySelectorAll('.dur-btn').forEach(btn=>btn.disabled=on);
+  const noDocs=docs.length===0;
+  $('editBtn').disabled=on||noDocs;
+  $('deleteBtn').disabled=on||noDocs;
+  $('randomBtn').disabled=on||docs.length<=1;
+  if(!on&&mode==='custom'&&noDocs)$('startBtn').disabled=true;
+}
+function renderMode(){
+  const isAuto=mode==='auto';
+  $('modeAutoBtn').classList.toggle('active',isAuto);
+  $('modeAutoBtn').setAttribute('aria-selected',String(isAuto));
+  $('modeCustomBtn').classList.toggle('active',!isAuto);
+  $('modeCustomBtn').setAttribute('aria-selected',String(!isAuto));
+  $('autoPanel').hidden=!isAuto;
+  $('customPanel').hidden=isAuto;
+  $('freqProfile').value=genConfig.profile;
+  $('vocabTier').value=genConfig.tier;
+  $('genLength').value=String(genConfig.length);
+  $('autoRegen').checked=genConfig.autoRegen;
+}
+function renderDocs(){
+  renderMode();
+  const select=$('docSelect');
+  select.replaceChildren();
+  for(const d of docs){const o=document.createElement('option');o.value=d.id;o.textContent=d.name;select.append(o);}
+  if(docs.length){
+    if(!docs.some(x=>x.id===selected))selected=docs[0].id;
+    select.value=selected;
+    select.hidden=false;
+    $('customEmpty').hidden=true;
+  }else{
+    selected=null;
+    select.hidden=true;
+    $('customEmpty').hidden=false;
+  }
+  renderReference();
+  lock(busy());
+}
+function renderReference(){
+  const d=current();
+  if(!d||!d.text){
+    sourceChars=[];sourceSpans=[];sourceClasses=[];activeSourceIndex=-1;
+    $('reference').replaceChildren();
+    $('sourceCount').textContent='0 字';
+    $('docInfo').textContent=mode==='custom'?'尚未加入自訂文章，請匯入 TXT／MD 或貼上文章，或切換至「語法短句生成」。':'請按「換一篇」生成文章。';
+    $('startBtn').disabled=true;
+    return;
+  }
+  sourceChars=chars(d.text,$('ignorePunc').checked);sourceSpans=[];sourceClasses=[];activeSourceIndex=-1;
+  const frag=document.createDocumentFragment();
+  for(let i=0;i<sourceChars.length;i++){const span=document.createElement('span');span.textContent=sourceChars[i];span.className='ref-char';sourceSpans.push(span);sourceClasses.push('ref-char');frag.append(span);}
+  $('reference').replaceChildren(frag);$('reference').scrollTop=0;$('sourceCount').textContent=sourceChars.length+' 字';
+  if(mode==='auto'){
+    $('docInfo').textContent='依詞頻動態組句 · 本篇 '+sourceChars.length+' 個計分字元 · 共 '+autoDoc.sentenceCount+' 句（涵蓋 '+autoDoc.domainCount+' 個生活／工作語境）';
+  }else{
+    $('docInfo').textContent='自訂題庫共 '+docs.length+' 篇文章 · 本篇 '+sourceChars.length+' 個計分字元'+(sourceChars.length<300?' · 文章較短，建議自行加入較長的文章。':'');
+  }
+  if(!busy())$('startBtn').disabled=false;
+  setSourceTarget(0);
+}
+function updateCount(){const n=chars(committed,session?session.ignore:$('ignorePunc').checked).length;$('inputCount').textContent='已輸入 '+n+' 字';$('tfProgress').textContent='已輸入 '+n+' / '+sourceChars.length+' 字';}
+function reset(keepFs=false){clearInterval(tick);clearTimeout(liveTimer);liveSeq++;liveResult=null;liveText='';cursorMap=[0];state='ready';composing=false;compositionRange=null;committed='';finalText='';session=null;if(!keepFs)exitTestMode();$('typing').value='';$('typing').disabled=true;$('results').hidden=true;const clockStr=formatClock(duration);$('clock').textContent=clockStr;$('clock').classList.remove('urgent');$('progress').max=duration;$('progress').value=duration;$('liveProgressFill').style.width='100%';$('liveProgressFill').classList.remove('urgent');$('phase').textContent='準備就緒';$('timerNote').textContent='按開始自動全螢幕，第一次輸入才計時';$('startBtn').disabled=false;$('startBtn').textContent='開始測驗';$('finishBtn').disabled=true;$('fsFinishBtn').disabled=true;$('resetBtn').disabled=true;lock(false);updateDurationUI();updateCount();$('typing').scrollTop=0;$('reference').scrollTop=0;renderInputOverlay();clearSourceMarks();updateLiveStats();$('liveClock').textContent=clockStr;$('liveClock').classList.remove('urgent');$('liveState').textContent='準備就緒';}
+function elapsed(){return Math.max(performance.now()-started,Date.now()-wallStarted,0)/1000;}
+function begin(){if(state!=='armed')return;state='running';started=performance.now();wallStarted=Date.now();$('phase').textContent='測驗進行中';$('liveState').textContent='進行中';tell('測驗進行中（'+durationLabel(session.duration)+'）。原文會自動跟隨游標；選字確認後即時標示錯字。');$('timerNote').textContent='保持節奏，正確比急快更重要';$('finishBtn').disabled=false;$('fsFinishBtn').disabled=false;tick=setInterval(updateTimer,100);updateTimer();}
+function updateTimer(){if(state!=='running')return;const limit=session?session.duration:duration, left=Math.max(0,limit-elapsed()), urgent=left<=Math.min(20,limit*0.2);$('clock').textContent=formatClock(left);$('clock').classList.toggle('urgent',urgent);$('progress').max=limit;$('progress').value=left;$('liveClock').textContent=$('clock').textContent;$('liveClock').classList.toggle('urgent',urgent);$('liveProgressFill').style.width=(limit?left/limit*100:0).toFixed(2)+'%';$('liveProgressFill').classList.toggle('urgent',urgent);updateLiveStats();if(left<=0)finish('timeout');}
+function arm(){if(mode==='auto'&&state==='finished'&&genConfig.autoRegen){generateAutoDoc();renderReference();}const d=current();if(!d||chars(d.text,$('ignorePunc').checked).length===0){tell(mode==='custom'&&!d?'請先新增或匯入文章，或切換至「語法短句生成」。':'忽略標點後，這篇文章沒有可計分的文字，請換一篇或取消忽略標點。');return;}reset(true);state='armed';session={name:d.name,text:d.text,ignore:$('ignorePunc').checked,duration};lock(true);$('typing').disabled=false;$('typing').placeholder='從原文第一個字開始輸入…';$('startBtn').disabled=true;$('resetBtn').disabled=false;$('fsFinishBtn').disabled=true;$('tfTitle').textContent=d.name;$('fsAutoFollow').checked=$('autoFollow').checked;$('fsIgnorePunc').checked=$('ignorePunc').checked;updateCount();$('phase').textContent='等待第一個輸入';$('liveState').textContent='等待輸入';$('timerNote').textContent='輸入第一個按鍵／開始組字時啟動';tell('已進入全螢幕測驗。第一次輸入後開始 '+durationLabel(duration)+'倒數。');$('typing').scrollTop=0;enterTestMode();}
+/* Prefix edit alignment. Unit-cost substitution / insertion / deletion.
+   Full input is aligned to a prefix of reference; untouched suffix is free.
+   Ties: more exact matches, then endpoint nearest typed length, then earliest.
+   Directions: 1 diagonal, 2 deletion from reference, 3 extra input. */
+function align(reference,input){const m=reference.length,n=input.length,w=m+1,trace=new Uint8Array((n+1)*w);let cost=new Uint16Array(w),matches=new Uint16Array(w),next=new Uint16Array(w),nextMatches=new Uint16Array(w);for(let j=1;j<=m;j++){cost[j]=j;trace[j]=2;}for(let i=1;i<=n;i++){next[0]=i;nextMatches[0]=0;trace[i*w]=3;for(let j=1;j<=m;j++){const same=input[i-1]===reference[j-1];let best=cost[j-1]+(same?0:1),hit=matches[j-1]+(same?1:0),dir=1;const del=next[j-1]+1,dh=nextMatches[j-1];if(del<best||(del===best&&dh>hit)){best=del;hit=dh;dir=2;}const ins=cost[j]+1,ih=matches[j];if(ins<best||(ins===best&&ih>hit)){best=ins;hit=ih;dir=3;}next[j]=best;nextMatches[j]=hit;trace[i*w+j]=dir;}[cost,next]=[next,cost];[matches,nextMatches]=[nextMatches,matches];}let end=0;for(let j=1;j<=m;j++){if(cost[j]<cost[end]||(cost[j]===cost[end]&&(matches[j]>matches[end]||(matches[j]===matches[end]&&Math.abs(j-n)<Math.abs(end-n)))))end=j;}let i=n,j=end;const ops=[],counts={correct:0,sub:0,ins:0,del:0};while(i||j){const dir=trace[i*w+j];if(dir===1){const a=reference[--j],b=input[--i],type=a===b?'correct':'sub';counts[type]++;ops.push({type,a,b});}else if(dir===2){counts.del++;ops.push({type:'del',a:reference[--j]});}else{counts.ins++;ops.push({type:'ins',b:input[--i]});}}ops.reverse();return {ops,counts,end,tail:reference.slice(end),inputLength:n};}
+function formatTime(s){const tenth=Math.round(s*10);return Math.floor(tenth/600)+':'+String(Math.floor(tenth/10)%60).padStart(2,'0')+(tenth%10?'.'+tenth%10:'');}
+function finish(reason){if(state!=='running')return;const limit=session?session.duration:duration, seconds=reason==='timeout'?limit:Math.min(limit,elapsed());clearInterval(tick);clearTimeout(liveTimer);liveSeq++;state='finished';finalText=committed;exitTestMode();$('typing').value=finalText;$('typing').disabled=true;composing=false;compositionRange=null;$('finishBtn').disabled=true;$('fsFinishBtn').disabled=true;$('startBtn').disabled=false;$('startBtn').textContent='再測一次';$('phase').textContent='測驗完成';$('liveState').textContent='已完成';$('timerNote').textContent=reason==='timeout'?durationLabel(limit)+'到，已自動交卷':reason==='complete'?'已全部打完！':'已提前交卷，依實際用時計算';lock(false);if(reason==='timeout'){$('clock').textContent='00:00';$('progress').value=0;$('liveProgressFill').style.width='0%';}tell('正在對齊文字並計算成績…');const result=align(chars(session.text,session.ignore),chars(finalText,session.ignore));liveText=committed;liveResult=result;paintLiveResult(result);updateLiveStats(seconds);$('liveClock').textContent=$('clock').textContent;showResult(result,seconds,reason);if(mp.active&&mp.racing)mpOnLocalFinish(result,seconds);}
+function showResult(result,seconds,reason){const c=result.counts,total=c.correct+c.sub+c.ins+c.del,accuracy=total?c.correct/total*100:0,minutes=seconds/60,net=minutes?c.correct/minutes:0,gross=minutes?result.inputLength/minutes:0;$('netSpeed').textContent=net.toFixed(1);$('grossSpeed').textContent=gross.toFixed(1);$('accuracy').textContent=accuracy.toFixed(1)+'%';$('elapsed').textContent=formatTime(seconds);$('finishReason').textContent=reason==='timeout'?'時間到，自動交卷':reason==='complete'?'全文完賽':'提前交卷';$('resultTitle').textContent=session.name;$('counts').textContent='正確 '+c.correct+' 字　／　錯字 '+c.sub+' 字　／　多字 '+c.ins+' 字　／　漏字 '+c.del+' 字　／　未輸入 '+result.tail.length+' 字';const frag=document.createDocumentFragment();for(const op of result.ops){const span=document.createElement('span');span.className=op.type==='correct'?'ok':op.type;span.textContent=op.type==='correct'?op.b:op.type==='sub'?'【'+op.a+'→'+op.b+'】':op.type==='ins'?'【＋'+op.b+'】':'【缺：'+op.a+'】';frag.append(span);}if(result.tail.length){const span=document.createElement('span');span.className='tail';span.textContent=result.tail.join('');frag.append(span);}$('diff').replaceChildren(frag);$('results').hidden=false;recordWeakness(result);history.unshift({date:Date.now(),name:session.name,net,accuracy,seconds});history=history.slice(0,20);save();renderHistory();renderWeakness();tell('測驗完成。下方可查看正確字速、正確率、逐字對齊與常錯字弱點分析。'+(seconds<30?'本次少於 30 秒，字速容易波動。':''));if(!mp.active)$('results').scrollIntoView({behavior:'smooth',block:'start'});}
+function renderHistory(){$('historyBody').replaceChildren();$('historySection').hidden=!history.length;for(const h of history){const tr=document.createElement('tr');for(const value of [new Date(h.date).toLocaleString('zh-TW',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}),h.name,h.net.toFixed(1),h.accuracy.toFixed(1)+'%',formatTime(h.seconds)]){const td=document.createElement('td');td.textContent=value;tr.append(td);}$('historyBody').append(tr);}}
+function updateLiveStats(frozenSeconds){const limit=session?session.duration:duration, seconds=typeof frozenSeconds==='number'?frozenSeconds:(state==='running'?Math.min(limit,elapsed()):0),length=chars(committed,session?session.ignore:false).length,c=liveResult?.counts,total=c?c.correct+c.sub+c.ins+c.del:0;if(state==='finished'&&typeof frozenSeconds!=='number')return;$('liveGross').textContent=seconds>0?(length*60/seconds).toFixed(1):'0.0';$('liveNet').textContent=seconds>0&&c?(c.correct*60/seconds).toFixed(1):'0.0';$('liveAccuracy').textContent=total?(c.correct/total*100).toFixed(1)+'%':(state==='finished'?'0.0%':'—');$('liveCounts').textContent=c?'對 '+c.correct+' · 錯 '+(c.sub+c.ins+c.del):(length?'比對中':'尚未輸入');$('liveNet').classList.toggle('live-pending',length>0&&liveText!==committed);$('liveAccuracy').classList.toggle('live-pending',length>0&&liveText!==committed);}
+function getAlignmentWorker(){if(alignmentWorker||workerFailed)return alignmentWorker;try{const code='const align='+align.toString()+';self.onmessage=event=>{const {seq,reference,input,text}=event.data;self.postMessage({seq,text,result:align(reference,input)});};';const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));alignmentWorker=new Worker(url);URL.revokeObjectURL(url);alignmentWorker.onmessage=e=>receiveLiveAlignment(e.data);alignmentWorker.onerror=e=>{e.preventDefault();alignmentWorker?.terminate();alignmentWorker=null;workerFailed=true;if(busy())scheduleLiveAlignment();};}catch(e){workerFailed=true;alignmentWorker=null;}return alignmentWorker;}
+function scheduleLiveAlignment(){clearTimeout(liveTimer);const seq=++liveSeq,text=committed,request={seq,text,reference:sourceChars,input:chars(text)};if(!busy())return;/* Ordinary three-minute passages update in the same input event, without a typing-pause debounce. */if(request.reference.length*request.input.length<=2000000){receiveLiveAlignment({seq,text,result:align(request.reference,request.input)});return;}liveTimer=setTimeout(()=>{if(!busy()||seq!==liveSeq)return;const worker=getAlignmentWorker();if(worker){try{worker.postMessage(request);return;}catch(e){worker.terminate();alignmentWorker=null;workerFailed=true;}}receiveLiveAlignment({seq,text,result:align(request.reference,request.input)});},0);}
+function receiveLiveAlignment({seq,text,result}){if(seq!==liveSeq||!busy()||text!==committed)return;liveResult=result;liveText=text;paintLiveResult(result);updateLiveStats();if(mp.active&&mp.racing){mpBroadcastProgress();if(sourceChars.length>0&&result.end>=sourceChars.length&&result.inputLength>=sourceChars.length)finish('complete');}}
+function clearSourceMarks(){for(let i=0;i<sourceSpans.length;i++){sourceClasses[i]='ref-char';sourceSpans[i].className='ref-char';}activeSourceIndex=-1;setSourceTarget(0);}
+function paintLiveResult(result){const nextClasses=sourceChars.map(()=>'ref-char');cursorMap=[0];let ri=0,ti=0;for(const op of result.ops){if(op.type==='correct'){nextClasses[ri]='ref-char read-ok';ri++;ti++;cursorMap[ti]=ri;}else if(op.type==='sub'){nextClasses[ri]='ref-char read-sub';ri++;ti++;cursorMap[ti]=ri;}else if(op.type==='del'){nextClasses[ri]='ref-char read-del';ri++;cursorMap[ti]=ri;}else{ti++;cursorMap[ti]=ri;}}for(let i=0;i<sourceSpans.length;i++){if(sourceClasses[i]!==nextClasses[i]||i===activeSourceIndex)sourceSpans[i].className=nextClasses[i];}sourceClasses=nextClasses;activeSourceIndex=-1;renderInputOverlay();scheduleFollow();}
+function caretIndex(){const t=$('typing');return chars(t.value.slice(0,t.selectionStart??t.value.length),session?session.ignore:false).length;}
+function setSourceTarget(index){if(activeSourceIndex>=0&&sourceSpans[activeSourceIndex])sourceSpans[activeSourceIndex].className=sourceClasses[activeSourceIndex];activeSourceIndex=index;if(sourceSpans[index])sourceSpans[index].className=sourceClasses[index]+' target-current';}
+function displayChars(text){return graphemes?Array.from(graphemes.segment(text),x=>x.segment):Array.from(text);}
+/* Carry feedback onto unchanged confirmed characters while editing or composing.
+   Never mark the IME's active replacement range, and never erase earlier errors
+   merely because a new phonetic composition has begun. */
+function overlayFeedback(text){const units=displayChars(text),marks=[],missingAt=new Set();if(!liveResult)return {units,marks,missingAt};const previous=displayChars(liveText),oldMarks=[],oldMissing=new Set();let typed=0;for(const op of liveResult.ops){if(op.type==='del')oldMissing.add(typed);else oldMarks[typed++]=op.type;}let prefix=0;while(prefix<previous.length&&prefix<units.length&&previous[prefix]===units[prefix])prefix++;let suffix=0;while(suffix<previous.length-prefix&&suffix<units.length-prefix&&previous[previous.length-1-suffix]===units[units.length-1-suffix])suffix++;for(let i=0;i<prefix;i++)marks[i]=oldMarks[i];for(let i=0;i<suffix;i++)marks[units.length-1-i]=oldMarks[previous.length-1-i];for(const index of oldMissing){if(text===liveText||index<prefix)missingAt.add(index);else if(suffix&&index>=previous.length-suffix)missingAt.add(index+units.length-previous.length);}if(composing&&compositionRange){const start=displayChars(text.slice(0,compositionRange.start)).length,tailLength=compositionRange.text.length-compositionRange.end,endOffset=Math.max(compositionRange.start,text.length-tailLength),end=displayChars(text.slice(0,endOffset)).length;for(let i=start;i<end;i++)delete marks[i];for(const i of missingAt)if(i>=start&&i<end)missingAt.delete(i);}return {units,marks,missingAt};}
+function renderInputOverlay(){const mirror=$('inputMirror'),t=$('typing'),text=t.value||'',{units,marks,missingAt}=overlayFeedback(text);const frag=document.createDocumentFragment(),caret=displayChars(text.slice(0,t.selectionStart??text.length)).length;for(let i=0;i<=units.length;i++){if(i===caret){const anchor=document.createElement('span');anchor.id='mirrorCaret';anchor.textContent='\u200b';if(missingAt.has(i)&&i===units.length)anchor.className='missing-end';frag.append(anchor);}if(i===units.length)break;const span=document.createElement('span');span.textContent=units[i];span.className=(marks[i]==='sub'?'input-sub':marks[i]==='ins'?'input-ins':'')+(missingAt.has(i)?' missing-before':'');frag.append(span);}mirror.replaceChildren(frag);syncMirrorScroll();}
+
+function syncMirrorScroll(){const t=$('typing'),mirror=$('inputMirror');mirror.scrollTop=t.scrollTop;mirror.scrollLeft=t.scrollLeft;}
+function scheduleFollow(){cancelAnimationFrame(followFrame);followFrame=requestAnimationFrame(followReference);}
+function followReference(){syncMirrorScroll();let index=0;if(liveResult&&liveText===committed){index=cursorMap[Math.min(caretIndex(),cursorMap.length-1)]??liveResult.end;}else if(committed){return;}setSourceTarget(index);if(!$('autoFollow').checked)return;const source=$('reference'),target=sourceSpans[index]||sourceSpans[sourceSpans.length-1],anchor=$('mirrorCaret');if(!target||!anchor)return;const sourceRect=source.getBoundingClientRect(),inputRect=$('typing').getBoundingClientRect(),anchorRect=anchor.getBoundingClientRect(),targetRect=target.getBoundingClientRect();const sourceStyle=getComputedStyle(source),inputStyle=getComputedStyle($('typing')),lineHeight=parseFloat(sourceStyle.lineHeight),sourcePadding=parseFloat(sourceStyle.paddingTop)+parseFloat(sourceStyle.borderTopWidth),inputPadding=parseFloat(inputStyle.paddingTop)+parseFloat(inputStyle.borderTopWidth);const sourceLine=Math.max(0,Math.floor((targetRect.top-sourceRect.top+source.scrollTop-sourcePadding)/lineHeight)),inputLine=Math.max(0,Math.floor((anchorRect.top-inputRect.top+$('typing').scrollTop-inputPadding)/lineHeight));source.scrollTop=(sourceLine-inputLine)*lineHeight+$('typing').scrollTop+sourcePadding-inputPadding;}
+$('typing').addEventListener('scroll',()=>{syncMirrorScroll();scheduleFollow();});for(const event of ['click','keyup','select'])$('typing').addEventListener(event,()=>{renderInputOverlay();scheduleFollow();});
+$('autoFollow').onchange=()=>{$('fsAutoFollow').checked=$('autoFollow').checked;scheduleFollow();};
+$('fsAutoFollow').onchange=()=>{$('autoFollow').checked=$('fsAutoFollow').checked;scheduleFollow();$('typing').focus();};
+window.addEventListener('resize',()=>{renderInputOverlay();scheduleFollow();});
+document.addEventListener('fullscreenchange',()=>{updateFsButton();requestAnimationFrame(()=>{renderInputOverlay();scheduleFollow();});});
+function triggerFinish(){const limit=session?session.duration:duration;if(elapsed()>=limit)finish('timeout');else finish('manual');}
+function triggerReset(){if(state==='running'&&!confirm('要放棄這次測驗並重來嗎？'))return;reset();tell('已重設，按開始即可重新測驗。');}
+$('startBtn').onclick=arm;$('finishBtn').onclick=triggerFinish;$('fsFinishBtn').onclick=triggerFinish;$('resetBtn').onclick=triggerReset;$('fsResetBtn').onclick=triggerReset;
+$('fsToggleBtn').onclick=()=>{if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});}else{document.documentElement.requestFullscreen?.().catch(()=>{});}$('typing').focus();};
+document.querySelectorAll('.dur-btn').forEach(btn=>{btn.onclick=()=>{if(busy())return;const sec=Number(btn.dataset.sec);if(!VALID_DURATIONS.includes(sec))return;duration=sec;updateDurationUI();save();tell('已切換測驗時間為 '+durationLabel(duration)+'。');};});
+$('typing').addEventListener('beforeinput',e=>{if(!busy()){e.preventDefault();return;}if(['insertFromPaste','insertFromDrop'].includes(e.inputType)){e.preventDefault();tell('測驗區不接受貼上或拖放，請逐字輸入。');return;}if(state==='running'&&elapsed()>=(session?session.duration:duration)){e.preventDefault();finish('timeout');return;}if(state==='armed'&&(e.data||e.inputType.startsWith('insert')))begin();});
+$('typing').addEventListener('compositionstart',()=>{if(state==='armed')begin();if(state==='running'){if(elapsed()>=(session?session.duration:duration)){finish('timeout');return;}composing=true;const t=$('typing');compositionRange={start:t.selectionStart??t.value.length,end:t.selectionEnd??t.value.length,text:t.value};renderInputOverlay();}});
+function acceptInput(){if(state==='finished'){$('typing').value=finalText;renderInputOverlay();return;}if(!busy())return;if(state==='armed'&&$('typing').value)begin();if(state==='running'&&elapsed()>=(session?session.duration:duration)){finish('timeout');return;}const t=$('typing'),raw=t.value,caret=t.selectionStart??raw.length,clean=normalize(raw,session.ignore),cleanCaret=normalize(raw.slice(0,caret),session.ignore).length;if(chars(clean).length>MAX_INPUT||raw.length>80000){t.value=committed;renderInputOverlay();tell('每次最多輸入 4,000 個有效字元。可提前交卷，或繼續修正。');return;}if(clean!==raw){t.value=clean;t.setSelectionRange(cleanCaret,cleanCaret);}const changed=committed!==clean;committed=clean;updateCount();renderInputOverlay();updateLiveStats();if(changed)scheduleLiveAlignment();else scheduleFollow();}
+$('typing').addEventListener('compositionend',()=>{composing=false;compositionRange=null;acceptInput();});$('typing').addEventListener('input',e=>{if(state==='finished'){$('typing').value=finalText;renderInputOverlay();return;}if(!composing&&!e.isComposing)acceptInput();else{renderInputOverlay();syncMirrorScroll();}});
+for(const event of ['paste','drop'])$('typing').addEventListener(event,e=>{e.preventDefault();tell('測驗區不接受貼上或拖放，請逐字輸入。');});
+document.addEventListener('visibilitychange',()=>{if(state==='running')updateTimer();});
+function switchMode(nextMode){if(mode===nextMode||busy())return;mode=nextMode;if(mode==='auto'&&!autoDoc.text)generateAutoDoc();reset();renderDocs();save();tell(mode==='auto'?'已切換至語法短句生成模式。':'已切換至自訂文章模式。');}
+$('modeAutoBtn').onclick=()=>switchMode('auto');
+$('modeCustomBtn').onclick=()=>switchMode('custom');
+function regenNow(msg){generateAutoDoc();reset();renderReference();save();if(msg)tell(msg);}
+$('regenBtn').onclick=()=>regenNow('已重新生成一篇全新語法短句測驗。');
+$('freqProfile').onchange=()=>{genConfig.profile=$('freqProfile').value;regenNow('已切換詞頻分布並重新生成文章。');};
+$('vocabTier').onchange=()=>{genConfig.tier=$('vocabTier').value;regenNow('已切換主題範圍並重新生成文章。');};
+$('genLength').onchange=()=>{genConfig.length=Number($('genLength').value)||600;regenNow('已調整目標字數並重新生成文章。');};
+$('autoRegen').onchange=()=>{genConfig.autoRegen=$('autoRegen').checked;save();};
+function toggleIgnorePunc(checked,fromFooter){
+  const prev=session?session.ignore:$('ignorePunc').checked;
+  if(busy()){
+    if(checked&&chars(session.text,true).length===0){
+      $('ignorePunc').checked=prev;$('fsIgnorePunc').checked=prev;
+      tell('忽略標點後這篇文章沒有可計分文字，無法切換。');
+      if(fromFooter)$('typing').focus();
+      return;
+    }
+    $('ignorePunc').checked=checked;$('fsIgnorePunc').checked=checked;
+    session.ignore=checked;
+    renderReference();
+    const t=$('typing'),raw=t.value,caret=t.selectionStart??raw.length;
+    const clean=normalize(raw,checked),cleanCaret=normalize(raw.slice(0,caret),checked).length;
+    if(clean!==raw){t.value=clean;t.setSelectionRange(cleanCaret,cleanCaret);}
+    committed=clean;liveResult=null;liveText='';
+    updateCount();renderInputOverlay();updateLiveStats();
+    if(committed)scheduleLiveAlignment();else scheduleFollow();
+    tell(checked?'已切換為「忽略標點符號」，原文與比對已即時更新。':'已取消忽略標點符號，原文與比對已即時更新。');
+    if(fromFooter)$('typing').focus();
+  }else{
+    $('ignorePunc').checked=checked;$('fsIgnorePunc').checked=checked;
+    reset();renderReference();
+  }
+}
+$('docSelect').onchange=()=>{selected=$('docSelect').value;reset();renderReference();save();};$('ignorePunc').onchange=()=>toggleIgnorePunc($('ignorePunc').checked,false);$('fsIgnorePunc').onchange=()=>toggleIgnorePunc($('fsIgnorePunc').checked,true);$('randomBtn').onclick=()=>{const options=docs.filter(x=>x.id!==selected);if(options.length)selected=options[Math.floor(Math.random()*options.length)].id;reset();renderDocs();save();};
+function openEditor(edit){const cur=docs.find(x=>x.id===selected)||docs[0];if(edit&&!cur)return;editId=edit?cur.id:null;$('editorTitle').textContent=edit?'編輯文章':'新增文章';$('articleName').value=edit?cur.name:'';$('articleText').value=edit?cur.text:'';$('editorError').textContent='';$('editor').showModal();}
+$('addBtn').onclick=()=>openEditor(false);$('editBtn').onclick=()=>openEditor(true);$('cancelEditor').onclick=()=>$('editor').close();$('editorForm').onsubmit=e=>{e.preventDefault();const name=$('articleName').value.trim(),text=$('articleText').value.trim(),count=chars(text).length;if(!name||!count){$('editorError').textContent='請填寫文章名稱與正文。';return;}if(count>MAX_DOC||text.length>80000){$('editorError').textContent='每篇最多 8,000 個有效字元，請分成較短的文章。';return;}if(!editId&&docs.length>=50){$('editorError').textContent='最多可保留 50 篇文章，請先刪除不需要的文章。';return;}if(editId){Object.assign(docs.find(x=>x.id===editId),{name,text});selected=editId;}else{const doc={id:uid(),name,text};docs.push(doc);selected=doc.id;}$('editor').close();reset();renderDocs();save();tell('已儲存文章「'+name+'」。');};
+$('deleteBtn').onclick=()=>{const cur=docs.find(x=>x.id===selected)||docs[0];if(!cur)return;if(!confirm('刪除文章「'+cur.name+'」？'))return;docs=docs.filter(x=>x.id!==cur.id);selected=docs[0]?.id||null;reset();renderDocs();save();tell('已刪除文章。');};
+function stripMarkdown(md){
+  return md
+    .replace(/\r\n?/g,'\n')
+    .replace(/^---\n[\s\S]*?\n---\n?/,'')
+    .replace(/```[\s\S]*?```/g,'')
+    .replace(/~~~[\s\S]*?~~~/g,'')
+    .replace(/<!--[\s\S]*?-->/g,'')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g,'')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g,'$1')
+    .replace(/\[([^\]]+)\]\[[^\]]*\]/g,'$1')
+    .replace(/^\s*\[[^\]]+\]:\s*\S+.*$/gm,'')
+    .replace(/^\s*\|?[\s:-]+\|[\s|:-]*$/gm,'')
+    .replace(/^\s*([-*_]\s*){3,}$/gm,'')
+    .replace(/^\s*#{1,6}\s+/gm,'')
+    .replace(/^\s*(?:>\s?)+/gm,'')
+    .replace(/^\s*[-*+]\s+(?:\[[ xX]\]\s+)?/gm,'')
+    .replace(/^\s*\d+\.\s+/gm,'')
+    .replace(/^\s*\||\|\s*$/gm,'')
+    .replace(/\s*\|\s*/g,'、')
+    .replace(/`([^`]+)`/g,'$1')
+    .replace(/(\*{1,3}|_{1,3}|~~)(?=\S)([\s\S]*?\S)\1/g,'$2')
+    .replace(/<[^>]+>/g,'')
+    .replace(/https?:\/\/\S+/g,'')
+    .replace(/\\([\\`*_{}[\]()#+\-.!>~|])/g,'$1')
+    .replace(/\n{3,}/g,'\n\n')
+    .trim();
+}
+$('importBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=async()=>{const files=Array.from($('fileInput').files),errors=[];let added=0;const encoding=$('encoding').value;lock(true);$('startBtn').disabled=true;try{for(const file of files){if(docs.length>=50){errors.push(file.name+'：題庫已滿 50 篇');continue;}if(!/\.(txt|md)$/i.test(file.name)){errors.push(file.name+'：僅支援 TXT／MD');continue;}if(file.size>500000){errors.push(file.name+'：檔案過大');continue;}try{const raw=new TextDecoder(encoding,{fatal:true}).decode(await file.arrayBuffer()).replace(/^\uFEFF/,''),text=(/\.md$/i.test(file.name)?stripMarkdown(raw):raw).trim(),count=chars(text).length;if(!count||count>MAX_DOC||text.length>80000){errors.push(file.name+'：文章空白或超過 8,000 字');continue;}const doc={id:uid(),name:file.name.replace(/\.(txt|md)$/i,'').slice(0,100)||'未命名文章',text};docs.push(doc);selected=doc.id;added++;}catch(e){errors.push(file.name+'：讀取失敗，請確認編碼是否應選 Big5');}}}finally{$('fileInput').value='';reset();renderDocs();save();tell('已匯入 '+added+' 篇文章。'+errors.join('；'));}};
+$('exportBtn').onclick=()=>{const copy=document.documentElement.cloneNode(true),bundle={id:uid(),docs};copy.querySelector('#embeddedData').textContent=JSON.stringify(bundle).replace(/</g,'\\u003c');copy.querySelector('#reference').replaceChildren();copy.querySelector('#typing').textContent='';copy.querySelector('#articleText').textContent='';copy.querySelector('#articleName').setAttribute('value','');copy.querySelector('#historyBody').replaceChildren();copy.querySelector('#diff').replaceChildren();copy.querySelector('#inputMirror').replaceChildren();copy.querySelector('#counts').textContent='';copy.querySelector('#resultTitle').textContent='';for(const id of ['netSpeed','grossSpeed','liveNet','liveGross'])copy.querySelector('#'+id).textContent='0.0';copy.querySelector('#accuracy').textContent='0%';copy.querySelector('#liveAccuracy').textContent='—';copy.querySelector('#liveClock').textContent='03:00';copy.querySelector('#liveCounts').textContent='尚未輸入';copy.querySelector('#editor').removeAttribute('open');const blob=new Blob(['<!DOCTYPE html>\n'+copy.outerHTML],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='中打測速_防背題.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);tell('已下載含 '+docs.length+' 篇文章的 HTML。用瀏覽器開啟即可使用；不包含練習紀錄。');};
+$('clearHistory').onclick=()=>{if(confirm('清除所有練習紀錄？')){history=[];save();renderHistory();}};
+$('fontDecBtn').onclick=()=>stepFontSize(-1);
+$('fontIncBtn').onclick=()=>stepFontSize(1);
+$('fontLabelBtn').onclick=()=>{uiPrefs.fontSize=21;applyUiPrefs();save();};
+$('fsFontDecBtn').onclick=()=>{stepFontSize(-1);$('typing').focus();};
+$('fsFontIncBtn').onclick=()=>{stepFontSize(1);$('typing').focus();};
+$('fsThemeBtn').onclick=()=>{const next=THEMES[(THEMES.indexOf(uiPrefs.theme)+1)%THEMES.length];setTheme(next);$('typing').focus();};
+document.querySelectorAll('[data-theme-btn]').forEach(btn=>{btn.onclick=()=>setTheme(btn.dataset.themeBtn);});
+$('practiceWeakBtn').onclick=generateWeaknessDoc;
+$('clearWeakBtn').onclick=()=>{if(confirm('清除所有常錯字弱點統計？')){weakness={};save();renderWeakness();}};
+
+/* ===== 多人即時賽車對戰（零伺服器：內建精簡 MQTT over WSS + BroadcastChannel 雙通道同步） ===== */
+const MP_COLORS=['#148f77','#d9534f','#2980b9','#e67e22','#8e44ad','#16a085','#c0392b','#2c3e50','#d4ac0d','#27ae60'];
+const MP_BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const mp={
+  active:false,racing:false,isHost:false,room:'',myId:'p-'+Math.random().toString(36).slice(2,9),
+  myColor:MP_COLORS[Math.floor(Math.random()*MP_COLORS.length)],
+  players:new Map(),raceId:'',raceTitle:'',raceDuration:180,
+  ws:null,bc:null,pingTimer:null,hbTimer:null,progTimer:null,cdTimer:null,lastProgSent:0,
+  brokerIdx:0,seenMids:new Set(),wsConnected:false
+};
+function mpCarSvg(color){
+  return '<svg width="34" height="18" viewBox="0 0 38 20" aria-hidden="true"><rect x="3" y="8" width="32" height="7" rx="3" fill="'+color+'"/><path d="M9 8 L14 3 L25 3 L29 8 Z" fill="'+color+'" opacity=".88"/><rect x="15" y="4.5" width="9" height="3.2" rx="1" fill="#e8f6f3"/><circle cx="10" cy="16" r="3" fill="#222"/><circle cx="28" cy="16" r="3" fill="#222"/><circle cx="10" cy="16" r="1.2" fill="#ccc"/><circle cx="28" cy="16" r="1.2" fill="#ccc"/></svg>';
+}
+function mpEncLen(n){const b=[];do{let d=n%128;n=Math.floor(n/128);if(n>0)d|=128;b.push(d);}while(n>0);return b;}
+function mpEncStr(s){const u=new TextEncoder().encode(s);return [(u.length>>8)&255,u.length&255,...u];}
+function mpSendPacket(arr){if(mp.ws&&mp.ws.readyState===1)mp.ws.send(new Uint8Array(arr));}
+function mpTopic(){return 'typing-room-zh/v1/'+mp.room;}
+function mpMqttPublish(obj){
+  if(!mp.ws||mp.ws.readyState!==1||!mp.wsConnected)return;
+  const topicBytes=mpEncStr(mpTopic()), payloadBytes=new TextEncoder().encode(JSON.stringify(obj));
+  const rem=topicBytes.length+payloadBytes.length;
+  const pkt=[0x30,...mpEncLen(rem),...topicBytes,...payloadBytes];
+  mpSendPacket(pkt);
+}
+function mpConnectTransport(roomCode){
+  mpDisconnectTransport();
+  mp.room=roomCode;
+  mp.wsConnected=false;
+  mpSetStatus('🔄 正在連線至即時對戰房間 '+roomCode+'…');
+  if(typeof BroadcastChannel==='function'){
+    try{
+      mp.bc=new BroadcastChannel('typing-room-mp:'+roomCode);
+      mp.bc.onmessage=e=>mpHandleMsg(e.data);
+    }catch(e){}
+  }
+  const tryBroker=(idx)=>{
+    if(!mp.active||mp.room!==roomCode)return;
+    const url=MP_BROKERS[idx%MP_BROKERS.length];
+    let opened=false;
+    try{
+      const ws=new WebSocket(url,'mqtt');
+      ws.binaryType='arraybuffer';
+      mp.ws=ws;
+      ws.onopen=()=>{
+        opened=true;
+        const cid='tr-'+mp.myId+'-'+Date.now().toString(36).slice(-4);
+        const vh=[0,4,77,81,84,84,4,2,0,30];
+        const pl=mpEncStr(cid);
+        mpSendPacket([0x10,...mpEncLen(vh.length+pl.length),...vh,...pl]);
+      };
+      ws.onmessage=(ev)=>{
+        const buf=new Uint8Array(ev.data);let off=0;
+        while(off<buf.length){
+          const type=buf[off++]>>4;
+          let mult=1,rem=0,byte=0;
+          do{byte=buf[off++];rem+=(byte&127)*mult;mult*=128;}while((byte&128)&&off<buf.length);
+          const end=off+rem;
+          if(type===2){
+            mp.wsConnected=true;
+            const subPl=[0,1,...mpEncStr(mpTopic()),0];
+            mpSendPacket([0x82,...mpEncLen(subPl.length),...subPl]);
+            clearInterval(mp.pingTimer);
+            mp.pingTimer=setInterval(()=>mpSendPacket([0xC0,0]),20000);
+            mpSetStatus('✅ 已連線！房號：'+mp.room+'（跨裝置與同機分頁皆可即時同步）');
+            mpEmit({type:'hello'});
+          }else if(type===3){
+            const tLen=(buf[off]<<8)|buf[off+1];
+            const payStart=off+2+tLen;
+            const text=new TextDecoder().decode(buf.subarray(payStart,end));
+            try{mpHandleMsg(JSON.parse(text));}catch(e){}
+          }
+          off=end;
+        }
+      };
+      ws.onerror=()=>{};
+      ws.onclose=()=>{
+        if(!mp.active||mp.room!==roomCode)return;
+        mp.wsConnected=false;
+        clearInterval(mp.pingTimer);
+        if(!opened&&idx+1<MP_BROKERS.length){tryBroker(idx+1);}
+        else{mpSetStatus('⚠️ 雲端通道暫時斷線，已改用本機分頁同步（同瀏覽器仍可對戰）。');}
+      };
+    }catch(e){
+      mpSetStatus('⚠️ 目前離線中，僅支援同瀏覽器多開分頁對戰。');
+    }
+  };
+  tryBroker(mp.brokerIdx);
+  clearInterval(mp.hbTimer);
+  mp.hbTimer=setInterval(()=>{
+    if(!mp.active)return;
+    mpEmit({type:'ping'});
+    const now=Date.now();let changed=false;
+    for(const [id,p] of mp.players){if(id!==mp.myId&&now-p.seen>15000){mp.players.delete(id);changed=true;}}
+    if(changed){mpRenderLobby();mpRenderTrack();}
+  },3000);
+}
+function mpDisconnectTransport(){
+  clearInterval(mp.pingTimer);clearInterval(mp.hbTimer);clearInterval(mp.progTimer);clearInterval(mp.cdTimer);
+  mp.wsConnected=false;
+  if(mp.ws){try{mp.ws.onclose=null;mp.ws.close();}catch(e){}mp.ws=null;}
+  if(mp.bc){try{mp.bc.close();}catch(e){}mp.bc=null;}
+}
+function mpEmit(payload){
+  if(!mp.active||!mp.room)return;
+  const msg=Object.assign({mid:mp.myId+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6),from:mp.myId,nick:mpNick||'匿名賽車手',color:mp.myColor,isHost:mp.isHost,ts:Date.now()},payload);
+  mp.seenMids.add(msg.mid);
+  if(mp.seenMids.size>400){mp.seenMids.clear();mp.seenMids.add(msg.mid);}
+  if(mp.bc){try{mp.bc.postMessage(msg);}catch(e){}}
+  mpMqttPublish(msg);
+}
+function mpSetStatus(s){$('mpStatusMsg').textContent=s;}
+function mpEnsurePlayer(id,nick,color,isHost){
+  const cur=mp.players.get(id)||{id,nick:nick||'匿名',color:color||MP_COLORS[0],isHost:Boolean(isHost),typed:0,progress:0,net:0,accuracy:0,finished:false,elapsed:0,seen:Date.now()};
+  if(nick)cur.nick=nick;if(color)cur.color=color;if(typeof isHost==='boolean')cur.isHost=isHost;
+  cur.seen=Date.now();mp.players.set(id,cur);return cur;
+}
+function mpHandleMsg(msg){
+  if(!msg||!msg.mid||mp.seenMids.has(msg.mid)||!mp.active)return;
+  mp.seenMids.add(msg.mid);
+  if(msg.from===mp.myId)return;
+  if(msg.type==='hello'||msg.type==='ping'){
+    mpEnsurePlayer(msg.from,msg.nick,msg.color,msg.isHost);
+    if(msg.type==='hello')mpEmit({type:'ping'});
+    mpRenderLobby();
+    if(mp.racing)mpRenderTrack();
+  }else if(msg.type==='leave'){
+    mp.players.delete(msg.from);
+    mpRenderLobby();if(mp.racing)mpRenderTrack();if($('mpPodiumModal').open)mpRenderPodium();
+  }else if(msg.type==='start'&&msg.text){
+    mpEnsurePlayer(msg.from,msg.nick,msg.color,true);
+    mpStartLocalCountdown(msg);
+  }else if(msg.type==='progress'&&msg.raceId===mp.raceId){
+    const p=mpEnsurePlayer(msg.from,msg.nick,msg.color,msg.isHost);
+    p.typed=Number(msg.typed)||0;p.progress=Number(msg.progress)||0;p.net=Number(msg.net)||0;p.accuracy=Number(msg.accuracy)||0;
+    p.finished=Boolean(msg.finished);p.elapsed=Number(msg.elapsed)||0;
+    mpRenderTrack();
+    if($('mpPodiumModal').open)mpRenderPodium();
+  }
+}
+function mpGenRoomCode(){
+  const abc='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';
+  for(let i=0;i<6;i++)s+=abc[Math.floor(Math.random()*abc.length)];
+  return s;
+}
+function mpEnterRoom(roomCode,asHost){
+  mpNick=($('mpNickInput').value||'').trim().slice(0,16)||'賽車手'+Math.floor(100+Math.random()*900);
+  $('mpNickInput').value=mpNick;save();
+  mp.active=true;mp.racing=false;mp.isHost=asHost;mp.players.clear();mp.seenMids.clear();
+  mpEnsurePlayer(mp.myId,mpNick,mp.myColor,asHost);
+  $('mpPaneEntry').hidden=true;$('mpPaneLobby').hidden=false;
+  $('mpLobbyCode').textContent=roomCode;
+  $('mpStartRaceBtn').hidden=!asHost;
+  $('mpWaitHostMsg').hidden=asHost;
+  mpRenderLobby();
+  mpConnectTransport(roomCode);
+  setTimeout(()=>{if(mp.active)mpEmit({type:'hello'});},400);
+}
+function mpLeaveRoom(){
+  if(mp.active)mpEmit({type:'leave'});
+  mpDisconnectTransport();
+  mp.active=false;mp.racing=false;mp.isHost=false;mp.room='';mp.players.clear();
+  document.body.classList.remove('mp-racing');
+  $('mpCountdown').hidden=true;
+  if($('mpPodiumModal').open)$('mpPodiumModal').close();
+  $('mpPaneEntry').hidden=false;$('mpPaneLobby').hidden=true;
+  mpSetStatus('已離開對戰房間。');
+  if(busy())reset();
+}
+function mpSortedPlayers(){
+  return Array.from(mp.players.values()).sort((a,b)=>{
+    if(a.finished!==b.finished)return a.finished?-1:1;
+    if((b.typed||0)!==(a.typed||0))return (b.typed||0)-(a.typed||0);
+    return b.net-a.net||a.elapsed-b.elapsed;
+  });
+}
+function mpRenderLobby(){
+  const list=Array.from(mp.players.values());
+  $('mpPlayerCount').textContent=list.length+' 人';
+  const wrap=$('mpLobbyPlayers');wrap.replaceChildren();
+  const frag=document.createDocumentFragment();
+  for(const p of list){
+    const div=document.createElement('div');div.className='mp-player-chip';
+    div.innerHTML=mpCarSvg(p.color)+'<div style="min-width:0;flex:1"><div class="mp-player-name"></div></div><span class="mp-badge'+(p.isHost?' host':'')+'"></span>';
+    div.querySelector('.mp-player-name').textContent=p.nick+(p.id===mp.myId?'（你）':'');
+    div.querySelector('.mp-badge').textContent=p.isHost?'👑 房主':'🎮 挑戰者';
+    frag.append(div);
+  }
+  wrap.append(frag);
+}
+function mpRenderTrack(){
+  const list=mpSortedPlayers();
+  const wrap=$('mpRaceLanes');wrap.replaceChildren();
+  const frag=document.createDocumentFragment();
+  const medals=['🥇','🥈','🥉'];
+  list.forEach((p,idx)=>{
+    const pill=document.createElement('div');
+    pill.className='mp-rank-pill'+(p.id===mp.myId?' me':'');
+    const rankStr=idx<3?medals[idx]:'#'+(idx+1);
+    const doneMark=p.finished?' 🏁':'';
+    pill.innerHTML='<span class="mp-rank-pos"></span><span class="mp-rank-dot"></span><span class="mp-rank-name"></span><span class="mp-rank-chars"></span>';
+    pill.querySelector('.mp-rank-pos').textContent=rankStr;
+    pill.querySelector('.mp-rank-dot').style.background=p.color;
+    pill.querySelector('.mp-rank-name').textContent=p.nick+(p.id===mp.myId?'(你)':'');
+    pill.querySelector('.mp-rank-chars').textContent=(p.typed||0)+' 字'+doneMark;
+    frag.append(pill);
+  });
+  wrap.append(frag);
+}
+function mpBuildRacePayload(){
+  const rMode=$('mpRaceMode').value, rDur=Number($('mpDuration').value)||180, rLen=Number($('mpWordLen').value)||400;
+  let text='', title='';
+  if(rMode==='custom'){
+    text=($('mpCustomText').value||'').trim();
+    if(!chars(text).length){alert('請先貼上比賽文章，或切換為防背題短句題型。');return null;}
+    title='多人對戰｜自訂文章飆速';
+  }else{
+    const prevTier=genConfig.tier, prevLen=genConfig.length;
+    genConfig.tier=rMode;genConfig.length=rLen;
+    const g=generateAutoDoc();
+    genConfig.tier=prevTier;genConfig.length=prevLen;
+    text=g.text;title='多人對戰｜'+g.name;
+  }
+  return {type:'start',raceId:'r-'+Date.now().toString(36),text,title,duration:rDur,startAt:Date.now()+3200};
+}
+function mpHostLaunchRace(){
+  if(!mp.active||!mp.isHost)return;
+  const payload=mpBuildRacePayload();if(!payload)return;
+  /* 在點擊當下同步請求全螢幕（避免 3-2-1 倒數後被瀏覽器擋掉） */
+  if(!document.fullscreenElement&&document.documentElement.requestFullscreen){
+    try{const p=document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{});}catch(e){}
+  }
+  mpEmit(payload);
+  mpStartLocalCountdown(payload);
+}
+function mpStartLocalCountdown(payload){
+  clearInterval(mp.cdTimer);
+  if($('mpModal').open)$('mpModal').close();
+  if($('mpPodiumModal').open)$('mpPodiumModal').close();
+  mp.racing=true;mp.raceId=payload.raceId;mp.raceTitle=payload.title;mp.raceDuration=payload.duration||180;
+  for(const p of mp.players.values()){p.typed=0;p.progress=0;p.net=0;p.accuracy=0;p.finished=false;p.elapsed=0;}
+  mode='auto';
+  autoDoc={id:payload.raceId,name:payload.title,text:payload.text,sentenceCount:payload.text.split('。').filter(Boolean).length,domainCount:DOMAINS.length};
+  duration=mp.raceDuration;updateDurationUI();
+  reset(true);renderDocs();
+  $('mpTrackRoomLabel').textContent='🏁 房號 '+mp.room;
+  document.body.classList.add('test-mode','mp-racing');
+  mpRenderTrack();
+  $('mpCountdown').hidden=false;
+  const tickCd=()=>{
+    const leftMs=payload.startAt-Date.now();
+    if(leftMs>200){
+      const n=Math.ceil(leftMs/1000);
+      $('mpCountdownNum').textContent=String(Math.min(3,Math.max(1,n)));
+      $('mpCountdownSub').textContent='房號 '+mp.room+' · 準備起跑！（點一下畫面可切換全螢幕）';
+    }else{
+      clearInterval(mp.cdTimer);
+      $('mpCountdownNum').textContent='GO!';
+      $('mpCountdownSub').textContent='開始衝刺！';
+      setTimeout(()=>{
+        $('mpCountdown').hidden=true;
+        arm();
+        begin();
+        mpBroadcastProgress(true);
+      },350);
+    }
+  };
+  tickCd();
+  mp.cdTimer=setInterval(tickCd,100);
+}
+function mpBroadcastProgress(force=false){
+  if(!mp.active||!mp.racing)return;
+  const now=Date.now();
+  if(!force&&now-mp.lastProgSent<320)return;
+  mp.lastProgSent=now;
+  const c=liveResult?.counts, totalErr=c?c.sub+c.ins+c.del:0, total=c?c.correct+totalErr:0;
+  const typed=c?c.correct:chars(committed,session?session.ignore:false).length;
+  const secs=state==='running'?Math.max(0.5,elapsed()):0;
+  const net=secs>0&&c?(c.correct*60/secs):0;
+  const acc=total?(c.correct/total*100):100;
+  const prog=sourceChars.length&&liveResult?Math.min(100,(liveResult.end/sourceChars.length)*100):0;
+  const me=mpEnsurePlayer(mp.myId,mpNick,mp.myColor,mp.isHost);
+  me.typed=typed;me.progress=prog;me.net=net;me.accuracy=acc;me.finished=false;me.elapsed=secs;
+  mpRenderTrack();
+  mpEmit({type:'progress',raceId:mp.raceId,typed,progress:prog,net,accuracy:acc,finished:false,elapsed:secs});
+}
+function mpOnLocalFinish(result,seconds){
+  const c=result.counts, total=c.correct+c.sub+c.ins+c.del;
+  const typed=c.correct;
+  const acc=total?c.correct/total*100:0, net=seconds>0?c.correct*60/seconds:0;
+  const prog=sourceChars.length?Math.min(100,(result.end/sourceChars.length)*100):100;
+  const me=mpEnsurePlayer(mp.myId,mpNick,mp.myColor,mp.isHost);
+  me.typed=typed;me.progress=prog;me.net=net;me.accuracy=acc;me.finished=true;me.elapsed=seconds;
+  mpEmit({type:'progress',raceId:mp.raceId,typed,progress:prog,net,accuracy:acc,finished:true,elapsed:seconds});
+  document.body.classList.remove('mp-racing');
+  mpRenderPodium();
+  $('mpRematchBtn').hidden=!mp.isHost;
+  $('mpPodiumWaitMsg').hidden=mp.isHost;
+  $('mpPodiumSub').textContent='房號 '+mp.room+' · '+mp.raceTitle;
+  if(!$('mpPodiumModal').open)$('mpPodiumModal').showModal();
+}
+function mpRenderPodium(){
+  const list=mpSortedPlayers(), medals=['🥇','🥈','🥉'];
+  const top3=$('mpPodiumTop3'), rest=$('mpPodiumRest');
+  top3.replaceChildren();rest.replaceChildren();
+  list.slice(0,3).forEach((p,idx)=>{
+    const card=document.createElement('div');card.className='mp-podium-item'+(idx===0?' rank1':'');
+    card.innerHTML='<div class="mp-podium-medal">'+medals[idx]+'</div>'+mpCarSvg(p.color)+'<div class="mp-player-name"></div><div class="mp-podium-speed"></div><div class="small"></div>';
+    card.querySelector('.mp-player-name').textContent=p.nick+(p.id===mp.myId?'（你）':'');
+    card.querySelector('.mp-podium-speed').textContent=p.net.toFixed(1)+' 字/分';
+    card.querySelector('.small').textContent=p.finished?('正確率 '+p.accuracy.toFixed(1)+'% · '+formatTime(p.elapsed)):('競速中 '+p.progress.toFixed(0)+'%');
+    top3.append(card);
+  });
+  list.slice(3).forEach((p,idx)=>{
+    const row=document.createElement('div');row.className='mp-player-chip';
+    row.innerHTML='<strong>#'+(idx+4)+'</strong>'+mpCarSvg(p.color)+'<div class="mp-player-name" style="flex:1"></div><span class="small"></span>';
+    row.querySelector('.mp-player-name').textContent=p.nick+(p.id===mp.myId?'（你）':'');
+    row.querySelector('.small').textContent=p.net.toFixed(1)+' 字/分 · '+(p.finished?p.accuracy.toFixed(1)+'%':'競速中');
+    rest.append(row);
+  });
+}
+$('mpOpenBtn').onclick=()=>{
+  if(busy())return;
+  $('mpNickInput').value=mpNick||'';
+  $('mpModal').showModal();
+};
+$('mpCloseBtn').onclick=()=>$('mpModal').close();
+$('mpRaceMode').onchange=()=>{
+  const isCust=$('mpRaceMode').value==='custom';
+  $('mpCustomWrap').hidden=!isCust;
+  $('mpLenWrap').hidden=isCust;
+};
+$('mpCreateBtn').onclick=()=>mpEnterRoom(mpGenRoomCode(),true);
+$('mpJoinBtn').onclick=()=>{
+  const code=($('mpRoomInput').value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(code.length<4){mpSetStatus('請輸入正確的房號（例如 6 碼英數字）。');return;}
+  mpEnterRoom(code,false);
+};
+$('mpCopyCodeBtn').onclick=$('mpLobbyCode').onclick=()=>{
+  navigator.clipboard?.writeText(mp.room).then(()=>mpSetStatus('📋 已複製房號：'+mp.room)).catch(()=>mpSetStatus('房號：'+mp.room));
+};
+$('mpCopyLinkBtn').onclick=()=>{
+  const url=location.href.split('?')[0]+'?room='+mp.room;
+  navigator.clipboard?.writeText(url).then(()=>mpSetStatus('🔗 已複製邀請連結！朋友點開即可直接加入。')).catch(()=>mpSetStatus('邀請連結：'+url));
+};
+$('mpStartRaceBtn').onclick=mpHostLaunchRace;
+$('mpRematchBtn').onclick=mpHostLaunchRace;
+$('mpLeaveBtn').onclick=mpLeaveRoom;
+$('mpTrackLeaveBtn').onclick=()=>{if(!confirm('要離開目前的多人對戰房間嗎？'))return;mpLeaveRoom();};
+$('mpPodiumLeaveBtn').onclick=mpLeaveRoom;
+$('mpCountdown').onclick=()=>{if(!document.fullscreenElement&&document.documentElement.requestFullscreen){try{document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}}};
+$('mpPodiumCloseBtn').onclick=()=>$('mpPodiumModal').close();
+window.addEventListener('beforeunload',e=>{if(mp.active)mpEmit({type:'leave'});if(state==='running'){e.preventDefault();e.returnValue='';}});
+applyUiPrefs();generateAutoDoc();reset();renderDocs();renderHistory();renderWeakness();save();
+(()=>{const r=new URLSearchParams(location.search).get('room');if(r){$('mpRoomInput').value=r.toUpperCase().slice(0,8);$('mpNickInput').value=mpNick||'';$('mpModal').showModal();mpSetStatus('已帶入邀請房號 '+r.toUpperCase()+'，填寫暱稱後按「加入房間」即可參賽！');}})();
+</script>
+
+
+
+<dialog id="appGuide" aria-labelledby="appVersion"><button type="button" id="closeGuide" aria-label="關閉">×</button><div class="app-release"><b id="appVersion"></b> <button type="button" id="update" hidden>Check for updates and install</button><div id="updateStatus" role="status"></div></div></dialog>
+<script>
+// Keep the current session intact. New files take effect on the next launch.
+(() => {
+  const APP_VERSION = 'v003';
+  const labels = {
+  "zh-TW": ["使用說明","檢查更新並安裝","檢查中…","已是最新版。","新版已下載，下次開啟時生效。","更新失敗，請確認連線後再試。","瀏覽器每次開啟都會自動查版，有新版就更新。","安裝版保留目前版本。按上方按鈕才會檢查並安裝新版。","離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。"]
+};
+  const el = id => document.getElementById(id);
+  const help = el('appHelp');
+  const button = el('update');
+  const status = el('updateStatus');
+  const language = () => 'zh-TW';
+  function text() {
+    const code = language();
+    return labels[code] || labels[code.split('-')[0]] ||
+      (/^zh/i.test(code) ? labels[/Hans|CN/i.test(code) ? 'zh-CN' : 'zh-TW'] : labels.en);
+  }
+  const installedMode = navigator.standalone === true ||
+  (typeof matchMedia === 'function' && matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches);
+  let message;
+  function render() {
+    const t = text();
+    help.setAttribute('aria-label', t[0]);
+    el('appVersion').textContent = APP_VERSION;
+    button.textContent = t[1];
+    status.textContent = t[8] || "";
+  }
+  render();
+  help.onclick = () => { render(); el('appGuide').showModal(); };
+  el('closeGuide').onclick = () => el('appGuide').close();
+
+})();
+</script>
+
+
+<pre hidden>MIT License
+
+Copyright (c) 2026 peterkuo
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre>
+<script>
+(function saveCopy(filename,labels) {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const link=document.createElement('a');
+  link.href=location.pathname;
+  link.download=filename;
+  const help=document.getElementById('appGuide')||document.getElementById('about-pane-guide');
+  const render=()=>{
+    const lang=document.documentElement.lang;
+    link.textContent=labels[lang]||(/^zh/i.test(lang)?labels[/Hans|CN/i.test(lang)?'zh-CN':'zh-TW']:labels[lang.split('-')[0]]||labels.en);
+  };
+  render();
+  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  link.style.cssText='display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:underline;color:inherit';
+  if (help) help.prepend(link);
+  else {
+    link.style.cssText+=';position:fixed;right:6px;bottom:6px;z-index:30;background:#fff;color:#222;border-radius:10px';
+    document.body.append(link);
+  }
+  document.addEventListener('keydown',e=>{
+    if(e.defaultPrevented||e.altKey||e.shiftKey||e.ctrlKey===e.metaKey||e.key.toLowerCase()!=='s')return;
+    e.preventDefault();
+    if(!e.repeat)link.click();
+  },true);
+})("typingTest-v003.html",{"en":"Download offline HTML","zh-TW":"下載離線版 HTML","zh-CN":"下载离线版 HTML","ja":"オフライン版 HTML を保存","ko":"오프라인 HTML 다운로드","es":"Descargar HTML sin conexión","pt":"Baixar HTML para uso offline","fr":"Télécharger le fichier HTML hors ligne","de":"HTML für die Offline-Nutzung laden","it":"Scarica HTML per l’uso offline","ru":"Скачать HTML для работы офлайн","tr":"Çevrimdışı HTML dosyasını indir","ar":"تنزيل ملف HTML للعمل دون اتصال","hi":"ऑफ़लाइन इस्तेमाल के लिए HTML डाउनलोड करें","bn":"অফলাইনে ব্যবহারের জন্য HTML ডাউনলোড করুন","id":"Unduh HTML untuk penggunaan offline","vi":"Tải tệp HTML dùng ngoại tuyến","th":"ดาวน์โหลด HTML สำหรับใช้ออฟไลน์"});
+</script>
+</body></html>

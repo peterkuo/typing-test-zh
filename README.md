@@ -41,3 +41,7 @@
 ## Home Screen names
 
 The test remains in Traditional Chinese. The suggested Home Screen name uses the lang query parameter, then the browser’s preferred language, with English as fallback. After editing `homeNames` in `index.html` or the base manifest, run `node tools/home.mjs` to refresh the 18 static manifests. Keep both HTML copies identical.
+
+## Version history
+
+Open Help (?) and expand **Version history** while online to open a previous release in a new tab or download its standalone HTML. The three latest older releases appear first. Saved settings stay separate. Archived copies support individual offline practice. Online sessions are unavailable. Older builds are fixed and do not get updates. For a confirmed release, run `node tools/publish.mjs` on a clean main branch after verifying the previous deployment. The publisher archives that release before incrementing the version. See [handoff](docs/HANDOFF.md).

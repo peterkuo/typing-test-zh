@@ -236,6 +236,7 @@ body { padding-top: calc(env(safe-area-inset-top,0px) + clamp(14px,3svh,32px)) }
 #update:not([hidden]) { display: block; padding: 10px 16px; font: inherit; background: #206150; color: white; border: 0; border-radius: 12px; cursor: pointer; min-height: 44px }
 #updateStatus:not(:empty) { margin-top: 8px }
 </style>
+  <script defer src="./versions.js"></script>
 </head>
 <body>
 <header><div><div class="eyebrow">CHINESE TYPING TEST · ANTI-MEMORIZATION</div><h1>字速練習室</h1><p>每次依詞頻即時組句，沒有固定題庫可背，測出真實中打速度。</p></div><div class="header-tools"><button type="button" id="appHelp" aria-haspopup="dialog" aria-label="Help">?</button><div class="tool-group" role="group" aria-label="字體大小"><button type="button" class="tool-btn" id="fontDecBtn" title="縮小字體">A-</button><button type="button" class="tool-btn" id="fontLabelBtn" title="重設字體大小">21px</button><button type="button" class="tool-btn" id="fontIncBtn" title="放大字體">A+</button></div><div class="tool-group" role="group" aria-label="色彩主題"><button type="button" class="tool-btn active" data-theme-btn="light">☀️ 明亮</button><button type="button" class="tool-btn" data-theme-btn="eyecare">🌿 護眼</button><button type="button" class="tool-btn" data-theme-btn="dark">🌙 深色</button></div><button type="button" class="mp-entry-btn" id="mpOpenBtn">🏁 多人對戰</button></div></header>
