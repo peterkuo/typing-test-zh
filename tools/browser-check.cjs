@@ -26,7 +26,7 @@ async function testInput(p,script){
   const cn=script==='zh-CN';
   console.log(script,ref.slice(0,40));
   assert.match(ref,cn?/[们为们场这时长车会计备门应么问题习发]/:/[與學將場車時備會長題發問]/);
-  assert.match(await p.locator('#freqProfile option').first().textContent(),cn?/jieba/:/Zipf/);
+  assert.match(await p.locator('#freqProfile option').first().textContent(),cn?/jieba/:/小麥注音/);
   await p.click('#startBtn');
   assert(await p.isDisabled('#promptScript'));
   const t=p.locator('#typing');
@@ -143,8 +143,13 @@ async function followChecks(b){
     assert.equal(await t.evaluate(el=>el.scrollTop),Math.max(i-2,0)*40);
   }
   // Compose across a wrap. The unfinished text must not be scored or moved.
-  const before=starts[8]-1;
+  // Compose at a normal Han-to-Han break. A closing punctuation mark can
+  // pull the previous glyph onto the next line when the reference wraps.
+  const wrap=starts.slice(8).find(n=>/^\p{Script=Han}{4}$/u.test(text.slice(n-2,n+2)));
+  assert(wrap);
+  const before=wrap-1;
   await p.keyboard.insertText(text.slice(pos,before));
+  await p.waitForFunction(n=>document.querySelectorAll('#reference span')[n]?.classList.contains('target-current'),before);
   const ime=await ctx.newCDPSession(p);
   await ime.send('Input.imeSetComposition',{text:'ㄓㄨㄥ',selectionStart:3,selectionEnd:3});
   await expectRow(p,3);

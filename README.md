@@ -7,7 +7,7 @@ Practice Chinese typing on a computer with a physical keyboard and a Chinese inp
 - **Interface** supports Traditional and Simplified Chinese. For the tab and installation name, a supported `?lang=` value overrides the saved selection for this visit only. Otherwise the first browser language is used in automatic mode, with English as the fallback. There are 18 names. Non-Chinese names use the Traditional Chinese interface. Choosing Auto clears the saved preference.
 - **Test layout** keeps the statistics, race standings and controls in view. Wide screens show the passage and input side by side. On small phones the passage sits above the input, with two rows of controls. The theme and full-screen icons have accessible labels.
 - **Auto-follow** keeps the caret and the highlighted prompt near the third visible line in each pane, even while correcting earlier text. Short panes use the last full line available. Turn off Auto-follow to scroll freely.
-- **Passages** default to Traditional Chinese. Its original generator uses ranked lists. The Simplified Chinese generator uses its own phrases and jieba frequency weights. Custom texts default to their original spelling. Conversion affects the displayed practice copy only. Check ambiguous words before testing.
+- **Passages** default to Traditional Chinese. Each scene lasts two to four sentences. The two banks cover 45 topics each. Traditional Chinese uses McBopomofo counts and Simplified Chinese uses jieba weights. Missed-character practice keeps each scene together. Custom texts default to their original spelling. Conversion affects the displayed practice copy only. Check ambiguous words before testing.
 - **Download** saves a blank copy of the running version via Ctrl+S, ⌘S or Help (?). The separate article export includes your custom texts. Share that file only if you intend to share the articles. Neither export includes your practice history. Open the single file locally without a server. It does not update or contact online services.
 - **Updates** are automatic when a browser tab opens online. In Safari on iPhone or iPad, use Share → Add to Home Screen. On Android phones and tablets, use the Chrome menu → Install app or Add to Home screen. In standalone mode use Help → Check for updates and install, then reopen. Downloading a file leaves the installed version unchanged. A physical keyboard is recommended.
 - **Privacy** settings, articles and scores are stored in the browser. Online multiplayer sends the room code, nickname, race text and progress through the [EMQX public MQTT broker](https://www.emqx.com/en/mqtt/public-mqtt5-broker). Anyone may read these messages. Do not share private information. If the broker is unavailable, only tabs in the same browser can communicate. The standalone file supports local tabs where BroadcastChannel is available. The public site counts online views via GoatCounter without room codes or user input.
@@ -26,7 +26,7 @@ I write under the pen name TaiOne, which sounds like Taiwan. I hope you enjoy th
 
 ## 主要特色
 
-- **繁體防背題動態組句**：內建 24 大生活、職場與大學程度閱讀領域（涵蓋近 2,000 個常用繁體漢字、5,400+ 種自然動賓搭配與 11 種句型），依 Zipf 詞頻即時組句，兼顧注音輸入法上下文自動選字，沒有固定題庫可背。
+- **繁簡防背題**。每 2～4 句講同一件事。五類各九個主題，選擇題文字形也會切換用詞和詞頻。繁體採小麥注音，簡體採 jieba。兩邊各有一萬多組可用動賓搭配。校稿、聽寫等情境也會引用詞語，連同這些詞，各有超過 3,500 個不同漢字可練。達到目標字數仍會完成當前情境。弱點加強優先選含常錯字的完整段落。
 - **公平逐字對齊計分**：採用最小編輯距離序列對齊，改善傳統測速軟體「漏打或多打一字，後面整段全部錯位判錯」的問題；注音組字中暫不判錯。
 - **彈性測驗與護眼體驗**：支援 1／3／5／10 分鐘測驗、開始即自動全螢幕零捲動排版、測驗中即時切換忽略標點符號、字級調整（16–32px）與明亮／護眼／深色三種主題。
 - **常錯字弱點分析**：自動累計最常打錯與漏打的字元，並可一鍵生成「弱點加強篇」。
