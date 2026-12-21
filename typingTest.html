@@ -105,7 +105,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 /* 全螢幕／專注測驗模式：嚴格 100dvh 零捲動，精簡上下列，讓原文與輸入區永遠保留最大可視行數 */
 body.test-mode{overflow:hidden!important;background:var(--bg)}
 body.test-mode header,body.test-mode .top,body.test-mode #notice,body.test-mode #results,body.test-mode .details,body.test-mode .history,body.test-mode .weakness,body.test-mode footer{display:none!important}
-body.test-mode main{max-width:none;width:100%;height:100dvh;padding:6px 12px;margin:0;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+body.test-mode main{max-width:none;width:100%;height:var(--test-height,100dvh);padding:6px 12px;margin:0;display:flex;flex-direction:column;gap:6px;overflow:hidden}
 body.test-mode .live-bar{position:static;flex-shrink:0;margin:0;padding:5px 6px 4px;border-radius:10px;box-shadow:0 2px 8px #183d3010}
 body.test-mode .live-item{padding:0 12px}
 body.test-mode .live-item .live-label{font-size:11px;line-height:1.2}
@@ -119,7 +119,8 @@ body.test-mode .workspace h2{font-size:14px}
 body.test-mode .step{width:21px;height:21px;font-size:11px;margin-right:6px}
 body.test-mode .reading.text-surface{flex:1;height:auto;min-height:0;padding:10px 14px}
 body.test-mode .typing-stack{flex:1;height:auto;min-height:0}
-body.test-mode .typing.text-surface,body.test-mode .input-mirror{padding:10px 14px}
+body.test-mode .typing.text-surface,body.test-mode .input-mirror{padding:10px 14px var(--follow-bottom,10px)}
+body.test-mode .reading.text-surface::after{content:"";display:block;height:var(--follow-space,0)}
 body.test-mode .layout-info,body.test-mode #typingHint,body.test-mode .typing-legend{display:none}
 body.test-mode .test-footer{display:flex;flex-shrink:0;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;padding:5px 12px;background:var(--paper);border:1px solid #cfddd3;border-radius:10px;box-shadow:0 -2px 10px #183d300d;overflow:hidden}
 body.mp-racing #fsResetBtn{display:none}
@@ -326,7 +327,7 @@ body { padding-top: calc(env(safe-area-inset-top,0px) + clamp(14px,3svh,32px)) }
 </div>
 <div id="notice" class="status" role="status" aria-live="polite">已重設，按開始即可重新測驗。</div>
 <section class="card results" id="results" hidden="" tabindex="-1"><div class="row between"><h2>這次的練習成果</h2><span class="small" id="resultTitle"></span></div><div class="stats"><div class="stat"><span>正確字速</span><b id="netSpeed">0.0</b><span>正確字／分</span></div><div class="stat"><span>輸入字速</span><b id="grossSpeed">0.0</b><span>輸入字／分</span></div><div class="stat"><span>正確率</span><b id="accuracy">0%</b><span>漏字也納入計算</span></div><div class="stat"><span>測驗用時</span><b id="elapsed">3:00</b><span id="finishReason">時間到</span></div></div><div class="counts" id="counts"></div><div class="legend"><span><i style="background:#73a78a"></i>正確</span><span><i style="background:#e99e9c"></i>錯字【原→輸入】</span><span><i style="background:#dbc071"></i>多字【＋字】</span><span><i style="background:#b69cd8"></i>漏字【缺：字】</span><span><i style="background:#b4bfbc"></i>尚未輸入</span></div><div id="diff" class="diff" aria-label="逐字對齊結果"></div><p class="small">修正後的最終文字才計分。若文章有重複字句，會選擇修改最少、相同字較多的對齊方式。</p></section>
-<details class="card details"><summary>怎麼計分？為什麼不會像其他測速軟體「錯一字就錯一大段」？</summary><p>許多傳統中打測速軟體是「按固定位置逐字比對」（第 1 字對第 1 字、第 2 字對第 2 字），只要中間不小心漏打或多打一個字，後面整段文字全部錯位，明明只錯 1 字卻被算錯一整大段，成績瞬間大失真。</p><p>本工具改採「最小編輯距離」逐字序列對齊：自動找出兩邊能重新接起來的相同片段，容許中間出現錯字、漏字或多字。替換、漏字、多字各只算 1 個錯誤，錯一字後立刻接回原文，不會連鎖判錯；同時每次依詞頻即時重組語法短句，沒有固定文章可以背題庫，更能真實反映平常的中文輸入速度。</p><ul><li>正確字速＝對齊後正確字數 ÷ 實際測驗分鐘數。</li><li>輸入字速＝最終輸入字數 ÷ 實際測驗分鐘數。修正掉的字不重複累加。</li><li>正確率＝正確字數 ÷（正確＋錯字＋多字＋漏字）× 100%。完全沒輸入時顯示 0%。</li><li>原文會自動跟隨輸入游標捲動，可取消「自動跟隨」自行瀏覽。輸入區以紅底標錯字、黃底標多字；漏字用紫色細線標示，原文的漏字則標為紫底。中文輸入法正在組字的部分暫不判錯，其他已確認文字的錯誤標示會持續保留。從原文開頭對齊到最可能的輸入終點；中途跳過的字算漏字，終點以後尚未打到的文章不扣分。同分時，優先選正確字較多、與輸入長度較接近的終點。</li><li>例如原文「今天天氣很好」，輸入「今天天很好」：5 字正確、1 字漏打，正確率 83.3%；後面的「很好」仍算正確。</li><li>原文與輸入區使用相同字型、字級、行高、寬度及捲軸留白。空白、全形空白與換行會自動移除，兩區皆依同一方式折行。標點預設計分；勾選忽略後，原文與已確認的輸入也會移除標點；全形與半形標點在計分時視為不同字。輸入不會自動轉換繁簡體，請依畫面題文輸入。</li><li>可自由選擇 1、3、5、10 分鐘測驗時長；按「開始測驗」會自動切換全螢幕並將原文與輸入區等比排滿畫面，提前交卷依實際用時計算。切換視窗仍繼續計時；輸入法尚未確認的組字不計入，時間到後不能補字。</li><li>簡體題文使用獨立的簡體詞庫和 jieba 字典詞頻，輕度加權取平方根。繁體語法短句生成採用 Zipf-Mandelbrot 詞頻加權抽樣，涵蓋職場、科技、財經、工程、居家、通勤、旅遊、學習、校園、心理、醫學、社會、法政、自然科學、地理、歷史、文學、哲學、藝術、建築等 24 大大學畢業生以上閱讀語境，搭配多元書面與日常句型動態組句，兼顧注音上下文選字與防背題；勾選「忽略標點符號」可改打純字流。</li><li>支援 UTF-8 或 Big5 純文字 TXT／MD 自訂文章（匯入 `.md` 會自動清除 `#`、`**`、清單、連結網址與程式碼區塊等 Markdown 語法，只保留正文）。每篇最多 8,000 個有效字元、最多 50 篇；每次輸入上限 4,000 個有效字元。</li></ul></details>
+<details class="card details"><summary>怎麼計分？為什麼不會像其他測速軟體「錯一字就錯一大段」？</summary><p>許多傳統中打測速軟體是「按固定位置逐字比對」（第 1 字對第 1 字、第 2 字對第 2 字），只要中間不小心漏打或多打一個字，後面整段文字全部錯位，明明只錯 1 字卻被算錯一整大段，成績瞬間大失真。</p><p>本工具改採「最小編輯距離」逐字序列對齊：自動找出兩邊能重新接起來的相同片段，容許中間出現錯字、漏字或多字。替換、漏字、多字各只算 1 個錯誤，錯一字後立刻接回原文，不會連鎖判錯；同時每次依詞頻即時重組語法短句，沒有固定文章可以背題庫，更能真實反映平常的中文輸入速度。</p><ul><li>正確字速＝對齊後正確字數 ÷ 實際測驗分鐘數。</li><li>輸入字速＝最終輸入字數 ÷ 實際測驗分鐘數。修正掉的字不重複累加。</li><li>正確率＝正確字數 ÷（正確＋錯字＋多字＋漏字）× 100%。完全沒輸入時顯示 0%。</li><li>開啟「自動跟隨」時，前兩行自然往下輸入，之後游標和原文綠框盡量留在各自的第三行。空間不足時會往上調整。取消勾選即可自行捲動。輸入區以紅底標錯字、黃底標多字；漏字用紫色細線標示，原文的漏字則標為紫底。中文輸入法正在組字的部分暫不判錯，其他已確認文字的錯誤標示會持續保留。從原文開頭對齊到最可能的輸入終點；中途跳過的字算漏字，終點以後尚未打到的文章不扣分。同分時，優先選正確字較多、與輸入長度較接近的終點。</li><li>例如原文「今天天氣很好」，輸入「今天天很好」：5 字正確、1 字漏打，正確率 83.3%；後面的「很好」仍算正確。</li><li>原文與輸入區使用相同字型、字級、行高、寬度及捲軸留白。空白、全形空白與換行會自動移除，兩區皆依同一方式折行。標點預設計分；勾選忽略後，原文與已確認的輸入也會移除標點；全形與半形標點在計分時視為不同字。輸入不會自動轉換繁簡體，請依畫面題文輸入。</li><li>可自由選擇 1、3、5、10 分鐘測驗時長；按「開始測驗」會自動切換全螢幕並將原文與輸入區等比排滿畫面，提前交卷依實際用時計算。切換視窗仍繼續計時；輸入法尚未確認的組字不計入，時間到後不能補字。</li><li>簡體題文使用獨立的簡體詞庫和 jieba 字典詞頻，輕度加權取平方根。繁體語法短句生成採用 Zipf-Mandelbrot 詞頻加權抽樣，涵蓋職場、科技、財經、工程、居家、通勤、旅遊、學習、校園、心理、醫學、社會、法政、自然科學、地理、歷史、文學、哲學、藝術、建築等 24 大大學畢業生以上閱讀語境，搭配多元書面與日常句型動態組句，兼顧注音上下文選字與防背題；勾選「忽略標點符號」可改打純字流。</li><li>支援 UTF-8 或 Big5 純文字 TXT／MD 自訂文章（匯入 `.md` 會自動清除 `#`、`**`、清單、連結網址與程式碼區塊等 Markdown 語法，只保留正文）。每篇最多 8,000 個有效字元、最多 50 篇；每次輸入上限 4,000 個有效字元。</li></ul></details>
 <section class="card history" id="historySection"><div class="row between"><h2>最近練習</h2><button id="clearHistory">清除紀錄</button></div><div class="table-wrap"><table><thead><tr><th>時間</th><th>文章</th><th>正確字／分</th><th>正確率</th><th>用時</th></tr></thead><tbody id="historyBody"></tbody></table></div></section>
 <section class="card weakness" id="weaknessSection" hidden=""><div class="row between"><div><h2 style="margin:0">常錯字統計（弱點分析）</h2><p class="small" id="weakSummary" style="margin:4px 0 0">累計記錄每次測驗中打錯或漏打的字，幫你找出最常卡關的字元。</p></div><div class="row"><button type="button" class="primary" id="practiceWeakBtn">🎯 針對弱點生成加強篇</button><button type="button" id="clearWeakBtn">清除弱點統計</button></div></div><div class="weak-grid" id="weakGrid"></div></section>
 <footer>不需安裝、不需連線（多人對戰限同一瀏覽器的分頁）。單人練習紀錄保存在本機瀏覽器。</footer>
@@ -1981,8 +1982,50 @@ function renderInputOverlay(){const mirror=$('inputMirror'),t=$('typing'),text=t
 
 function syncMirrorScroll(){const t=$('typing'),mirror=$('inputMirror');mirror.scrollTop=t.scrollTop;mirror.scrollLeft=t.scrollLeft;}
 function scheduleFollow(){cancelAnimationFrame(followFrame);followFrame=requestAnimationFrame(followReference);}
-function followReference(){syncMirrorScroll();let index=0;if(liveResult&&liveText===committed){index=cursorMap[Math.min(caretIndex(),cursorMap.length-1)]??liveResult.end;}else if(committed){return;}setSourceTarget(index);if(!$('autoFollow').checked)return;const source=$('reference'),target=sourceSpans[index]||sourceSpans[sourceSpans.length-1],anchor=$('mirrorCaret');if(!target||!anchor)return;const sourceRect=source.getBoundingClientRect(),inputRect=$('typing').getBoundingClientRect(),anchorRect=anchor.getBoundingClientRect(),targetRect=target.getBoundingClientRect();const sourceStyle=getComputedStyle(source),inputStyle=getComputedStyle($('typing')),lineHeight=parseFloat(sourceStyle.lineHeight),sourcePadding=parseFloat(sourceStyle.paddingTop)+parseFloat(sourceStyle.borderTopWidth),inputPadding=parseFloat(inputStyle.paddingTop)+parseFloat(inputStyle.borderTopWidth);const sourceLine=Math.max(0,Math.floor((targetRect.top-sourceRect.top+source.scrollTop-sourcePadding)/lineHeight)),inputLine=Math.max(0,Math.floor((anchorRect.top-inputRect.top+$('typing').scrollTop-inputPadding)/lineHeight));source.scrollTop=(sourceLine-inputLine)*lineHeight+$('typing').scrollTop+sourcePadding-inputPadding;}
-$('typing').addEventListener('scroll',()=>{syncMirrorScroll();scheduleFollow();});for(const event of ['click','keyup','select'])$('typing').addEventListener(event,()=>{renderInputOverlay();scheduleFollow();});
+// Use the rendered lines, including soft wraps and mixed-width characters.
+// Reserve space below the last line without inserting anything into the text.
+function followReference(){
+  const t=$('typing'),source=$('reference'),anchor=$('mirrorCaret');
+  const follow=busy()&&$('autoFollow').checked;
+  const viewport=window.visualViewport;
+  const height=follow&&viewport&&viewport.scale===1&&viewport.height<window.innerHeight
+    ?Math.floor(viewport.height)+'px':'';
+  document.body.style.setProperty('--test-height',height);
+  if(!follow){
+    t.parentElement.style.removeProperty('--follow-bottom');
+    source.style.removeProperty('--follow-space');
+  }
+  syncMirrorScroll();
+  let index=0;
+  const aligned=liveResult&&liveText===committed;
+  if(aligned)index=cursorMap[Math.min(caretIndex(),cursorMap.length-1)]??liveResult.end;
+  else if(committed)index=activeSourceIndex;
+  if(!composing&&(aligned||!committed))setSourceTarget(index);
+  if(!follow||!anchor||!t.clientHeight)return;
+
+  const style=getComputedStyle(t),line=parseFloat(style.lineHeight),pad=parseFloat(style.paddingTop);
+  const available=Math.min(t.clientHeight,source.clientHeight);
+  const rows=Math.max(1,Math.min(3,Math.floor((available-pad)/line)));
+  const bottom=Math.max(pad,t.clientHeight-pad-rows*line);
+  t.parentElement.style.setProperty('--follow-bottom',bottom+'px');
+  source.style.setProperty('--follow-space',Math.max(0,source.clientHeight-2*pad-rows*line)+'px');
+
+  function position(box,mark){
+    const rect=mark.getBoundingClientRect();
+    const middle=rect.top+rect.height/2-box.getBoundingClientRect().top-box.clientTop-pad+box.scrollTop;
+    return Math.max(0,Math.floor(middle/line)-rows+1)*line;
+  }
+  const target=sourceSpans[index]||sourceSpans[sourceSpans.length-1];
+  const inputTop=position($('inputMirror'),anchor);
+  const sourceTop=target?position(source,target):0;
+  if(Math.abs(t.scrollTop-inputTop)>.5)t.scrollTop=inputTop;
+  syncMirrorScroll();
+  if(!composing&&(aligned||!committed)&&Math.abs(source.scrollTop-sourceTop)>.5)source.scrollTop=sourceTop;
+}
+$('typing').addEventListener('scroll',syncMirrorScroll);
+window.visualViewport?.addEventListener('resize',scheduleFollow);
+if(window.ResizeObserver)new ResizeObserver(scheduleFollow).observe($('typing').parentElement);
+for(const event of ['click','keyup','select','selectionchange'])$('typing').addEventListener(event,()=>{renderInputOverlay();scheduleFollow();});
 $('autoFollow').onchange=()=>{$('fsAutoFollow').checked=$('autoFollow').checked;scheduleFollow();};
 $('fsAutoFollow').onchange=()=>{$('autoFollow').checked=$('fsAutoFollow').checked;scheduleFollow();$('typing').focus();};
 window.addEventListener('resize',()=>{renderInputOverlay();scheduleFollow();});
@@ -1994,8 +2037,8 @@ $('fsToggleBtn').onclick=()=>{if(document.fullscreenElement){document.exitFullsc
 document.querySelectorAll('.dur-btn').forEach(btn=>{btn.onclick=()=>{if(busy())return;const sec=Number(btn.dataset.sec);if(!VALID_DURATIONS.includes(sec))return;duration=sec;updateDurationUI();save();tell(ui('已切換測驗時間為 ')+durationLabel(duration)+'。');};});
 $('typing').addEventListener('beforeinput',e=>{if(!busy()){e.preventDefault();return;}if(['insertFromPaste','insertFromDrop'].includes(e.inputType)){e.preventDefault();tell(ui('測驗區不接受貼上或拖放，請逐字輸入。'));return;}if(state==='running'&&elapsed()>=(session?session.duration:duration)){e.preventDefault();finish('timeout');return;}if(state==='armed'&&(e.data||e.inputType.startsWith('insert')))begin();});
 $('typing').addEventListener('compositionstart',()=>{if(state==='armed')begin();if(state==='running'){if(elapsed()>=(session?session.duration:duration)){finish('timeout');return;}composing=true;const t=$('typing');compositionRange={start:t.selectionStart??t.value.length,end:t.selectionEnd??t.value.length,text:t.value};renderInputOverlay();}});
-function acceptInput(){if(state==='finished'){$('typing').value=finalText;renderInputOverlay();return;}if(!busy())return;if(state==='armed'&&$('typing').value)begin();if(state==='running'&&elapsed()>=(session?session.duration:duration)){finish('timeout');return;}const t=$('typing'),raw=t.value,caret=t.selectionStart??raw.length,clean=normalize(raw,session.ignore),cleanCaret=normalize(raw.slice(0,caret),session.ignore).length;if(chars(clean).length>MAX_INPUT||raw.length>80000){t.value=committed;renderInputOverlay();tell(ui('每次最多輸入 4,000 個有效字元。可提前交卷，或繼續修正。'));return;}if(clean!==raw){t.value=clean;t.setSelectionRange(cleanCaret,cleanCaret);}const changed=committed!==clean;committed=clean;updateCount();renderInputOverlay();updateLiveStats();if(changed)scheduleLiveAlignment();else scheduleFollow();}
-$('typing').addEventListener('compositionend',()=>{composing=false;compositionRange=null;acceptInput();});$('typing').addEventListener('input',e=>{if(state==='finished'){$('typing').value=finalText;renderInputOverlay();return;}if(!composing&&!e.isComposing)acceptInput();else{renderInputOverlay();syncMirrorScroll();}});
+function acceptInput(){if(state==='finished'){$('typing').value=finalText;renderInputOverlay();return;}if(!busy())return;if(state==='armed'&&$('typing').value)begin();if(state==='running'&&elapsed()>=(session?session.duration:duration)){finish('timeout');return;}const t=$('typing'),raw=t.value,caret=t.selectionStart??raw.length,clean=normalize(raw,session.ignore),cleanCaret=normalize(raw.slice(0,caret),session.ignore).length;if(chars(clean).length>MAX_INPUT||raw.length>80000){t.value=committed;renderInputOverlay();tell(ui('每次最多輸入 4,000 個有效字元。可提前交卷，或繼續修正。'));return;}if(clean!==raw){t.value=clean;t.setSelectionRange(cleanCaret,cleanCaret);}const changed=committed!==clean;committed=clean;updateCount();renderInputOverlay();updateLiveStats();if(changed)scheduleLiveAlignment();scheduleFollow();}
+$('typing').addEventListener('compositionend',()=>{composing=false;compositionRange=null;acceptInput();});$('typing').addEventListener('input',e=>{if(state==='finished'){$('typing').value=finalText;renderInputOverlay();return;}if(!composing&&!e.isComposing)acceptInput();else{renderInputOverlay();scheduleFollow();}});
 for(const event of ['paste','drop'])$('typing').addEventListener(event,e=>{e.preventDefault();tell(ui('測驗區不接受貼上或拖放，請逐字輸入。'));});
 document.addEventListener('visibilitychange',()=>{if(state==='running')updateTimer();});
 function switchMode(nextMode){if(mode===nextMode||busy())return;mode=nextMode;if(mode==='auto'&&!autoDoc.text)generateAutoDoc();reset();renderDocs();save();tell(mode==='auto'?ui('已切換至語法短句生成模式。'):ui('已切換至自訂文章模式。'));}
@@ -2372,7 +2415,7 @@ applyUiPrefs();generateAutoDoc();reset();renderDocs();renderHistory();renderWeak
 
 // Download the pristine artifact, never the running editor.
 (() => {
-  const APP_VERSION = 'v008';
+  const APP_VERSION = 'v009';
   const el=id=>document.getElementById(id);
   const help=el('appHelp'), button=el('update'), status=el('updateStatus'), link=el('download');
   let message='';

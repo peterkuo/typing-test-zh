@@ -43,6 +43,7 @@
   - 所有列表請依「常見高頻 → 進階詞彙」由前到後排序，以符合 Zipf 抽樣假設。
 
 ### C. 核心測速、輸入法保護與最小編輯距離對齊
+- 測驗中自動跟隨以各欄可見的第三行為目標。以實際折行、游標鏡像與題文比對位置計算。保留底部捲動空間時不可在使用者文章或輸入值加字。關閉跟隨要撤掉留白，不可強制定位。
 - `chars(s, ignore)` / `normalize(s, ignore)`：使用 `Intl.Segmenter` 切分字元，移除空白與換行；`ignore=true` 時以 `/\p{P}/gu` 移除標點。
 - `align(reference, input)`：動態規劃計算前綴最小編輯距離，回傳 `ops`（`correct` / `sub` / `ins` / `del`）、`counts` 與最佳終點 `end`。長文章運算量大時透過內嵌 Blob `Worker`（`getAlignmentWorker()`）在背景執行。
 - **注音／IME 組字保護**：監聽 `compositionstart` / `compositionend`，組字期間（`composing === true`）記錄 `compositionRange`，`overlayFeedback()` 會跳過正在組字的區間不標錯，同時保留前面已確認字元的錯誤標示。

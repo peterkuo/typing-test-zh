@@ -76,6 +76,92 @@ async function custom(p){
   assert(exp.includes('私用MARK_578')&&exp.includes('練習學習與測驗'));
   return exp;
 }
+// Sample real glyph positions after layout, independently of the scroll calculation.
+async function expectRow(p,row){
+  await p.waitForFunction(n=>{
+    const t=document.querySelector('#typing'),m=document.querySelector('#inputMirror');
+    const s=document.querySelector('#reference'),r=s.querySelector('.target-current');
+    const a=m.querySelector('#mirrorCaret');
+    if(!a||!r||Math.abs(m.scrollTop-t.scrollTop)>1)return false;
+    return [[t,a],[s,r]].every(([box,mark])=>{
+      const rect=mark.getBoundingClientRect(),bounds=box.getBoundingClientRect();
+      const css=getComputedStyle(box),line=parseFloat(css.lineHeight);
+      const top=bounds.top+box.clientTop+parseFloat(css.paddingTop);
+      return Math.abs((rect.top+rect.bottom)/2-(top+(n-.5)*line))<line*.25
+        &&rect.top>=bounds.top&&rect.bottom<=bounds.bottom;
+    });
+  },row);
+}
+async function followChecks(b){
+  const ctx=await b.newContext({locale:'zh-TW',serviceWorkers:'block',viewport:{width:1100,height:800}});
+  const p=await page(ctx);
+  await p.goto(root);
+  await p.click('#startBtn');
+  const t=p.locator('#typing');
+  await t.focus();
+  const text=await p.innerText('#reference');
+  const starts=await p.locator('#reference').evaluate(s=>{
+    const rows=[];let last;
+    [...s.children].forEach((el,i)=>{
+      const y=el.getBoundingClientRect().top;
+      if(last==null||y-last>20){rows.push(i);last=y}
+    });
+    return rows;
+  });
+  assert(starts.length>=9);
+  let pos=0;
+  for(let i=0;i<8;i++){
+    const end=starts[i]+2;
+    await p.keyboard.insertText(text.slice(pos,end));pos=end;
+    await expectRow(p,Math.min(i+1,3));
+    assert.equal(await t.evaluate(el=>el.scrollTop),Math.max(i-2,0)*40);
+  }
+  // Compose across a wrap. The unfinished text must not be scored or moved.
+  const before=starts[8]-1;
+  await p.keyboard.insertText(text.slice(pos,before));
+  const ime=await ctx.newCDPSession(p);
+  await ime.send('Input.imeSetComposition',{text:'ㄓㄨㄥ',selectionStart:3,selectionEnd:3});
+  await expectRow(p,3);
+  assert((await t.inputValue()).endsWith('ㄓㄨㄥ'));
+  assert.equal(await p.innerText('#inputCount'),'已輸入 '+before+' 字');
+  pos=before+3;
+  await ime.send('Input.insertText',{text:text.slice(before,pos)});
+  await ime.detach();
+  await expectRow(p,3);
+  assert.equal(await t.inputValue(),text.slice(0,pos));
+  // Return to an earlier line and correct across a soft wrap.
+  await t.evaluate((el,i)=>el.setSelectionRange(i,i),starts[4]+1);
+  await expectRow(p,3);
+  const old=await t.evaluate(el=>el.scrollTop);
+  await p.keyboard.press('Backspace');await p.keyboard.press('Backspace');
+  await expectRow(p,3);
+  assert.equal(await t.evaluate(el=>el.scrollTop),old-40);
+  await p.keyboard.insertText(text.slice(starts[4]-1,starts[4]+1));
+  await expectRow(p,3);
+  assert.equal(await t.inputValue(),text.slice(0,pos));
+  await p.keyboard.press('Control+End');
+  await expectRow(p,3);
+  await p.click('#fsFontIncBtn');
+  await expectRow(p,3);
+  await p.click('#fsFontDecBtn');
+  await expectRow(p,3);
+  await p.locator('#fsAutoFollow').uncheck();
+  await p.waitForFunction(()=>!document.querySelector('#typing').parentElement.style.getPropertyValue('--follow-bottom'));
+  await p.locator('#reference').evaluate(el=>el.scrollTop=0);
+  await t.focus();await p.keyboard.insertText(text.slice(pos,pos+2));
+  await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+  assert.equal(await p.locator('#reference').evaluate(el=>el.scrollTop),0);
+  await p.locator('#fsAutoFollow').check();
+  await expectRow(p,3);
+  for(const [width,height,rows] of [[390,650,3],[390,380,2],[390,320,1],[1100,800,3]]){
+    await p.setViewportSize({width,height});await expectRow(p,rows);
+  }
+  assert.equal(await t.inputValue(),text.slice(0,pos+2));
+  await p.click('#fsFinishBtn');
+  assert.equal(await p.innerText('#accuracy'),'100.0%');
+  await ctx.close();
+  console.log('third line, correction, font, switch, resize and short panes OK');
+}
 async function brokerOutage(b){
   const ctx=await b.newContext({locale:'zh-TW',serviceWorkers:'block'});
   const attempts=[];
@@ -94,6 +180,11 @@ async function brokerOutage(b){
   await host.waitForFunction(()=>document.querySelector('#mpPlayerCount').textContent.startsWith('2'));
   for(const p of [host,peer])await p.locator('#mpStatusMsg').filter({hasText:'本機分頁同步'}).waitFor();
   assert.deepEqual(attempts,Array(2).fill('wss://broker.emqx.io:8084/mqtt'));
+  await host.click('#mpStartRaceBtn');
+  await host.waitForFunction(()=>!document.querySelector('#typing').disabled);
+  await host.focus('#typing');
+  await host.keyboard.insertText((await host.innerText('#reference')).slice(0,135));
+  await expectRow(host,3);
   await ctx.close();
   console.log('EMQX only, outage and two local players OK');
 }
@@ -177,6 +268,10 @@ async function main(b){
   assert.equal(await f.innerText('#startBtn'),'开始测验');
   assert.equal(await f.locator('#docSelect option').count(),0);
   await testInput(f,'zh-CN');
+  await f.click('#startBtn');await f.focus('#typing');
+  await f.keyboard.insertText((await f.innerText('#reference')).slice(0,135));
+  await expectRow(f,3);
+  await f.click('#fsFinishBtn');
   await f.selectOption('#langSelect','zh-TW');
   await testInput(f,'zh-TW');
   await custom(f);
@@ -283,6 +378,7 @@ async function modes(b){
  try{
    await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
    root='http://127.0.0.1:'+server.address().port+'/';
+   await followChecks(b);
    await brokerOutage(b);
    await main(b);
    await modes(b);
