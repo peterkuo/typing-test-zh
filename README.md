@@ -5,6 +5,7 @@
 Practice Chinese typing on a computer with a physical keyboard and a Chinese input method. Choose the interface language and the writing system for the passage separately. Start a timed test and type the displayed characters. Unconfirmed composition is excluded. A different character counts as an error even if it is a traditional or simplified counterpart.
 
 - **Interface** supports Traditional and Simplified Chinese. For the tab and installation name, a supported `?lang=` value overrides the saved selection for this visit only. Otherwise the first browser language is used in automatic mode, with English as the fallback. There are 18 names. Non-Chinese names use the Traditional Chinese interface. Choosing Auto clears the saved preference.
+- **Test layout** keeps the statistics, race standings and controls in view. Wide screens show the passage and input side by side. On small phones the passage sits above the input, with two rows of controls. The theme and full-screen icons have accessible labels.
 - **Auto-follow** keeps the caret and the highlighted prompt near the third visible line in each pane, even while correcting earlier text. Short panes use the last full line available. Turn off Auto-follow to scroll freely.
 - **Passages** default to Traditional Chinese. Its original generator uses ranked lists. The Simplified Chinese generator uses its own phrases and jieba frequency weights. Custom texts default to their original spelling. Conversion affects the displayed practice copy only. Check ambiguous words before testing.
 - **Download** saves a blank copy of the running version via Ctrl+S, ⌘S or Help (?). The separate article export includes your custom texts. Share that file only if you intend to share the articles. Neither export includes your practice history. Open the single file locally without a server. It does not update or contact online services.
@@ -31,6 +32,8 @@ I write under the pen name TaiOne, which sounds like Taiwan. I hope you enjoy th
 - **常錯字弱點分析**：自動累計最常打錯與漏打的字元，並可一鍵生成「弱點加強篇」。
 - **多人即時對戰**：房主開房分享 6 碼房號或 `?room=` 連結，全體 3-2-1 同步起跑、頂端即時字數排序與賽後頒獎台（支援跨裝置連線與同機離線分頁）。
 - **自訂文章支援**：支援匯入 `.txt`／`.md`（自動清除 Markdown 語法符號）與匯出含題庫的單檔 HTML。
+
+測驗中，寬畫面左右對照，手機直向上方看題、下方輸入。窄畫面控制列排成兩行，主題與全螢幕使用圖示。開啟自動跟隨後，游標和原文綠框盡量維持第三行，空間不足時往上調整。
 
 ## 離線使用
 

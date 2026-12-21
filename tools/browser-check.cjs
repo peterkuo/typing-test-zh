@@ -92,6 +92,32 @@ async function expectRow(p,row){
     });
   },row);
 }
+async function checkLayout(p,stacked,racing=false){
+  // Wait through the resize observer, mirror layout and caret positioning.
+  await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())))));
+  const result=await p.evaluate(({stacked,racing})=>{
+    const $=s=>document.querySelector(s),bounds=s=>$(s).getBoundingClientRect();
+    const bad=[],width=innerWidth,height=Math.min(innerHeight,visualViewport.height);
+    if(scrollY||scrollX||document.documentElement.scrollHeight>innerHeight+1||document.documentElement.scrollWidth>width+1)bad.push('page scroll');
+    const selectors=['.live-bar','.live-label','.live-value','.live-state','.live-progress','#reference','#typing','#inputMirror','#testFooter',
+      '#tfProgress','#tfTitle','#testFooter button','#testFooter label','#testFooter input'];
+    if(racing)selectors.push('#mpRaceTrack','#mpRaceLanes','#mpTrackLeaveBtn');
+    for(const el of document.querySelectorAll(selectors.join(','))){
+      const r=el.getBoundingClientRect(),id=el.id||el.className;
+      if(racing&&id==='fsResetBtn'){if(r.width)bad.push('reset visible in race');continue}
+      if(!r.width||!r.height||r.left<-.5||r.top<-.5||r.right>width+.5||r.bottom>height+.5)bad.push(id+' clipped');
+      if(el.matches('label,button,#tfProgress,#testFooter,.live-bar')&&el.scrollWidth>el.clientWidth+1)bad.push(id+' overflow');
+      if(el.matches('button,label')&&!el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)))bad.push(id+' covered');
+    }
+    const t=bounds('#typing'),s=bounds('#reference'),mirror=bounds('#inputMirror'),foot=bounds('#testFooter');
+    if(t.bottom>foot.top+.5||s.top<bounds(racing?'#mpRaceTrack':'.live-bar').bottom-.5)bad.push('overlap');
+    if(stacked?s.bottom>t.top+.5:s.right>t.left+.5)bad.push('pane orientation');
+    if(Math.abs(t.width-s.width)>1||Math.abs(t.height-mirror.height)>1||Math.abs(t.height-bounds('.typing-stack').height)>1)bad.push('text geometry');
+    if(Math.abs($('#typing').scrollTop-$('#inputMirror').scrollTop)>1)bad.push('mirror');
+    return {width,height,bad};
+  },{stacked,racing});
+  assert.deepEqual(result.bad,[],JSON.stringify(result));
+}
 async function followChecks(b){
   const ctx=await b.newContext({locale:'zh-TW',serviceWorkers:'block',viewport:{width:1100,height:800}});
   const p=await page(ctx);
@@ -153,10 +179,35 @@ async function followChecks(b){
   assert.equal(await p.locator('#reference').evaluate(el=>el.scrollTop),0);
   await p.locator('#fsAutoFollow').check();
   await expectRow(p,3);
-  for(const [width,height,rows] of [[390,650,3],[390,380,2],[390,320,1],[1100,800,3]]){
-    await p.setViewportSize({width,height});await expectRow(p,rows);
+  for(const [width,height,rows,stacked] of [
+    [1366,768,3,false],[800,600,3,false],[690,500,3,false],[844,390,3,false],
+    [390,844,3,true],[320,568,3,true],[390,380,3,true],[390,320,2,true],[390,280,1,true],
+    [568,320,3,false],[360,800,3,true],[1100,800,3,false]
+  ]){
+    await p.setViewportSize({width,height});await checkLayout(p,stacked);await expectRow(p,rows);
   }
-  assert.equal(await t.inputValue(),text.slice(0,pos+2));
+  await p.setViewportSize({width:390,height:844});
+  await p.click('#fsThemeBtn');
+  await p.locator('#fsIgnorePunc').check();
+  assert(await p.isChecked('#ignorePunc'));
+  assert(await t.evaluate(el=>el===document.activeElement));
+  await p.locator('#fsAutoFollow').uncheck();
+  // A soft keyboard can shrink the visual viewport without resizing the layout viewport.
+  await p.evaluate(()=>{
+    Object.defineProperty(visualViewport,'height',{configurable:true,value:340});
+    visualViewport.dispatchEvent(new Event('resize'));
+  });
+  await checkLayout(p,true);
+  await p.locator('#fsAutoFollow').check();
+  await checkLayout(p,true);await expectRow(p,2);
+  await p.evaluate(()=>{
+    delete visualViewport.height;
+    visualViewport.dispatchEvent(new Event('resize'));
+    if(document.fullscreenElement)return document.exitFullscreen();
+  });
+  assert(await p.locator('body.test-mode').count());
+  await checkLayout(p,true);await expectRow(p,3);
+  assert.equal(await t.inputValue(),text.slice(0,pos+2).replace(/\p{P}/gu,''));
   await p.click('#fsFinishBtn');
   assert.equal(await p.innerText('#accuracy'),'100.0%');
   await ctx.close();
@@ -185,6 +236,11 @@ async function brokerOutage(b){
   await host.focus('#typing');
   await host.keyboard.insertText((await host.innerText('#reference')).slice(0,135));
   await expectRow(host,3);
+  await checkLayout(host,false,true);
+  await host.setViewportSize({width:390,height:844});
+  await checkLayout(host,true,true);await expectRow(host,3);
+  await host.setViewportSize({width:844,height:390});
+  await checkLayout(host,false,true);await expectRow(host,3);
   await ctx.close();
   console.log('EMQX only, outage and two local players OK');
 }
@@ -271,6 +327,9 @@ async function main(b){
   await f.click('#startBtn');await f.focus('#typing');
   await f.keyboard.insertText((await f.innerText('#reference')).slice(0,135));
   await expectRow(f,3);
+  await f.setViewportSize({width:360,height:760});
+  await checkLayout(f,true);await expectRow(f,3);
+  await f.setViewportSize({width:1280,height:720});
   await f.click('#fsFinishBtn');
   await f.selectOption('#langSelect','zh-TW');
   await testInput(f,'zh-TW');

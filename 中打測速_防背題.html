@@ -102,40 +102,117 @@ document.addEventListener("DOMContentLoaded",()=>{
 .duration-picker{display:flex;justify-content:center;gap:6px;margin:2px 0 8px;flex-wrap:wrap}.dur-btn{padding:6px 12px;font-size:13px;border-radius:8px;border:1px solid var(--line);background:#f7faf7;color:var(--muted);font-weight:600}.dur-btn.active{background:var(--green);border-color:var(--green);color:#fff}.dur-btn:hover:not(:disabled):not(.active){border-color:var(--green);color:var(--ink);background:#eef7f2}
 .live-progress{grid-column:1/-1;height:4px;background:#e4ede6;border-radius:99px;overflow:hidden;margin:10px 14px 0}.live-progress-fill{height:100%;width:100%;background:var(--green);transition:width .12s linear}.live-progress-fill.urgent{background:var(--red)}
 .test-footer{display:none}
-/* 全螢幕／專注測驗模式：嚴格 100dvh 零捲動，精簡上下列，讓原文與輸入區永遠保留最大可視行數 */
-body.test-mode{overflow:hidden!important;background:var(--bg)}
+/* Keep the safe area inside the test viewport. Only the text panes scroll vertically. */
+html:has(body.test-mode),body.test-mode{overflow:hidden}
+body.test-mode{padding:0;background:var(--bg)}
 body.test-mode header,body.test-mode .top,body.test-mode #notice,body.test-mode #results,body.test-mode .details,body.test-mode .history,body.test-mode .weakness,body.test-mode footer{display:none!important}
-body.test-mode main{max-width:none;width:100%;height:var(--test-height,100dvh);padding:6px 12px;margin:0;display:flex;flex-direction:column;gap:6px;overflow:hidden}
-body.test-mode .live-bar{position:static;flex-shrink:0;margin:0;padding:5px 6px 4px;border-radius:10px;box-shadow:0 2px 8px #183d3010}
-body.test-mode .live-item{padding:0 12px}
-body.test-mode .live-item .live-label{font-size:11px;line-height:1.2}
-body.test-mode .live-value{font-size:19px;line-height:1.2}
-body.test-mode .live-unit{font-size:10px}
-body.test-mode .live-progress{margin:4px 8px 0;height:3px}
-body.test-mode .workspace{flex:1;min-height:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch;overflow:hidden}
-body.test-mode .workspace .card{display:flex;flex-direction:column;height:100%;min-height:0;padding:8px 12px;border-radius:10px;overflow:hidden}
-body.test-mode .workspace .field-heading{flex-shrink:0;margin-bottom:5px;min-height:20px}
-body.test-mode .workspace h2{font-size:14px}
-body.test-mode .step{width:21px;height:21px;font-size:11px;margin-right:6px}
-body.test-mode .reading.text-surface{flex:1;height:auto;min-height:0;padding:10px 14px}
-body.test-mode .typing-stack{flex:1;height:auto;min-height:0}
-body.test-mode .typing.text-surface,body.test-mode .input-mirror{padding:10px 14px var(--follow-bottom,10px)}
+body.test-mode main{
+  --edge:6px;--inset:8px;--gap:5px;--control:34px;
+  max-width:none;width:100%;height:100vh;height:var(--test-height,100dvh);
+  padding:max(var(--edge),env(safe-area-inset-top)) max(var(--edge),env(safe-area-inset-right))
+          max(var(--edge),env(safe-area-inset-bottom)) max(var(--edge),env(safe-area-inset-left));
+  margin:0;display:flex;flex-direction:column;gap:var(--gap);overflow:hidden;
+  container:test / size;
+}
+body.test-mode .live-bar{
+  position:static;flex:none;grid-template-columns:1.22fr 1fr 1fr 1.15fr;align-items:center;
+  margin:0;padding:5px 0 0;border-radius:9px;box-shadow:none;
+}
+body.test-mode .live-item{padding:0 4px;min-width:0;display:flex;justify-content:center;align-items:baseline;gap:7px;white-space:nowrap}
+body.test-mode .live-label,body.test-mode .live-unit,body.test-mode .live-state{font-size:12px;line-height:1.2;margin:0}
+body.test-mode .live-state{display:inline;margin-left:6px}
+body.test-mode .live-value{font-size:18px;line-height:1.2}
+body.test-mode .live-unit:not(#liveCounts){font-size:0}
+body.test-mode .live-unit:not(#liveCounts)::after{content:"字／分";font-size:12px}
+body.test-mode #liveClock{font-size:21px}
+body.test-mode .live-progress{margin:4px 6px 0;height:3px}
+body.test-mode .mp-race-track{padding:1px 6px;gap:5px}
+body.test-mode .mp-rank-pill{padding:2px 7px}
+body.test-mode #mpTrackLeaveBtn{padding:3px 8px!important;min-height:28px}
+body.test-mode .workspace{
+  flex:1;min-height:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:minmax(0,1fr);gap:var(--gap);align-items:stretch;
+}
+body.test-mode .workspace .card{display:flex;flex-direction:column;min-height:0;padding:0;border:0;box-shadow:none}
+body.test-mode .workspace .field-heading,body.test-mode .layout-info,
+body.test-mode #typingHint,body.test-mode .typing-legend{display:none}
+body.test-mode .reading.text-surface,body.test-mode .typing-stack{flex:1;height:auto;min-height:0}
+body.test-mode .text-surface{padding:var(--inset) 12px}
+body.test-mode .typing.text-surface,body.test-mode .input-mirror{padding-bottom:var(--follow-bottom,var(--inset))}
 body.test-mode .reading.text-surface::after{content:"";display:block;height:var(--follow-space,0)}
-body.test-mode .layout-info,body.test-mode #typingHint,body.test-mode .typing-legend{display:none}
-body.test-mode .test-footer{display:flex;flex-shrink:0;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;padding:5px 12px;background:var(--paper);border:1px solid #cfddd3;border-radius:10px;box-shadow:0 -2px 10px #183d300d;overflow:hidden}
-body.mp-racing #fsResetBtn{display:none}
-.tf-left{display:flex;align-items:center;gap:8px;min-width:0;font-size:12px;color:var(--muted);overflow:hidden}
-.tf-title{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
-.tf-meta{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
-.tf-legend{display:inline-flex;align-items:center;gap:8px;font-size:11px;flex-shrink:0}
+body.test-mode .test-footer{
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;flex:none;
+  gap:8px;padding:3px 6px;background:var(--paper);border:1px solid var(--line);border-radius:9px;
+}
+.tf-left,.tf-tools,.tf-actions{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap}
+.tf-title,.tf-note{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;min-width:0}
+.tf-title{font-weight:600;max-width:230px}
+.tf-meta,.tf-legend{flex:none;display:inline-flex;align-items:center;font-size:12px;font-variant-numeric:tabular-nums}
+.tf-legend{gap:8px;color:var(--muted)}
 .tf-legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px}
-.tf-legend .wrong::before{background:#f0a8a8}.tf-legend .extra::before{background:#e8c277}.tf-legend .missing::before{background:#bb91dd}
-.tf-note{font-size:11px;color:#365c4e;background:#e8f1eb;padding:2px 8px;border-radius:99px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tf-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.tf-actions button{padding:5px 10px;font-size:12px}
-@media(max-width:1100px){.tf-note,.tf-legend{display:none}}
-@media(max-height:680px){body.test-mode .live-value{font-size:17px}body.test-mode .workspace .field-heading{display:none}}
-@media(max-width:780px){body.test-mode main{padding:6px 8px;gap:5px}body.test-mode .workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 1fr;gap:6px}body.test-mode .workspace .card{padding:6px 8px}body.test-mode .workspace .field-heading{display:none}body.test-mode .test-footer{padding:4px 8px}.tf-title,.tf-legend,.tf-note{display:none}}
+.tf-legend .wrong::before{background:#ffd9d9}.tf-legend .extra::before{background:#ffe6ad}.tf-legend .missing::before{background:#bb91dd}
+.tf-note{color:var(--muted)}
+.test-footer button,.test-footer label{min-height:var(--control);border-radius:7px;line-height:1.2;white-space:nowrap}
+.test-footer button{min-width:var(--control);padding:0 9px;font-size:13px}
+.test-footer label{cursor:pointer;font-size:13px;gap:4px}
+.test-footer input{width:16px;height:16px;margin:0;accent-color:var(--green)}
+.test-footer .icon-btn{padding:0;display:inline-grid;place-items:center;font-size:17px}
+#fsToggleBtn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.mp-racing #fsResetBtn{display:none}
+@container test (max-width:1100px){
+  .tf-note,.tf-legend,body.test-mode .live-unit{display:none}
+}
+@container test (max-width:800px){
+  body.test-mode .live-label,body.test-mode .live-state{font-size:11px}
+  body.test-mode .live-item{gap:4px}
+  .test-footer .tf-tools,.test-footer .tf-actions{gap:4px}
+  .test-footer button{padding-inline:6px}
+  .test-footer .icon-btn{padding-inline:0}
+}
+@container test (max-width:680px){
+  body.test-mode .live-bar{grid-template-columns:1.25fr 1fr 1fr 1fr;padding-top:3px}
+  body.test-mode .live-item{flex-direction:column;align-items:center;gap:0;padding:0}
+  body.test-mode .live-value{font-size:clamp(13px,4cqw,17px)}
+  body.test-mode #liveClock{font-size:17px}
+  body.test-mode .live-state{margin-left:3px}
+  body.test-mode .live-progress{margin-top:2px}
+  body.test-mode .test-footer{
+    --control:38px;grid-template-columns:minmax(0,1fr) auto;gap:3px 6px;padding:3px 5px;
+  }
+  .test-footer .tf-tools{grid-row:1;grid-column:1/-1;justify-content:space-between}
+  .tf-left{gap:4px}
+  .tf-meta .pill{padding:4px;font-size:11px}
+  .test-footer label{font-size:12px}
+  .test-footer button{font-size:12px}
+  .test-footer .icon-btn{font-size:17px}
+  body.test-mode .mp-track-head{font-size:11px}
+}
+@container test (max-width:350px){
+  body.test-mode .test-footer{--control:34px;column-gap:2px;padding-inline:3px}
+  .test-footer button{padding-inline:4px}
+  body.test-mode .live-label,body.test-mode .live-state{font-size:10px}
+}
+@container test ((max-width:760px) and (orientation:portrait)) or (max-width:510px){
+  /* Give the prompt 55% unless a more even split keeps a third line visible. */
+  body.test-mode .workspace{
+    --half:calc((100% - var(--gap)) / 2);
+    --three-lines:calc(3 * var(--type-line) + 2 * var(--inset) + 2px);
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:minmax(0,55fr) minmax(min(var(--half),var(--three-lines)),45fr);
+  }
+}
+@container test (max-height:440px){
+  body.test-mode .test-footer{--control:30px;padding-block:2px}
+  body.test-mode .workspace{--inset:4px}
+  body.test-mode .text-surface{padding-inline:8px}
+  body.test-mode .live-bar{padding-top:1px}
+  body.test-mode .live-progress{margin-top:1px}
+  body.test-mode #liveClock{font-size:16px}
+  body.test-mode .mp-race-track{padding-block:0}
+}
+@media(max-width:780px),(max-height:480px){
+  body.test-mode main{--edge:3px;--gap:3px}
+}
 /* 頂部快捷列（字級、主題、多人對戰） */
 .header-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .tool-group{display:inline-flex;align-items:center;background:#ffffff14;border:1px solid #ffffff26;border-radius:10px;padding:3px;gap:2px}
@@ -314,13 +391,17 @@ body { padding-top: calc(env(safe-area-inset-top,0px) + clamp(14px,3svh,32px)) }
 <div class="tf-legend" aria-hidden="true"><span class="wrong">錯字</span><span class="extra">多字</span><span class="missing">漏字</span></div>
 <span class="tf-note" id="tfNote">輸入第一個按鍵／開始組字時啟動計時</span>
 </div>
-<div class="tf-actions">
-<label class="follow-label"><input type="checkbox" id="fsIgnorePunc">忽略標點符號</label>
+<div class="tf-tools">
+<label class="follow-label"><input type="checkbox" id="fsIgnorePunc" aria-label="忽略標點符號">忽略標點</label>
 <label class="follow-label"><input type="checkbox" id="fsAutoFollow" checked="">自動跟隨</label>
-<button type="button" id="fsFontDecBtn" class="fs-tool-btn" title="縮小字體">A-</button>
-<button type="button" id="fsFontIncBtn" class="fs-tool-btn" title="放大字體">A+</button>
-<button type="button" id="fsThemeBtn" class="fs-tool-btn" title="切換主題">☀️ 明亮</button>
-<button type="button" id="fsToggleBtn">退出全螢幕</button>
+<button type="button" id="fsFontDecBtn" title="縮小字體" aria-label="縮小字體">A−</button>
+<button type="button" id="fsFontIncBtn" title="放大字體" aria-label="放大字體">A+</button>
+<button type="button" id="fsThemeBtn" class="icon-btn" title="切換主題" aria-label="切換主題">☀️</button>
+</div>
+<div class="tf-actions">
+<button type="button" id="fsToggleBtn" class="icon-btn" title="進入全螢幕" aria-label="進入全螢幕">
+<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7V2H7 M13 2H18V7 M18 13V18H13 M7 18H2V13"/></svg>
+</button>
 <button type="button" id="fsResetBtn">重來</button>
 <button type="button" class="primary" id="fsFinishBtn" disabled="">提前交卷</button>
 </div>
@@ -1621,7 +1702,10 @@ function applyUiPrefs(){
   document.documentElement.style.setProperty('--type-size',uiPrefs.fontSize+'px');
   document.documentElement.style.setProperty('--type-line',Math.round(uiPrefs.fontSize*1.9)+'px');
   $('fontLabelBtn').textContent=uiPrefs.fontSize+'px';
-  $('fsThemeBtn').textContent=ui(THEME_LABELS[uiPrefs.theme])||ui('☀️ 明亮');
+  const themeButton=$('fsThemeBtn'),[icon,label]=ui(THEME_LABELS[uiPrefs.theme]).split(' ');
+  themeButton.textContent=icon;
+  themeButton.title=ui('切換主題，目前為')+label;
+  themeButton.setAttribute('aria-label',themeButton.title);
   document.querySelectorAll('[data-theme-btn]').forEach(btn=>btn.classList.toggle('active',btn.dataset.themeBtn===uiPrefs.theme));
   requestAnimationFrame(()=>{renderInputOverlay();scheduleFollow();});
 }
@@ -1729,7 +1813,12 @@ function updateDurationUI(){
 }
 function updateFsButton(){
   const inFs=Boolean(document.fullscreenElement);
-  $('fsToggleBtn').textContent=inFs?ui('退出全螢幕'):ui('進入全螢幕');
+  const button=$('fsToggleBtn');
+  button.title=inFs?ui('退出全螢幕'):ui('進入全螢幕');
+  button.setAttribute('aria-label',button.title);
+  button.querySelector('path').setAttribute('d',inFs
+    ?'M2 7H7V2 M13 2V7H18 M18 13H13V18 M7 18V13H2'
+    :'M2 7V2H7 M13 2H18V7 M18 13V18H13 M7 18H2V13');
 }
 function enterTestMode(){
   document.body.classList.add('test-mode');
@@ -1948,12 +2037,12 @@ function describeDocument(d){
     $('docInfo').textContent=ui('自訂題庫共 ')+docs.length+ui(' 篇文章 · 本篇 ')+sourceChars.length+ui(' 個計分字元')+(sourceChars.length<300?ui(' · 文章較短，建議自行加入較長的文章。'):'');
   }
 }
-function updateCount(){const n=chars(committed,session?session.ignore:$('ignorePunc').checked).length;$('inputCount').textContent=ui('已輸入 ')+n+ui(' 字');$('tfProgress').textContent=ui('已輸入 ')+n+' / '+sourceChars.length+ui(' 字');}
+function updateCount(){const n=chars(committed,session?session.ignore:$('ignorePunc').checked).length;$('inputCount').textContent=ui('已輸入 ')+n+ui(' 字');$('tfProgress').textContent=n+' / '+sourceChars.length;$('tfProgress').setAttribute('aria-label',ui('已輸入 ')+n+' / '+sourceChars.length+ui(' 字'));}
 function reset(keepFs=false){clearInterval(tick);clearTimeout(liveTimer);liveSeq++;liveResult=null;liveText='';cursorMap=[0];state='ready';composing=false;compositionRange=null;committed='';finalText='';session=null;if(!keepFs)exitTestMode();$('typing').value='';$('typing').disabled=true;$('results').hidden=true;const clockStr=formatClock(duration);$('clock').textContent=clockStr;$('clock').classList.remove('urgent');$('progress').max=duration;$('progress').value=duration;$('liveProgressFill').style.width='100%';$('liveProgressFill').classList.remove('urgent');$('phase').textContent=ui('準備就緒');$('timerNote').textContent=ui('按開始自動全螢幕，第一次輸入才計時');$('startBtn').disabled=false;$('startBtn').textContent=ui('開始測驗');$('finishBtn').disabled=true;$('fsFinishBtn').disabled=true;$('resetBtn').disabled=true;lock(false);updateDurationUI();updateCount();$('typing').scrollTop=0;$('reference').scrollTop=0;renderInputOverlay();clearSourceMarks();updateLiveStats();$('liveClock').textContent=clockStr;$('liveClock').classList.remove('urgent');$('liveState').textContent=ui('準備就緒');}
 function elapsed(){return Math.max(performance.now()-started,Date.now()-wallStarted,0)/1000;}
 function begin(){if(state!=='armed')return;state='running';started=performance.now();wallStarted=Date.now();$('phase').textContent=ui('測驗進行中');$('liveState').textContent=ui('進行中');tell(ui('測驗進行中（')+durationLabel(session.duration)+ui('）。原文會自動跟隨游標；選字確認後即時標示錯字。'));$('timerNote').textContent=ui('保持節奏，正確比急快更重要');$('finishBtn').disabled=false;$('fsFinishBtn').disabled=false;tick=setInterval(updateTimer,100);updateTimer();}
 function updateTimer(){if(state!=='running')return;const limit=session?session.duration:duration, left=Math.max(0,limit-elapsed()), urgent=left<=Math.min(20,limit*0.2);$('clock').textContent=formatClock(left);$('clock').classList.toggle('urgent',urgent);$('progress').max=limit;$('progress').value=left;$('liveClock').textContent=$('clock').textContent;$('liveClock').classList.toggle('urgent',urgent);$('liveProgressFill').style.width=(limit?left/limit*100:0).toFixed(2)+'%';$('liveProgressFill').classList.toggle('urgent',urgent);updateLiveStats();if(left<=0)finish('timeout');}
-function arm(){if(mode==='auto'&&state==='finished'&&genConfig.autoRegen){generateAutoDoc();renderReference();}const d=current();if(!d||chars(d.text,$('ignorePunc').checked).length===0){tell(mode==='custom'&&!d?ui('請先新增或匯入文章，或切換至「語法短句生成」。'):ui('忽略標點後，這篇文章沒有可計分的文字，請換一篇或取消忽略標點。'));return;}reset(true);state='armed';session={name:d.name,text:d.text,ignore:$('ignorePunc').checked,duration};lock(true);$('typing').disabled=false;$('typing').placeholder=ui('從原文第一個字開始輸入…');$('startBtn').disabled=true;$('resetBtn').disabled=false;$('fsFinishBtn').disabled=true;$('tfTitle').textContent=d.name;$('fsAutoFollow').checked=$('autoFollow').checked;$('fsIgnorePunc').checked=$('ignorePunc').checked;updateCount();$('phase').textContent=ui('等待第一個輸入');$('liveState').textContent=ui('等待輸入');$('timerNote').textContent=ui('輸入第一個按鍵／開始組字時啟動');tell(ui('已進入全螢幕測驗。第一次輸入後開始 ')+durationLabel(duration)+ui('倒數。'));$('typing').scrollTop=0;enterTestMode();}
+function arm(){if(mode==='auto'&&state==='finished'&&genConfig.autoRegen){generateAutoDoc();renderReference();}const d=current();if(!d||chars(d.text,$('ignorePunc').checked).length===0){tell(mode==='custom'&&!d?ui('請先新增或匯入文章，或切換至「語法短句生成」。'):ui('忽略標點後，這篇文章沒有可計分的文字，請換一篇或取消忽略標點。'));return;}reset(true);state='armed';session={name:d.name,text:d.text,ignore:$('ignorePunc').checked,duration};lock(true);$('typing').disabled=false;$('typing').placeholder=ui('從原文第一個字開始輸入…');$('startBtn').disabled=true;$('resetBtn').disabled=false;$('fsFinishBtn').disabled=true;$('tfTitle').textContent=$('tfTitle').title=d.name;$('fsAutoFollow').checked=$('autoFollow').checked;$('fsIgnorePunc').checked=$('ignorePunc').checked;updateCount();$('phase').textContent=ui('等待第一個輸入');$('liveState').textContent=ui('等待輸入');$('timerNote').textContent=ui('輸入第一個按鍵／開始組字時啟動');tell(ui('已進入全螢幕測驗。第一次輸入後開始 ')+durationLabel(duration)+ui('倒數。'));$('typing').scrollTop=0;enterTestMode();}
 /* Prefix edit alignment. Unit-cost substitution / insertion / deletion.
    Full input is aligned to a prefix of reference; untouched suffix is free.
    Ties: more exact matches, then endpoint nearest typed length, then earliest.
@@ -1988,7 +2077,7 @@ function followReference(){
   const t=$('typing'),source=$('reference'),anchor=$('mirrorCaret');
   const follow=busy()&&$('autoFollow').checked;
   const viewport=window.visualViewport;
-  const height=follow&&viewport&&viewport.scale===1&&viewport.height<window.innerHeight
+  const height=document.body.classList.contains('test-mode')&&viewport&&viewport.scale===1&&viewport.height<window.innerHeight
     ?Math.floor(viewport.height)+'px':'';
   document.body.style.setProperty('--test-height',height);
   if(!follow){
@@ -2004,9 +2093,12 @@ function followReference(){
   if(!follow||!anchor||!t.clientHeight)return;
 
   const style=getComputedStyle(t),line=parseFloat(style.lineHeight),pad=parseFloat(style.paddingTop);
-  const available=Math.min(t.clientHeight,source.clientHeight);
+  // On rotation or keyboard open, the old bottom padding may still stretch
+  // the textarea. Measure its grid slot instead, before assigning new padding.
+  const slotHeight=t.parentElement.clientHeight-2*t.clientTop;
+  const available=Math.min(slotHeight,source.clientHeight);
   const rows=Math.max(1,Math.min(3,Math.floor((available-pad)/line)));
-  const bottom=Math.max(pad,t.clientHeight-pad-rows*line);
+  const bottom=Math.max(pad,slotHeight-pad-rows*line);
   t.parentElement.style.setProperty('--follow-bottom',bottom+'px');
   source.style.setProperty('--follow-space',Math.max(0,source.clientHeight-2*pad-rows*line)+'px');
 
@@ -2415,7 +2507,7 @@ applyUiPrefs();generateAutoDoc();reset();renderDocs();renderHistory();renderWeak
 
 // Download the pristine artifact, never the running editor.
 (() => {
-  const APP_VERSION = 'v009';
+  const APP_VERSION = 'v010';
   const el=id=>document.getElementById(id);
   const help=el('appHelp'), button=el('update'), status=el('updateStatus'), link=el('download');
   let message='';
