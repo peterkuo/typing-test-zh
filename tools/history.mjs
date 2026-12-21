@@ -43,6 +43,16 @@ function saveCopy(filename,labels) {
 export function fixedPage(source,license) {
   let html=source('index.html').replace('<script defer src="./versions.js"></script>','');
   const version=versionOf(html);
+  // From v008 the release already includes its verified standalone file.
+  if(html.includes('id="download"') && html.includes('./typingTest.html')){
+    const single=source('typingTest.html');
+    if(versionOf(single)!==version || !single.includes('id="standalone"'))throw Error('Check archive source');
+    return single.replace(/\blocalStorage\.(getItem|setItem|removeItem)\(/g,(_,op)=>
+      "localStorage."+op+"('archive:typingTest:"+version+":' + ")
+      .replace("typeof BroadcastChannel==='function'","false")
+      .replace("只支援同一瀏覽器的分頁對戰。請在另一個分頁開啟同一檔案並輸入房號。","歷史版本僅供單人練習。")
+      .replace('id="mpOpenBtn"','id="mpOpenBtn" hidden');
+  }
   // Bundle the source assets from this release, including KeyFlow's deferred scripts.
   const scripts=[];
   html=html.replace(/<script defer src="(js\/[\w.-]+\.js)"><\/script>/g,(_,path)=>{

@@ -1,14 +1,22 @@
-# 字速練習室｜中打測速（防背題版）
+# Chinese typing test · 字速練習室
+
+[Open the typing test](https://peterkuo.github.io/typing-test-zh/) · [All apps](https://peterkuo.github.io/webApps/) · [Download the blank offline HTML](./typingTest.html)
+
+Practice Chinese typing on a computer with a physical keyboard and a Chinese input method. Choose the interface language and the writing system for the passage separately. Start a timed test and type the displayed characters. Unconfirmed composition is excluded. A different character counts as an error even if it is a traditional or simplified counterpart.
+
+- **Interface** supports Traditional and Simplified Chinese. For the tab and installation name, a supported `?lang=` value overrides the saved selection for this visit only. Otherwise the first browser language is used in automatic mode, with English as the fallback. There are 18 names. Non-Chinese names use the Traditional Chinese interface. Choosing Auto clears the saved preference.
+- **Passages** default to Traditional Chinese. Its original generator uses ranked lists. The Simplified Chinese generator uses its own phrases and jieba frequency weights. Custom texts default to their original spelling. Conversion affects the displayed practice copy only. Check ambiguous words before testing.
+- **Download** saves a blank copy of the running version via Ctrl+S, ⌘S or Help (?). The separate article export includes your custom texts. Share that file only if you intend to share the articles. Neither export includes your practice history. Open the single file locally without a server. It does not update or contact online services.
+- **Updates** are automatic when a browser tab opens online. In Safari on iPhone or iPad, use Share → Add to Home Screen. On Android phones and tablets, use the Chrome menu → Install app or Add to Home screen. In standalone mode use Help → Check for updates and install, then reopen. Downloading a file leaves the installed version unchanged. A physical keyboard is recommended.
+- **Privacy** settings, articles and scores are stored in the browser. Online multiplayer sends the room code, nickname, race text and progress through the [EMQX public MQTT broker](https://www.emqx.com/en/mqtt/public-mqtt5-broker). Anyone may read these messages. Do not share private information. If the broker is unavailable, only tabs in the same browser can communicate. The standalone file supports local tabs where BroadcastChannel is available. The public site counts online views via GoatCounter without room codes or user input.
+
+I write under the pen name TaiOne, which sounds like Taiwan. I hope you enjoy these little tools and grow a little fonder of Taiwan, too.
+
+## 字速練習室｜中打測速（防背題版）
 
 [所有 App](https://peterkuo.github.io/webApps/)
 
-瀏覽器每次開啟或重載都會自動查版，有新版才更新。主畫面安裝版使用獨立快取，只有在 **？ → 檢查更新並安裝** 才會下載新版。下次開啟時生效，測驗不會中斷。另存的 HTML 不會自行更新。
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
-
-線上直接開啟：**https://peterkuo.github.io/typing-test-zh/**
-
-單檔離線即可使用的繁體中文打字測速工具，主打**動態語法短句防背題**、**最小編輯距離計分（錯一字不連鎖判錯）**與**零伺服器多人即時對戰**。本專案採 **MIT 授權，非常歡迎 Fork、二創與各種魔改！**
+「介面語言」可選自動偵測、繁體中文或简体中文。「題文字形」獨立保存，預設繁體。選簡體會換用簡體詞庫與詞頻，輸入仍依題文逐字計分。自訂文章預設保留原文，也可選繁體或簡體練習，原稿不變。
 
 ## 瀏覽統計
 
@@ -16,32 +24,36 @@
 
 ## 主要特色
 
-- **防背題動態組句**：內建 24 大生活、職場與大學程度閱讀領域（涵蓋近 2,000 個常用繁體漢字、5,400+ 種自然動賓搭配與 11 種句型），依 Zipf 詞頻即時組句，兼顧注音輸入法上下文自動選字，沒有固定題庫可背。
+- **繁體防背題動態組句**：內建 24 大生活、職場與大學程度閱讀領域（涵蓋近 2,000 個常用繁體漢字、5,400+ 種自然動賓搭配與 11 種句型），依 Zipf 詞頻即時組句，兼顧注音輸入法上下文自動選字，沒有固定題庫可背。
 - **公平逐字對齊計分**：採用最小編輯距離序列對齊，改善傳統測速軟體「漏打或多打一字，後面整段全部錯位判錯」的問題；注音組字中暫不判錯。
 - **彈性測驗與護眼體驗**：支援 1／3／5／10 分鐘測驗、開始即自動全螢幕零捲動排版、測驗中即時切換忽略標點符號、字級調整（16–32px）與明亮／護眼／深色三種主題。
 - **常錯字弱點分析**：自動累計最常打錯與漏打的字元，並可一鍵生成「弱點加強篇」。
-- **零伺服器多人即時對戰**：房主開房分享 6 碼房號或 `?room=` 連結，全體 3-2-1 同步起跑、頂端即時字數排序與賽後頒獎台（支援跨裝置連線與同機離線分頁）。
+- **多人即時對戰**：房主開房分享 6 碼房號或 `?room=` 連結，全體 3-2-1 同步起跑、頂端即時字數排序與賽後頒獎台（支援跨裝置連線與同機離線分頁）。
 - **自訂文章支援**：支援匯入 `.txt`／`.md`（自動清除 Markdown 語法符號）與匯出含題庫的單檔 HTML。
 
 ## 離線使用
 
-直接下載 [中打測速_防背題.html](./中打測速_防背題.html)（或 [index.html](./index.html)），用任意現代瀏覽器開啟即可離線使用，不需安裝任何軟體。
+在計時頁按 Ctrl+S、⌘S 或「？」→「下載離線版 HTML」取得空白單檔。[原中文檔名](./中打測速_防背題.html)也提供相同內容。「下載含題庫的 HTML」會打包自訂文章，分享前請核對內容。下載檔不自動更新。如需新版，先在網站或安裝版更新後重新下載。
 
-## 歡迎魔改（附 AI 接手文件）
+## Development
 
-本專案刻意維持**單檔零建置（HTML + CSS + Vanilla JS）**架構，沒有複雜的套件依賴，改完存檔重新整理就能看到效果：
+No runtime installation is required. Use Node.js 24 from the repository root. Before previewing changes, verify that the local tracking branch matches the intended published release. Preparation reuses the next preview number throughout the edit cycle.
 
-- 想直接交給 AI（Antigravity、Claude Code、Codex、Cursor 等）幫你加功能或改版？我們已經寫好完整的架構與修改規範文件：**[AGENTS.md](./AGENTS.md)**，AI 讀完就能快速安全上手。
-- 若你 Fork 到自己的 GitHub Pages，記得把頁面底部的 GoatCounter 統計代碼換成自己的或直接刪除。
+```sh
+node tools/prepare-preview.mjs
+node tools/prepare-preview.mjs --check
+node --test
+python -m http.server 8080 --bind 127.0.0.1
+```
 
-## 授權
-
-本專案採用 [MIT License](./LICENSE) 釋出，自由使用、修改與再散布皆歡迎。
-
-## Home Screen names
-
-The test remains in Traditional Chinese. The suggested Home Screen name uses the lang query parameter, then the browser’s preferred language, with English as fallback. After editing `homeNames` in `index.html` or the base manifest, run `node tools/home.mjs` to refresh the 18 static manifests. Keep both HTML copies identical.
+Open [the local preview](http://127.0.0.1:8080/). Run `node tools/home.mjs` before preparation when changing the names or base manifest. See [AGENTS.md](AGENTS.md) for the two generated offline paths. With Playwright available to Node and Microsoft Edge installed, `node tools/browser-check.cjs` runs the optional browser suite with a temporary profile and a loopback-only test site. It simulates the macOS modifier, composition events and standalone mode.
 
 ## Version history
 
-Open Help (?) and expand **Version history** while online to open a previous release in a new tab or download its standalone HTML. The three latest older releases appear first. Saved settings stay separate. Archived copies support individual offline practice. Online sessions are unavailable. Older builds are fixed and do not get updates. For a confirmed release, run `node tools/publish.mjs` on a clean main branch after verifying the previous deployment. The publisher archives that release before incrementing the version. See [handoff](docs/HANDOFF.md).
+Help → Version history lists the three most recent older releases first. Expand the list to open or download a fixed copy. Previous releases keep separate settings. For an explicitly approved publication, verify the last deployment, then use `node tools/publish.mjs` on a clean main branch with the verified preview already committed. It checks the preview and preserves the previous release. See [handoff](docs/HANDOFF.md).
+
+## License
+
+Original code and documentation are under the [MIT License](LICENSE). [Third-party notices](THIRD_PARTY_LICENSES.md) cover opencc-js, its data, and selected jieba frequency entries. See [sources and limits](docs/RIGHTS.md). Imported text belongs to its respective rights holders.
+
+作者筆名 TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。

@@ -9,7 +9,7 @@
   <link id="installManifest" rel="manifest">
   <script>
   (() => {
-    // The Chinese test has no language switch. Only the install name is localized.
+    // Names support 18 locales and the interface supports both Chinese scripts.
     const homeNames = {
       "en": "Chinese typing test",
       "zh-TW": "中文打字測速",
@@ -45,17 +45,49 @@
 
     function matchLanguage(tag) {
       if (!tag) return;
-      const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
-      if (base === 'zh') {
-        if (parts.includes('hant')) return 'zh-TW';
-        if (parts.includes('hans')) return 'zh-CN';
-        return parts.some(part => ['tw', 'hk', 'mo'].includes(part)) ? 'zh-TW' : 'zh-CN';
-      }
-      if (Object.hasOwn(homeNames, base)) return base;
+      try {
+        const {language,script,region}=new Intl.Locale(tag.replaceAll('_','-'));
+        if(language==='zh'){
+          if(script==='Hant')return 'zh-TW';
+          if(script==='Hans')return 'zh-CN';
+          return ['TW','HK','MO'].includes(region)?'zh-TW':'zh-CN';
+        }
+        if(Object.hasOwn(homeNames,language))return language;
+      } catch { /* Invalid tags do not override a saved choice. */ }
     }
 
-    const chosen = matchLanguage(new URLSearchParams(location.search).get('lang'));
-    updateInstallName(chosen || matchLanguage(navigator.languages?.[0] || navigator.language) || 'en');
+    const storageKey='typing-room:interface';
+    let preference='auto';
+    try {
+      const saved=localStorage.getItem(storageKey);
+      if(['zh-TW','zh-CN'].includes(saved))preference=saved;
+    } catch {}
+    let requested=matchLanguage(new URLSearchParams(location.search).get('lang'));
+    function applyLanguage(){
+      const first=matchLanguage(navigator.languages?.[0] || navigator.language);
+      const code=requested || (preference!=='auto'?preference:first) || 'en';
+      document.documentElement.lang=code==='zh-CN'?'zh-CN':'zh-TW';
+      document.documentElement.dataset.nameLanguage=code;
+      updateInstallName(code);
+    }
+    applyLanguage();
+    window.interfaceChoice={
+      get value(){return requested?'url':preference},
+      set(value){
+        preference=value;
+        requested=null;
+        try {
+          if(value==='auto')localStorage.removeItem(storageKey);
+          else localStorage.setItem(storageKey,value);
+        } catch {}
+        const url=new URL(location.href);
+        if(url.searchParams.has('lang')){
+          url.searchParams.delete('lang');
+          try{window.history.replaceState(window.history.state,'',url)}catch{}
+        }
+        applyLanguage();
+      }
+    };
   })();
   </script>
 <style>
@@ -234,12 +266,25 @@ body { padding-top: calc(env(safe-area-inset-top,0px) + clamp(14px,3svh,32px)) }
 .app-release { font: 16px/1.5 system-ui; text-align: start; overflow-wrap: anywhere }
 #appVersion { line-height: 44px; margin-inline-end: 12px }
 #update:not([hidden]) { display: block; padding: 10px 16px; font: inherit; background: #206150; color: white; border: 0; border-radius: 12px; cursor: pointer; min-height: 44px }
+@media(max-width:540px){header{flex-direction:column;align-items:stretch} .header-tools{justify-content:flex-start}}
+.choice,.script-options{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.choice{font-size:14px;font-weight:600}
+.choice select{padding:8px;min-height:40px}
+.script-options{margin-bottom:12px}
+#scriptHint{color:var(--muted)}
+#appGuide{max-height:85dvh;overflow:auto}
+#saveGroup{margin:14px 0;border-block:1px solid #ccd9d2;padding:14px 0}
+#download{display:inline-block;background:#206150;color:white;border-radius:10px;text-decoration:none;padding:10px 16px}
+#downloadHint{margin:8px 0 0}
+#credits{margin:12px 0}
+#credits pre{white-space:pre-wrap;font:12px/1.5 monospace}
+#credits summary{cursor:pointer}
 #updateStatus:not(:empty) { margin-top: 8px }
 </style>
   <script defer src="./versions.js"></script>
 </head>
 <body>
-<header><div><div class="eyebrow">CHINESE TYPING TEST · ANTI-MEMORIZATION</div><h1>字速練習室</h1><p>每次依詞頻即時組句，沒有固定題庫可背，測出真實中打速度。</p></div><div class="header-tools"><button type="button" id="appHelp" aria-haspopup="dialog" aria-label="Help">?</button><div class="tool-group" role="group" aria-label="字體大小"><button type="button" class="tool-btn" id="fontDecBtn" title="縮小字體">A-</button><button type="button" class="tool-btn" id="fontLabelBtn" title="重設字體大小">21px</button><button type="button" class="tool-btn" id="fontIncBtn" title="放大字體">A+</button></div><div class="tool-group" role="group" aria-label="色彩主題"><button type="button" class="tool-btn active" data-theme-btn="light">☀️ 明亮</button><button type="button" class="tool-btn" data-theme-btn="eyecare">🌿 護眼</button><button type="button" class="tool-btn" data-theme-btn="dark">🌙 深色</button></div><button type="button" class="mp-entry-btn" id="mpOpenBtn">🏁 多人對戰</button></div></header>
+<header><div><div class="eyebrow">CHINESE TYPING TEST · ANTI-MEMORIZATION</div><h1>字速練習室</h1><p>每次依詞頻即時組句，沒有固定題庫可背，測出真實中打速度。</p></div><div class="header-tools"><label class="choice">介面語言<select id="langSelect"><option value="auto">自動偵測</option><option value="zh-TW" data-verbatim>繁體中文</option><option value="zh-CN" data-verbatim>简体中文</option></select></label><button type="button" id="appHelp" aria-haspopup="dialog" aria-label="Help">?</button><div class="tool-group" role="group" aria-label="字體大小"><button type="button" class="tool-btn" id="fontDecBtn" title="縮小字體">A-</button><button type="button" class="tool-btn" id="fontLabelBtn" title="重設字體大小">21px</button><button type="button" class="tool-btn" id="fontIncBtn" title="放大字體">A+</button></div><div class="tool-group" role="group" aria-label="色彩主題"><button type="button" class="tool-btn active" data-theme-btn="light">☀️ 明亮</button><button type="button" class="tool-btn" data-theme-btn="eyecare">🌿 護眼</button><button type="button" class="tool-btn" data-theme-btn="dark">🌙 深色</button></div><button type="button" class="mp-entry-btn" id="mpOpenBtn">🏁 多人對戰</button></div></header>
 <main>
 <div class="live-bar" aria-label="即時測驗統計">
 <div class="live-item"><span class="live-label">剩餘時間<span class="live-state" id="liveState">準備就緒</span></span><span id="liveClock" class="live-value" role="timer" aria-label="即時剩餘時間">03:00</span></div>
@@ -254,7 +299,7 @@ body { padding-top: calc(env(safe-area-inset-top,0px) + clamp(14px,3svh,32px)) }
 <button type="button" id="mpTrackLeaveBtn" class="fs-tool-btn" style="flex-shrink:0">🚪 離開</button>
 </div>
 <div class="top">
-<section class="card"><div class="row between" style="margin-bottom:14px"><h2 style="margin:0"><span class="step">01</span>選擇測驗來源</h2><div class="mode-tabs" role="tablist" aria-label="測驗來源模式"><button type="button" role="tab" id="modeAutoBtn" class="mode-tab active" aria-selected="true">語法短句生成</button><button type="button" role="tab" id="modeCustomBtn" class="mode-tab" aria-selected="false">自訂文章</button></div></div><div id="autoPanel"><div class="gen-grid"><label class="gen-field">詞頻分布<select id="freqProfile"><option value="zipf" selected="">真實詞頻加權（Zipf）</option><option value="balanced">輕度加權（較均衡）</option><option value="uniform">均勻抽樣（多樣詞彙）</option></select></label><label class="gen-field">主題範圍<select id="vocabTier"><option value="all" selected="">綜合全部（24 主題）</option><option value="work">職場・科技・財經・工程</option><option value="life">居家・通勤・消費・旅遊</option><option value="growth">學習・校園・心理・醫學</option><option value="society">社會・法政・科學・地理</option><option value="humanities">歷史・文學・哲學・藝文建築</option></select></label><label class="gen-field">目標字數<select id="genLength"><option value="400">400 字</option><option value="600" selected="">600 字</option><option value="800">800 字</option><option value="1000">1000 字</option><option value="1500">1500 字</option><option value="2000">2000 字</option></select></label></div><div class="row" style="margin-top:12px"><button type="button" class="primary" id="regenBtn">換一篇（重新生成）</button><label class="check-inline"><input type="checkbox" id="autoRegen" checked="">再測一次自動換新篇</label></div></div><div id="customPanel" hidden=""><div id="customEmpty" class="empty-custom" hidden="">目前尚未加入自訂文章。你可以點下方「匯入 TXT／MD」或「貼上文章」建立自己的題庫。</div><select id="docSelect" class="document-picker" aria-label="測驗文章"></select><div class="row"><button id="importBtn">匯入 TXT／MD</button><button id="addBtn">貼上文章</button><button id="editBtn">編輯</button><button id="deleteBtn" class="danger">刪除</button><button id="randomBtn">隨機選文</button></div><input id="fileInput" type="file" accept=".txt,.md,text/plain,text/markdown" multiple="" hidden=""><div class="row" style="margin-top:12px"><label for="encoding" class="small">檔案編碼 <select id="encoding"><option value="utf-8">UTF-8</option><option value="big5">Big5</option></select></label><button id="exportBtn">下載含題庫的 HTML</button></div></div><div class="row controls"><label><input type="checkbox" id="ignorePunc">忽略標點符號</label></div><p class="small" id="docInfo"></p><p class="subtle" id="storageNote">設定、自訂文章與最近成績只保存在這個瀏覽器；離線即可使用。</p></section>
+<section class="card"><div class="row between" style="margin-bottom:14px"><h2 style="margin:0"><span class="step">01</span>選擇測驗來源</h2><div class="mode-tabs" role="tablist" aria-label="測驗來源模式"><button type="button" role="tab" id="modeAutoBtn" class="mode-tab active" aria-selected="true">語法短句生成</button><button type="button" role="tab" id="modeCustomBtn" class="mode-tab" aria-selected="false">自訂文章</button></div></div><div class="script-options"><label class="choice">題文字形<select id="promptScript"><option value="original">保留原文</option><option value="zh-TW">繁體</option><option value="zh-CN">簡體</option></select></label><small id="scriptHint"></small></div><div id="autoPanel"><div class="gen-grid"><label class="gen-field">詞頻分布<select id="freqProfile"><option value="zipf" selected="">真實詞頻加權（Zipf）</option><option value="balanced">輕度加權（較均衡）</option><option value="uniform">均勻抽樣（多樣詞彙）</option></select></label><label class="gen-field">主題範圍<select id="vocabTier"><option value="all" selected="">綜合全部（24 主題）</option><option value="work">職場・科技・財經・工程</option><option value="life">居家・通勤・消費・旅遊</option><option value="growth">學習・校園・心理・醫學</option><option value="society">社會・法政・科學・地理</option><option value="humanities">歷史・文學・哲學・藝文建築</option></select></label><label class="gen-field">目標字數<select id="genLength"><option value="400">400 字</option><option value="600" selected="">600 字</option><option value="800">800 字</option><option value="1000">1000 字</option><option value="1500">1500 字</option><option value="2000">2000 字</option></select></label></div><div class="row" style="margin-top:12px"><button type="button" class="primary" id="regenBtn">換一篇（重新生成）</button><label class="check-inline"><input type="checkbox" id="autoRegen" checked="">再測一次自動換新篇</label></div></div><div id="customPanel" hidden=""><div id="customEmpty" class="empty-custom" hidden="">目前尚未加入自訂文章。你可以點下方「匯入 TXT／MD」或「貼上文章」建立自己的題庫。</div><select id="docSelect" class="document-picker" aria-label="測驗文章"></select><div class="row"><button id="importBtn">匯入 TXT／MD</button><button id="addBtn">貼上文章</button><button id="editBtn">編輯</button><button id="deleteBtn" class="danger">刪除</button><button id="randomBtn">隨機選文</button></div><input id="fileInput" type="file" accept=".txt,.md,text/plain,text/markdown" multiple="" hidden=""><div class="row" style="margin-top:12px"><label for="encoding" class="small">檔案編碼 <select id="encoding"><option value="utf-8">UTF-8</option><option value="big5">Big5</option></select></label><button id="exportBtn">下載含題庫的 HTML</button></div></div><div class="row controls"><label><input type="checkbox" id="ignorePunc">忽略標點符號</label></div><p class="small" id="docInfo"></p><p class="subtle" id="storageNote">設定、自訂文章與最近成績只保存在這個瀏覽器；離線即可使用。</p></section>
 <section class="card timer"><div class="subtle" id="phase">準備就緒</div><div id="clock" class="clock" role="timer" aria-label="剩餘時間">03:00</div><div class="duration-picker" role="group" aria-label="測驗時間長度"><button type="button" class="dur-btn" data-sec="60">1 分</button><button type="button" class="dur-btn active" data-sec="180">3 分</button><button type="button" class="dur-btn" data-sec="300">5 分</button><button type="button" class="dur-btn" data-sec="600">10 分</button></div><progress id="progress" max="180" value="180" aria-label="剩餘時間進度"></progress><div class="row"><button class="primary" id="startBtn">開始測驗</button><button id="finishBtn" disabled="">提前交卷</button><button id="resetBtn" disabled="">重來</button></div><p class="timer-note" id="timerNote">按開始自動全螢幕，第一次輸入才計時</p></section>
 </div>
 <div class="workspace">
@@ -281,14 +326,14 @@ body { padding-top: calc(env(safe-area-inset-top,0px) + clamp(14px,3svh,32px)) }
 </div>
 <div id="notice" class="status" role="status" aria-live="polite">已重設，按開始即可重新測驗。</div>
 <section class="card results" id="results" hidden="" tabindex="-1"><div class="row between"><h2>這次的練習成果</h2><span class="small" id="resultTitle"></span></div><div class="stats"><div class="stat"><span>正確字速</span><b id="netSpeed">0.0</b><span>正確字／分</span></div><div class="stat"><span>輸入字速</span><b id="grossSpeed">0.0</b><span>輸入字／分</span></div><div class="stat"><span>正確率</span><b id="accuracy">0%</b><span>漏字也納入計算</span></div><div class="stat"><span>測驗用時</span><b id="elapsed">3:00</b><span id="finishReason">時間到</span></div></div><div class="counts" id="counts"></div><div class="legend"><span><i style="background:#73a78a"></i>正確</span><span><i style="background:#e99e9c"></i>錯字【原→輸入】</span><span><i style="background:#dbc071"></i>多字【＋字】</span><span><i style="background:#b69cd8"></i>漏字【缺：字】</span><span><i style="background:#b4bfbc"></i>尚未輸入</span></div><div id="diff" class="diff" aria-label="逐字對齊結果"></div><p class="small">修正後的最終文字才計分。若文章有重複字句，會選擇修改最少、相同字較多的對齊方式。</p></section>
-<details class="card details"><summary>怎麼計分？為什麼不會像其他測速軟體「錯一字就錯一大段」？</summary><p>許多傳統中打測速軟體是「按固定位置逐字比對」（第 1 字對第 1 字、第 2 字對第 2 字），只要中間不小心漏打或多打一個字，後面整段文字全部錯位，明明只錯 1 字卻被算錯一整大段，成績瞬間大失真。</p><p>本工具改採「最小編輯距離」逐字序列對齊：自動找出兩邊能重新接起來的相同片段，容許中間出現錯字、漏字或多字。替換、漏字、多字各只算 1 個錯誤，錯一字後立刻接回原文，不會連鎖判錯；同時每次依詞頻即時重組語法短句，沒有固定文章可以背題庫，更能真實反映平常的中文輸入速度。</p><ul><li>正確字速＝對齊後正確字數 ÷ 實際測驗分鐘數。</li><li>輸入字速＝最終輸入字數 ÷ 實際測驗分鐘數。修正掉的字不重複累加。</li><li>正確率＝正確字數 ÷（正確＋錯字＋多字＋漏字）× 100%。完全沒輸入時顯示 0%。</li><li>原文會自動跟隨輸入游標捲動，可取消「自動跟隨」自行瀏覽。輸入區以紅底標錯字、黃底標多字；漏字用紫色細線標示，原文的漏字則標為紫底。中文輸入法正在組字的部分暫不判錯，其他已確認文字的錯誤標示會持續保留。從原文開頭對齊到最可能的輸入終點；中途跳過的字算漏字，終點以後尚未打到的文章不扣分。同分時，優先選正確字較多、與輸入長度較接近的終點。</li><li>例如原文「今天天氣很好」，輸入「今天天很好」：5 字正確、1 字漏打，正確率 83.3%；後面的「很好」仍算正確。</li><li>原文與輸入區使用相同字型、字級、行高、寬度及捲軸留白。空白、全形空白與換行會自動移除，兩區皆依同一方式折行。標點預設計分；勾選忽略後，原文與已確認的輸入也會移除標點；全形與半形標點在計分時視為不同字。不自動轉換繁簡體。</li><li>可自由選擇 1、3、5、10 分鐘測驗時長；按「開始測驗」會自動切換全螢幕並將原文與輸入區等比排滿畫面，提前交卷依實際用時計算。切換視窗仍繼續計時；輸入法尚未確認的組字不計入，時間到後不能補字。</li><li>語法短句生成採用 Zipf-Mandelbrot 詞頻加權抽樣，涵蓋職場、科技、財經、工程、居家、通勤、旅遊、學習、校園、心理、醫學、社會、法政、自然科學、地理、歷史、文學、哲學、藝術、建築等 24 大大學畢業生以上閱讀語境，搭配多元書面與日常句型動態組句，兼顧注音上下文選字與防背題；勾選「忽略標點符號」可改打純字流。</li><li>支援 UTF-8 或 Big5 純文字 TXT／MD 自訂文章（匯入 `.md` 會自動清除 `#`、`**`、清單、連結網址與程式碼區塊等 Markdown 語法，只保留正文）。每篇最多 8,000 個有效字元、最多 50 篇；每次輸入上限 4,000 個有效字元。</li></ul></details>
+<details class="card details"><summary>怎麼計分？為什麼不會像其他測速軟體「錯一字就錯一大段」？</summary><p>許多傳統中打測速軟體是「按固定位置逐字比對」（第 1 字對第 1 字、第 2 字對第 2 字），只要中間不小心漏打或多打一個字，後面整段文字全部錯位，明明只錯 1 字卻被算錯一整大段，成績瞬間大失真。</p><p>本工具改採「最小編輯距離」逐字序列對齊：自動找出兩邊能重新接起來的相同片段，容許中間出現錯字、漏字或多字。替換、漏字、多字各只算 1 個錯誤，錯一字後立刻接回原文，不會連鎖判錯；同時每次依詞頻即時重組語法短句，沒有固定文章可以背題庫，更能真實反映平常的中文輸入速度。</p><ul><li>正確字速＝對齊後正確字數 ÷ 實際測驗分鐘數。</li><li>輸入字速＝最終輸入字數 ÷ 實際測驗分鐘數。修正掉的字不重複累加。</li><li>正確率＝正確字數 ÷（正確＋錯字＋多字＋漏字）× 100%。完全沒輸入時顯示 0%。</li><li>原文會自動跟隨輸入游標捲動，可取消「自動跟隨」自行瀏覽。輸入區以紅底標錯字、黃底標多字；漏字用紫色細線標示，原文的漏字則標為紫底。中文輸入法正在組字的部分暫不判錯，其他已確認文字的錯誤標示會持續保留。從原文開頭對齊到最可能的輸入終點；中途跳過的字算漏字，終點以後尚未打到的文章不扣分。同分時，優先選正確字較多、與輸入長度較接近的終點。</li><li>例如原文「今天天氣很好」，輸入「今天天很好」：5 字正確、1 字漏打，正確率 83.3%；後面的「很好」仍算正確。</li><li>原文與輸入區使用相同字型、字級、行高、寬度及捲軸留白。空白、全形空白與換行會自動移除，兩區皆依同一方式折行。標點預設計分；勾選忽略後，原文與已確認的輸入也會移除標點；全形與半形標點在計分時視為不同字。輸入不會自動轉換繁簡體，請依畫面題文輸入。</li><li>可自由選擇 1、3、5、10 分鐘測驗時長；按「開始測驗」會自動切換全螢幕並將原文與輸入區等比排滿畫面，提前交卷依實際用時計算。切換視窗仍繼續計時；輸入法尚未確認的組字不計入，時間到後不能補字。</li><li>簡體題文使用獨立的簡體詞庫和 jieba 字典詞頻，輕度加權取平方根。繁體語法短句生成採用 Zipf-Mandelbrot 詞頻加權抽樣，涵蓋職場、科技、財經、工程、居家、通勤、旅遊、學習、校園、心理、醫學、社會、法政、自然科學、地理、歷史、文學、哲學、藝術、建築等 24 大大學畢業生以上閱讀語境，搭配多元書面與日常句型動態組句，兼顧注音上下文選字與防背題；勾選「忽略標點符號」可改打純字流。</li><li>支援 UTF-8 或 Big5 純文字 TXT／MD 自訂文章（匯入 `.md` 會自動清除 `#`、`**`、清單、連結網址與程式碼區塊等 Markdown 語法，只保留正文）。每篇最多 8,000 個有效字元、最多 50 篇；每次輸入上限 4,000 個有效字元。</li></ul></details>
 <section class="card history" id="historySection"><div class="row between"><h2>最近練習</h2><button id="clearHistory">清除紀錄</button></div><div class="table-wrap"><table><thead><tr><th>時間</th><th>文章</th><th>正確字／分</th><th>正確率</th><th>用時</th></tr></thead><tbody id="historyBody"></tbody></table></div></section>
 <section class="card weakness" id="weaknessSection" hidden=""><div class="row between"><div><h2 style="margin:0">常錯字統計（弱點分析）</h2><p class="small" id="weakSummary" style="margin:4px 0 0">累計記錄每次測驗中打錯或漏打的字，幫你找出最常卡關的字元。</p></div><div class="row"><button type="button" class="primary" id="practiceWeakBtn">🎯 針對弱點生成加強篇</button><button type="button" id="clearWeakBtn">清除弱點統計</button></div></div><div class="weak-grid" id="weakGrid"></div></section>
-<footer>不需安裝、不需連線（多人對戰會透過公開即時通道同步）。文章與練習紀錄僅保存在本機瀏覽器。</footer>
+<footer>不需安裝、不需連線（多人對戰會透過公開即時通道同步）。單人練習紀錄保存在本機瀏覽器。</footer>
 </main>
 <dialog id="mpModal" class="mp-dialog">
   <div class="mp-head">
-    <div><h2>🏁 多人即時賽車對戰</h2><p class="small" style="margin:4px 0 0">免安裝、零伺服器！房主開房分享房號或連結，2～20 人即時同步 3-2-1 飆速對決。</p></div>
+    <div><h2>🏁 多人即時賽車對戰</h2><p class="small" style="margin:4px 0 0">公開通道會傳送房號、暱稱、題文及成績。請勿使用私人資料。</p></div>
     <button type="button" class="mp-close" id="mpCloseBtn" aria-label="關閉">✕</button>
   </div>
   <div id="mpPaneEntry">
@@ -297,7 +342,7 @@ body { padding-top: calc(env(safe-area-inset-top,0px) + clamp(14px,3svh,32px)) }
     <div class="mp-grid">
       <div class="mp-card">
         <h3>👑 我當房主開房</h3>
-        <label>比賽題型
+        <span class="small" id="mpScript"></span><label>比賽題型
           <select id="mpRaceMode">
             <option value="all" selected="">⚡ 綜合防背題短句（24 主題）</option>
             <option value="work">💼 職場・科技・財經・工程</option>
@@ -384,10 +429,391 @@ body { padding-top: calc(env(safe-area-inset-top,0px) + clamp(14px,3svh,32px)) }
   <div class="mp-countdown-sub" id="mpCountdownSub">準備就緒，即將起跑！</div>
 </div>
 <dialog id="editor"><form id="editorForm"><h2 id="editorTitle">新增文章</h2><label for="articleName">文章名稱</label><input id="articleName" maxlength="100" required="" value=""><label for="articleText">文章正文</label><textarea id="articleText" required="" placeholder="貼上想練習的文章…"></textarea><p class="small" id="editorError" role="alert"></p><div class="row"><button id="cancelEditor" type="button">取消</button><button class="primary" type="submit">儲存文章</button></div></form></dialog>
+<dialog id="appGuide" aria-labelledby="appVersion">
+  <button type="button" id="closeGuide" aria-label="關閉">×</button>
+  <div class="app-release">
+    <b id="appVersion"></b>
+    <div id="updateGroup">
+      <button type="button" id="update" hidden>檢查更新並安裝</button>
+      <div id="updateStatus" role="status"></div>
+      <div id="updateResult" role="status"></div>
+    </div>
+    <div id="saveGroup">
+      <a id="download" href="./typingTest.html" download="typingTest.html">下載離線版 HTML</a>
+      <p id="downloadHint">按 Ctrl+S 或 ⌘S 也能另存目前版本，不含個人題庫及紀錄。下載不會更新主畫面版。請先取得新版再重新下載。</p>
+      <div id="saveStatus" role="status"></div>
+    </div>
+    <p>介面語言與題文字形分開選擇。請照題文輸入，繁簡異字分開計分。自訂文章可保留原文，轉換後請核對多義字。</p>
+    <small>作者 TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。</small>
+    <details id="credits"><summary>授權與來源</summary><pre data-verbatim>MIT License
+
+Copyright (c) 2026 peterkuo
+Copyright (c) 2026 TaiOne (new contributions)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+# opencc-js 1.4.2
+
+MIT License
+
+Copyright (c) 2020-2021 The nk2028 Project
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+# Third-Party Licenses
+
+This document lists third-party software whose data or code is incorporated into
+`opencc-js` and describes the associated license obligations.
+
+---
+
+## opencc-data
+
+- **Package**: [`opencc-data`](https://www.npmjs.com/package/opencc-data)
+- **Repository**: &lt;https://github.com/nk2028/opencc-data>
+- **License**: Apache License, Version 2.0
+
+Dictionary data distributed with `opencc-js` is generated at build time from the
+source files provided by the `opencc-data` package.  The generated data is
+therefore a derivative work of `opencc-data` and is redistributed under the
+terms of the Apache License, Version 2.0.
+
+A copy of the Apache License, Version 2.0 is reproduced below.
+
+```
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship made available under
+      the License, as indicated by a copyright notice that is included
+      in or attached to the work (an example is provided in the Appendix
+      below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and derivative works thereof.
+
+      "Contribution" shall mean, as submitted to the Licensor for inclusion
+      in the Work by the copyright owner or by an individual or Legal Entity
+      authorized to submit on behalf of the copyright owner. For the purposes
+      of this definition, "submitted" means any form of electronic, verbal,
+      or written communication sent to the Licensor or its representatives,
+      including but not limited to communication on electronic mailing lists,
+      source code control systems, and issue tracking systems that are managed
+      by, or on behalf of, the Licensor for the purpose of discussing and
+      improving the Work, but excluding communication that is conspicuously
+      marked or designated in writing by the copyright owner as "Not a
+      Contribution."
+
+      "Contributor" shall mean Licensor and any Legal Entity on behalf of
+      whom a Contribution has been received by the Licensor and included
+      within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by the combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a cross-claim
+      or counterclaim in a lawsuit) alleging that the Work or any
+      Contribution embodied within the Work constitutes direct or contributory
+      patent infringement, then any patent licenses granted to You under
+      this License for that Work shall terminate as of the date such
+      litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or Derivative Works
+          a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, You must include a readable copy of the
+          attribution notices contained within such NOTICE file, in
+          at least one of the following places: within a NOTICE text
+          file distributed as part of the Derivative Works; within
+          the Source form or documentation, if provided along with the
+          Derivative Works; or, within a display generated by the
+          Derivative Works, if and wherever such third-party notices
+          normally appear. The contents of the NOTICE file are for
+          informational purposes only and do not modify the License.
+          You may add Your own attribution notices within Derivative
+          Works that You distribute, alongside or in addition to the
+          NOTICE text from the Work, provided that such additional
+          attribution notices cannot be construed as modifying the
+          License.
+
+      You may add Your own license statement for Your modifications and
+      may provide additional grant of rights to use, copy, modify, merge,
+      publish, distribute, sublicense, and/or sell copies of the
+      Derivative Works, subject to the terms of this License for the
+      Work itself.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any conditions of TITLE,
+      NONINFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR
+      PURPOSE. You are solely responsible for determining the
+      appropriateness of using or reproducing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or exemplary damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or all other
+      commercial damages or losses), even if such Contributor has been
+      advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may offer only
+      conditions consistent with this License, and charge a fee for,
+      acceptance of support, warranty, indemnity, or other liability
+      obligations and/or rights consistent with this License.
+
+   END OF TERMS AND CONDITIONS
+```
+
+## jieba dict.txt (selected frequencies)
+
+The MIT License (MIT)
+
+Copyright (c) 2013 Sun Junyi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre></details>
+  </div>
+</dialog>
+<script src="./opencc.js"></script>
+<script src="./simplified.js"></script>
 <script id="embeddedData" type="application/json">{"id":"typing-room-v2","docs":[]}</script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), VALID_DURATIONS=[60,180,300,600], MAX_DOC=8000, MAX_INPUT=4000;
+// Only translate interface literals. Never translate a user's input, name or score data.
+const toCN=OpenCC.Converter({from:'tw',to:'cn'});
+let toTW;
+function ui(text){
+  if(document.documentElement.lang!=='zh-CN')return text;
+  return toCN(text.replaceAll('介面','界面').replaceAll('全螢幕','全屏').replaceAll('螢幕','屏幕').replaceAll('檔案','文件')
+    .replaceAll('字型','字体').replaceAll('字級','字号').replaceAll('字元','字符').replaceAll('游標','光标')
+    .replaceAll('貼上','粘贴').replaceAll('匯入','导入').replaceAll('匯出','导出').replaceAll('分頁','标签页')
+    .replaceAll('暱稱','昵称').replaceAll('連結','链接').replaceAll('捲動','滚动').replaceAll('主畫面','主屏幕')
+    .replaceAll('載入','加载').replaceAll('自訂','自定义').replaceAll('軟體','软件').replaceAll('網路','网络')
+    .replaceAll('儲存','保存').replaceAll('開啟','打开').replaceAll('偵測','检测').replaceAll('重新整理','刷新'));
+}
+const translateLabels=(()=>{
+  const labels=[];
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()){
+    const node=walker.currentNode;
+    if(!node.parentElement.closest('script,style,pre,[data-verbatim]') && /[一-龥]/.test(node.data)){
+      const text=node.data;
+      labels.push(()=>{if(node.isConnected)node.data=ui(text)});
+    }
+  }
+  for(const el of document.querySelectorAll('[placeholder],[aria-label],[title]')){
+    for(const attr of ['title','placeholder','aria-label']){
+      const text=el.getAttribute(attr);
+      if(text && /[一-龥]/.test(text))labels.push(()=>el.setAttribute(attr,ui(text)));
+    }
+  }
+  return ()=>labels.forEach(apply=>apply());
+})();
+translateLabels();
+
+let scriptChoice='zh-TW', customScript='original';
+try {
+  if(localStorage.getItem('typing-room:script')==='zh-CN')scriptChoice='zh-CN';
+  const saved=localStorage.getItem('typing-room:custom-script');
+  if(['zh-CN','zh-TW'].includes(saved))customScript=saved;
+}catch{}
+function convertArticle(text,choice){
+  if(choice==='original')return text;
+  if(choice==='zh-CN')return toCN(text);
+  toTW??=OpenCC.Converter({from:'cn',to:'tw'});
+  return toTW(text);
+}
+function renderScript(){
+  const custom=mode==='custom';
+  $('promptScript').querySelector('[value="original"]').hidden=!custom;
+  $('promptScript').value=mp.racing?(mp.script==='zh-CN'?'zh-CN':'zh-TW'):custom?customScript:scriptChoice;
+  const cn=(mp.racing?mp.script:scriptChoice)==='zh-CN';
+  $('freqProfile').options[0].textContent=ui(cn?'簡體詞頻加權（jieba）':'繁體詞序加權（Zipf）');
+  $('scriptHint').textContent=ui(custom?'只轉換本次題文，原稿不變。請按顯示的字形輸入。':
+    cn?'簡體詞庫與詞頻。按簡體題文計分。':'繁體詞庫與詞序。按繁體題文計分。');
+  $('reference').lang=$('promptScript').value==='original'?'zh':$('promptScript').value;
+  $('typing').lang=$('reference').lang;
+  $('mpScript').textContent=ui(cn?'房主題文使用簡體。':'房主題文使用繁體。');
+}
+$('promptScript').onchange=()=>{
+  if(busy()||mp.racing){renderScript();return}
+  const custom=mode==='custom', choice=$('promptScript').value;
+  if(custom)customScript=choice;
+  else {
+    scriptChoice=choice;
+    generateAutoDoc();
+  }
+  try{localStorage.setItem(custom?'typing-room:custom-script':'typing-room:script',choice)}catch{}
+  reset();renderDocs();save();
+  tell(ui('已切換題文字形，請依原文輸入。'));
+};
+if(interfaceChoice.value==='url'){
+  const label=document.documentElement.lang==='zh-CN'?'简体中文':'繁體中文';
+  const item=new Option(label+ui('（本次）'),'url');
+  item.disabled=true;
+  $('langSelect').prepend(item);
+}
+$('langSelect').value=interfaceChoice.value;
+$('langSelect').onchange=()=>{
+  interfaceChoice.set($('langSelect').value);
+  $('langSelect').querySelector('[value="url"]')?.remove();
+  translateLabels();
+  applyUiPrefs();renderScript();renderWeakness();updateFsButton();
+  if(!busy()){
+    updateCount();
+    renderHistory();
+    if(state==='ready'){
+      $('phase').textContent=$('liveState').textContent=ui('準備就緒');
+      $('timerNote').textContent=ui('按開始自動全螢幕，第一次輸入才計時');
+      $('startBtn').textContent=ui('開始測驗');
+      renderReference();
+    }else if(state==='finished'){
+      $('startBtn').textContent=ui('再測一次');
+      $('phase').textContent=ui('測驗完成');
+      renderScoreLabels(liveResult,finishKind);
+      $('timerNote').textContent=$('finishReason').textContent;
+      describeDocument(current());
+    }
+    tell(ui('介面語言已切換，題文字形不變。'));
+  }
+  document.dispatchEvent(new Event('interfacechange'));
+};
 let duration=180;
 const embedded=JSON.parse($('embeddedData').textContent), key='typing-room:'+embedded.id;
 /* 繁體中文高中畢業生程度詞頻語法短句引擎（14 大語境領域＋進階書面與成語修飾＋11 種自然句型） */
@@ -815,7 +1241,7 @@ for(const d of DOMAINS){
 const DOMAIN_MAP=Object.fromEntries(DOMAINS.map(d=>[d.id,d]));
 let mode='auto', genConfig={profile:'zipf',tier:'all',length:600,autoRegen:true}, autoDoc={id:'auto',name:'語法短句',text:'',sentenceCount:0,domainCount:0};
 let uiPrefs={theme:'light',fontSize:21}, weakness={}, mpNick='';
-const FONT_SIZES=[16,18,21,24,28,32], THEMES=['light','eyecare','dark'], THEME_LABELS={light:'☀️ 明亮',eyecare:'🌿 護眼',dark:'🌙 深色'};
+const FONT_SIZES=[16,18,21,24,28,32], THEMES=['light','eyecare','dark'], THEME_LABELS={light:ui('☀️ 明亮'),eyecare:'🌿 護眼',dark:ui('🌙 深色')};
 let compositionRange=null;
 let liveTimer=null,liveResult=null,liveText='',liveSeq=0,alignmentWorker=null,workerFailed=false,sourceChars=[],sourceSpans=[],sourceClasses=[],cursorMap=[0],activeSourceIndex=-1,followFrame=0;
 let docs=embedded.docs.map(x=>({...x})), selected=docs[0]?.id||null, history=[], state='ready', started=0, wallStarted=0, tick=null, composing=false, committed='', finalText='', editId=null, session=null, storageOK=true;
@@ -845,13 +1271,13 @@ try{
   if(saved&&saved.weakness&&typeof saved.weakness==='object')weakness=saved.weakness;
   if(saved&&typeof saved.mpNick==='string')mpNick=saved.mpNick.slice(0,16);
 }catch(e){storageOK=false;}
-function save(){try{localStorage.setItem(key,JSON.stringify({docs,selected,history,mode,genConfig,duration,uiPrefs,weakness,mpNick}));}catch(e){storageOK=false;}if(!storageOK)$('storageNote').textContent='瀏覽器無法保存資料；關閉前請用「下載含題庫的 HTML」保留文章。';}
+function save(){try{localStorage.setItem(key,JSON.stringify({docs,selected,history,mode:mp.practice?.mode??mode,genConfig,duration:mp.practice?.duration??duration,uiPrefs,weakness,mpNick}));}catch(e){storageOK=false;}if(!storageOK)$('storageNote').textContent=ui('瀏覽器無法保存資料；關閉前請用「下載含題庫的 HTML」保留文章。');}
 function applyUiPrefs(){
   document.body.dataset.theme=uiPrefs.theme;
   document.documentElement.style.setProperty('--type-size',uiPrefs.fontSize+'px');
   document.documentElement.style.setProperty('--type-line',Math.round(uiPrefs.fontSize*1.9)+'px');
   $('fontLabelBtn').textContent=uiPrefs.fontSize+'px';
-  $('fsThemeBtn').textContent=THEME_LABELS[uiPrefs.theme]||'☀️ 明亮';
+  $('fsThemeBtn').textContent=ui(THEME_LABELS[uiPrefs.theme])||ui('☀️ 明亮');
   document.querySelectorAll('[data-theme-btn]').forEach(btn=>btn.classList.toggle('active',btn.dataset.themeBtn===uiPrefs.theme));
   requestAnimationFrame(()=>{renderInputOverlay();scheduleFollow();});
 }
@@ -892,17 +1318,17 @@ function renderWeakness(){
   const grid=$('weakGrid');grid.replaceChildren();
   if(!list.length)return;
   const totalErr=Object.values(weakness).reduce((s,d)=>s+(d.sub||0)+(d.del||0),0);
-  $('weakSummary').textContent='已累計 '+Object.keys(weakness).length+' 個易錯字元（共 '+totalErr+' 次失誤），依頻率排列前 '+list.length+' 名。';
+  $('weakSummary').textContent=ui('已累計 ')+Object.keys(weakness).length+ui(' 個易錯字元（共 ')+totalErr+ui(' 次失誤），依頻率排列前 ')+list.length+ui(' 名。');
   const frag=document.createDocumentFragment();
   for(const item of list){
     const chip=document.createElement('div');chip.className='weak-chip';
     const topWrong=Object.entries(item.wrongAs).sort((a,b)=>b[1]-a[1])[0];
-    const detail=topWrong?('常誤打：'+topWrong[0]+' ('+topWrong[1]+')'):(item.del?'常漏打此字':'常打錯此字');
+    const detail=topWrong?(ui('常誤打：')+topWrong[0]+' ('+topWrong[1]+')'):(item.del?ui('常漏打此字'):ui('常打錯此字'));
     chip.innerHTML='<div class="weak-top"><span class="weak-char"></span><span class="weak-cnt"></span></div><div class="weak-sub"></div><div class="weak-sub"></div>';
     chip.querySelector('.weak-char').textContent=item.ch;
-    chip.querySelector('.weak-cnt').textContent=item.total+' 次';
+    chip.querySelector('.weak-cnt').textContent=item.total+ui(' 次');
     const subs=chip.querySelectorAll('.weak-sub');
-    subs[0].textContent='錯 '+item.sub+' · 漏 '+item.del;
+    subs[0].textContent=ui('錯 ')+item.sub+ui(' · 漏 ')+item.del;
     subs[1].textContent=detail;
     frag.append(chip);
   }
@@ -910,8 +1336,8 @@ function renderWeakness(){
 }
 function generateWeaknessDoc(){
   const weakList=topWeakEntries(15);
-  if(!weakList.length){tell('目前還沒有常錯字紀錄，先測驗一次就會自動累積弱點分析。');return;}
-  const weakSet=new Set(weakList.map(x=>x.ch));
+  if(!weakList.length){tell(ui('目前還沒有常錯字紀錄，先測驗一次就會自動累積弱點分析。'));return;}
+  const weakSet=new Set(weakList.map(x=>convertArticle(x.ch,scriptChoice)));
   const target=genConfig.length||600;
   /* 先生成多個候選句子，優先挑選包含較多常錯字的句子 */
   const candidates=[];
@@ -934,13 +1360,13 @@ function generateWeaknessDoc(){
     if(charCount>=target)break;
   }
   mode='auto';
-  autoDoc={id:'weak-'+Date.now().toString(36),name:'弱點加強篇（鎖定 '+weakList.slice(0,5).map(x=>x.ch).join('')+' 等字）',text:out,sentenceCount,domainCount:DOMAINS.length};
+  autoDoc={id:'weak-'+Date.now().toString(36),name:ui('弱點加強篇（鎖定 ')+weakList.slice(0,5).map(x=>x.ch).join('')+ui(' 等字）'),text:out,sentenceCount,domainCount:DOMAINS.length};
   reset();renderDocs();save();
-  tell('已針對你的前 '+weakList.length+' 個常錯字生成專屬加強篇！按「開始測驗」即可練習。');
+  tell(ui('已針對你的前 ')+weakList.length+ui(' 個常錯字生成專屬加強篇！按「開始測驗」即可練習。'));
   document.querySelector('.top').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function formatClock(sec){const s=Math.max(0,Math.ceil(sec));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
-function durationLabel(sec=duration){return Math.round(sec/60)+' 分鐘';}
+function durationLabel(sec=duration){return Math.round(sec/60)+ui(' 分鐘');}
 function updateDurationUI(){
   const clockStr=formatClock(duration);
   document.querySelectorAll('.dur-btn').forEach(btn=>{
@@ -959,7 +1385,7 @@ function updateDurationUI(){
 }
 function updateFsButton(){
   const inFs=Boolean(document.fullscreenElement);
-  $('fsToggleBtn').textContent=inFs?'退出全螢幕':'進入全螢幕';
+  $('fsToggleBtn').textContent=inFs?ui('退出全螢幕'):ui('進入全螢幕');
 }
 function enterTestMode(){
   document.body.classList.add('test-mode');
@@ -998,6 +1424,7 @@ function pickAction(domain,profile,avoidV,avoidO,excludeGroup){
   return {group,v,o,phrase:v+o};
 }
 function generateAutoDoc(){
+  if(scriptChoice==='zh-CN')return autoDoc=simplifiedDoc(genConfig,chars,ui);
   const pool=genConfig.tier==='all'?DOMAINS:DOMAINS.filter(d=>d.group===genConfig.tier);
   const activeDomains=pool.length?pool:DOMAINS;
   const profile=genConfig.profile, target=genConfig.length||600;
@@ -1098,17 +1525,21 @@ function generateAutoDoc(){
     charCount+=chars(sentence,true).length;
     sentenceCount++;
   }
-  const profileLabel=profile==='zipf'?'Zipf':profile==='balanced'?'均衡':'均勻';
-  const tierLabel=genConfig.tier==='all'?'綜合全部':genConfig.tier==='work'?'職場財經工程':genConfig.tier==='life'?'生活旅遊':genConfig.tier==='growth'?'學習心理醫學':genConfig.tier==='society'?'社會法政科學':'歷史文學藝文';
-  autoDoc={id:'auto-'+Date.now().toString(36),name:'語法短句（'+profileLabel+'・'+tierLabel+'）',text:out,sentenceCount,domainCount:usedDomains.size};
+  const profileLabel=profile==='zipf'?'Zipf':profile==='balanced'?ui('均衡'):ui('均勻');
+  const tierLabel=genConfig.tier==='all'?ui('綜合全部'):genConfig.tier==='work'?ui('職場財經工程'):genConfig.tier==='life'?ui('生活旅遊'):genConfig.tier==='growth'?ui('學習心理醫學'):genConfig.tier==='society'?ui('社會法政科學'):ui('歷史文學藝文');
+  autoDoc={id:'auto-'+Date.now().toString(36),name:ui('語法短句（')+profileLabel+'・'+tierLabel+'）',text:out,sentenceCount,domainCount:usedDomains.size};
   return autoDoc;
 }
-function current(){return mode==='auto'?autoDoc:(docs.find(x=>x.id===selected)||docs[0]||null);}
+function current(){
+  if(mode==='auto')return autoDoc;
+  const d=docs.find(x=>x.id===selected)||docs[0];
+  return d?{...d,text:convertArticle(d.text,customScript)}:null;
+}
 function tell(s){$('notice').textContent=s;$('tfNote').textContent=s;}
 function uid(){return 'doc-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);}
 function busy(){return state==='armed'||state==='running';}
 function lock(on){
-  for(const id of ['modeAutoBtn','modeCustomBtn','freqProfile','vocabTier','genLength','regenBtn','autoRegen','docSelect','importBtn','addBtn','editBtn','deleteBtn','randomBtn','encoding','exportBtn'])$(id).disabled=on;
+  for(const id of ['promptScript','modeAutoBtn','modeCustomBtn','freqProfile','vocabTier','genLength','regenBtn','autoRegen','docSelect','importBtn','addBtn','editBtn','deleteBtn','randomBtn','encoding','exportBtn'])$(id).disabled=on;
   document.querySelectorAll('.dur-btn').forEach(btn=>btn.disabled=on);
   const noDocs=docs.length===0;
   $('editBtn').disabled=on||noDocs;
@@ -1117,6 +1548,7 @@ function lock(on){
   if(!on&&mode==='custom'&&noDocs)$('startBtn').disabled=true;
 }
 function renderMode(){
+  renderScript();
   const isAuto=mode==='auto';
   $('modeAutoBtn').classList.toggle('active',isAuto);
   $('modeAutoBtn').setAttribute('aria-selected',String(isAuto));
@@ -1148,43 +1580,48 @@ function renderDocs(){
   lock(busy());
 }
 function renderReference(){
-  const d=current();
+  const d=busy()?session:current();
   if(!d||!d.text){
     sourceChars=[];sourceSpans=[];sourceClasses=[];activeSourceIndex=-1;
     $('reference').replaceChildren();
-    $('sourceCount').textContent='0 字';
-    $('docInfo').textContent=mode==='custom'?'尚未加入自訂文章，請匯入 TXT／MD 或貼上文章，或切換至「語法短句生成」。':'請按「換一篇」生成文章。';
+    $('sourceCount').textContent=ui('0 字');
+    $('docInfo').textContent=mode==='custom'?ui('尚未加入自訂文章，請匯入 TXT／MD 或貼上文章，或切換至「語法短句生成」。'):ui('請按「換一篇」生成文章。');
     $('startBtn').disabled=true;
     return;
   }
   sourceChars=chars(d.text,$('ignorePunc').checked);sourceSpans=[];sourceClasses=[];activeSourceIndex=-1;
   const frag=document.createDocumentFragment();
   for(let i=0;i<sourceChars.length;i++){const span=document.createElement('span');span.textContent=sourceChars[i];span.className='ref-char';sourceSpans.push(span);sourceClasses.push('ref-char');frag.append(span);}
-  $('reference').replaceChildren(frag);$('reference').scrollTop=0;$('sourceCount').textContent=sourceChars.length+' 字';
-  if(mode==='auto'){
-    $('docInfo').textContent='依詞頻動態組句 · 本篇 '+sourceChars.length+' 個計分字元 · 共 '+autoDoc.sentenceCount+' 句（涵蓋 '+autoDoc.domainCount+' 個生活／工作語境）';
-  }else{
-    $('docInfo').textContent='自訂題庫共 '+docs.length+' 篇文章 · 本篇 '+sourceChars.length+' 個計分字元'+(sourceChars.length<300?' · 文章較短，建議自行加入較長的文章。':'');
-  }
+  $('reference').replaceChildren(frag);$('reference').scrollTop=0;$('sourceCount').textContent=sourceChars.length+ui(' 字');
+  describeDocument(d);
   if(!busy())$('startBtn').disabled=false;
   setSourceTarget(0);
 }
-function updateCount(){const n=chars(committed,session?session.ignore:$('ignorePunc').checked).length;$('inputCount').textContent='已輸入 '+n+' 字';$('tfProgress').textContent='已輸入 '+n+' / '+sourceChars.length+' 字';}
-function reset(keepFs=false){clearInterval(tick);clearTimeout(liveTimer);liveSeq++;liveResult=null;liveText='';cursorMap=[0];state='ready';composing=false;compositionRange=null;committed='';finalText='';session=null;if(!keepFs)exitTestMode();$('typing').value='';$('typing').disabled=true;$('results').hidden=true;const clockStr=formatClock(duration);$('clock').textContent=clockStr;$('clock').classList.remove('urgent');$('progress').max=duration;$('progress').value=duration;$('liveProgressFill').style.width='100%';$('liveProgressFill').classList.remove('urgent');$('phase').textContent='準備就緒';$('timerNote').textContent='按開始自動全螢幕，第一次輸入才計時';$('startBtn').disabled=false;$('startBtn').textContent='開始測驗';$('finishBtn').disabled=true;$('fsFinishBtn').disabled=true;$('resetBtn').disabled=true;lock(false);updateDurationUI();updateCount();$('typing').scrollTop=0;$('reference').scrollTop=0;renderInputOverlay();clearSourceMarks();updateLiveStats();$('liveClock').textContent=clockStr;$('liveClock').classList.remove('urgent');$('liveState').textContent='準備就緒';}
+function describeDocument(d){
+  if(mode==='auto'){
+    $('docInfo').textContent=ui('依詞頻動態組句 · 本篇 ')+sourceChars.length+ui(' 個計分字元 · 共 ')+autoDoc.sentenceCount+ui(' 句（涵蓋 ')+autoDoc.domainCount+ui(' 個生活／工作語境）');
+  }else{
+    $('docInfo').textContent=ui('自訂題庫共 ')+docs.length+ui(' 篇文章 · 本篇 ')+sourceChars.length+ui(' 個計分字元')+(sourceChars.length<300?ui(' · 文章較短，建議自行加入較長的文章。'):'');
+  }
+}
+function updateCount(){const n=chars(committed,session?session.ignore:$('ignorePunc').checked).length;$('inputCount').textContent=ui('已輸入 ')+n+ui(' 字');$('tfProgress').textContent=ui('已輸入 ')+n+' / '+sourceChars.length+ui(' 字');}
+function reset(keepFs=false){clearInterval(tick);clearTimeout(liveTimer);liveSeq++;liveResult=null;liveText='';cursorMap=[0];state='ready';composing=false;compositionRange=null;committed='';finalText='';session=null;if(!keepFs)exitTestMode();$('typing').value='';$('typing').disabled=true;$('results').hidden=true;const clockStr=formatClock(duration);$('clock').textContent=clockStr;$('clock').classList.remove('urgent');$('progress').max=duration;$('progress').value=duration;$('liveProgressFill').style.width='100%';$('liveProgressFill').classList.remove('urgent');$('phase').textContent=ui('準備就緒');$('timerNote').textContent=ui('按開始自動全螢幕，第一次輸入才計時');$('startBtn').disabled=false;$('startBtn').textContent=ui('開始測驗');$('finishBtn').disabled=true;$('fsFinishBtn').disabled=true;$('resetBtn').disabled=true;lock(false);updateDurationUI();updateCount();$('typing').scrollTop=0;$('reference').scrollTop=0;renderInputOverlay();clearSourceMarks();updateLiveStats();$('liveClock').textContent=clockStr;$('liveClock').classList.remove('urgent');$('liveState').textContent=ui('準備就緒');}
 function elapsed(){return Math.max(performance.now()-started,Date.now()-wallStarted,0)/1000;}
-function begin(){if(state!=='armed')return;state='running';started=performance.now();wallStarted=Date.now();$('phase').textContent='測驗進行中';$('liveState').textContent='進行中';tell('測驗進行中（'+durationLabel(session.duration)+'）。原文會自動跟隨游標；選字確認後即時標示錯字。');$('timerNote').textContent='保持節奏，正確比急快更重要';$('finishBtn').disabled=false;$('fsFinishBtn').disabled=false;tick=setInterval(updateTimer,100);updateTimer();}
+function begin(){if(state!=='armed')return;state='running';started=performance.now();wallStarted=Date.now();$('phase').textContent=ui('測驗進行中');$('liveState').textContent=ui('進行中');tell(ui('測驗進行中（')+durationLabel(session.duration)+ui('）。原文會自動跟隨游標；選字確認後即時標示錯字。'));$('timerNote').textContent=ui('保持節奏，正確比急快更重要');$('finishBtn').disabled=false;$('fsFinishBtn').disabled=false;tick=setInterval(updateTimer,100);updateTimer();}
 function updateTimer(){if(state!=='running')return;const limit=session?session.duration:duration, left=Math.max(0,limit-elapsed()), urgent=left<=Math.min(20,limit*0.2);$('clock').textContent=formatClock(left);$('clock').classList.toggle('urgent',urgent);$('progress').max=limit;$('progress').value=left;$('liveClock').textContent=$('clock').textContent;$('liveClock').classList.toggle('urgent',urgent);$('liveProgressFill').style.width=(limit?left/limit*100:0).toFixed(2)+'%';$('liveProgressFill').classList.toggle('urgent',urgent);updateLiveStats();if(left<=0)finish('timeout');}
-function arm(){if(mode==='auto'&&state==='finished'&&genConfig.autoRegen){generateAutoDoc();renderReference();}const d=current();if(!d||chars(d.text,$('ignorePunc').checked).length===0){tell(mode==='custom'&&!d?'請先新增或匯入文章，或切換至「語法短句生成」。':'忽略標點後，這篇文章沒有可計分的文字，請換一篇或取消忽略標點。');return;}reset(true);state='armed';session={name:d.name,text:d.text,ignore:$('ignorePunc').checked,duration};lock(true);$('typing').disabled=false;$('typing').placeholder='從原文第一個字開始輸入…';$('startBtn').disabled=true;$('resetBtn').disabled=false;$('fsFinishBtn').disabled=true;$('tfTitle').textContent=d.name;$('fsAutoFollow').checked=$('autoFollow').checked;$('fsIgnorePunc').checked=$('ignorePunc').checked;updateCount();$('phase').textContent='等待第一個輸入';$('liveState').textContent='等待輸入';$('timerNote').textContent='輸入第一個按鍵／開始組字時啟動';tell('已進入全螢幕測驗。第一次輸入後開始 '+durationLabel(duration)+'倒數。');$('typing').scrollTop=0;enterTestMode();}
+function arm(){if(mode==='auto'&&state==='finished'&&genConfig.autoRegen){generateAutoDoc();renderReference();}const d=current();if(!d||chars(d.text,$('ignorePunc').checked).length===0){tell(mode==='custom'&&!d?ui('請先新增或匯入文章，或切換至「語法短句生成」。'):ui('忽略標點後，這篇文章沒有可計分的文字，請換一篇或取消忽略標點。'));return;}reset(true);state='armed';session={name:d.name,text:d.text,ignore:$('ignorePunc').checked,duration};lock(true);$('typing').disabled=false;$('typing').placeholder=ui('從原文第一個字開始輸入…');$('startBtn').disabled=true;$('resetBtn').disabled=false;$('fsFinishBtn').disabled=true;$('tfTitle').textContent=d.name;$('fsAutoFollow').checked=$('autoFollow').checked;$('fsIgnorePunc').checked=$('ignorePunc').checked;updateCount();$('phase').textContent=ui('等待第一個輸入');$('liveState').textContent=ui('等待輸入');$('timerNote').textContent=ui('輸入第一個按鍵／開始組字時啟動');tell(ui('已進入全螢幕測驗。第一次輸入後開始 ')+durationLabel(duration)+ui('倒數。'));$('typing').scrollTop=0;enterTestMode();}
 /* Prefix edit alignment. Unit-cost substitution / insertion / deletion.
    Full input is aligned to a prefix of reference; untouched suffix is free.
    Ties: more exact matches, then endpoint nearest typed length, then earliest.
    Directions: 1 diagonal, 2 deletion from reference, 3 extra input. */
 function align(reference,input){const m=reference.length,n=input.length,w=m+1,trace=new Uint8Array((n+1)*w);let cost=new Uint16Array(w),matches=new Uint16Array(w),next=new Uint16Array(w),nextMatches=new Uint16Array(w);for(let j=1;j<=m;j++){cost[j]=j;trace[j]=2;}for(let i=1;i<=n;i++){next[0]=i;nextMatches[0]=0;trace[i*w]=3;for(let j=1;j<=m;j++){const same=input[i-1]===reference[j-1];let best=cost[j-1]+(same?0:1),hit=matches[j-1]+(same?1:0),dir=1;const del=next[j-1]+1,dh=nextMatches[j-1];if(del<best||(del===best&&dh>hit)){best=del;hit=dh;dir=2;}const ins=cost[j]+1,ih=matches[j];if(ins<best||(ins===best&&ih>hit)){best=ins;hit=ih;dir=3;}next[j]=best;nextMatches[j]=hit;trace[i*w+j]=dir;}[cost,next]=[next,cost];[matches,nextMatches]=[nextMatches,matches];}let end=0;for(let j=1;j<=m;j++){if(cost[j]<cost[end]||(cost[j]===cost[end]&&(matches[j]>matches[end]||(matches[j]===matches[end]&&Math.abs(j-n)<Math.abs(end-n)))))end=j;}let i=n,j=end;const ops=[],counts={correct:0,sub:0,ins:0,del:0};while(i||j){const dir=trace[i*w+j];if(dir===1){const a=reference[--j],b=input[--i],type=a===b?'correct':'sub';counts[type]++;ops.push({type,a,b});}else if(dir===2){counts.del++;ops.push({type:'del',a:reference[--j]});}else{counts.ins++;ops.push({type:'ins',b:input[--i]});}}ops.reverse();return {ops,counts,end,tail:reference.slice(end),inputLength:n};}
 function formatTime(s){const tenth=Math.round(s*10);return Math.floor(tenth/600)+':'+String(Math.floor(tenth/10)%60).padStart(2,'0')+(tenth%10?'.'+tenth%10:'');}
-function finish(reason){if(state!=='running')return;const limit=session?session.duration:duration, seconds=reason==='timeout'?limit:Math.min(limit,elapsed());clearInterval(tick);clearTimeout(liveTimer);liveSeq++;state='finished';finalText=committed;exitTestMode();$('typing').value=finalText;$('typing').disabled=true;composing=false;compositionRange=null;$('finishBtn').disabled=true;$('fsFinishBtn').disabled=true;$('startBtn').disabled=false;$('startBtn').textContent='再測一次';$('phase').textContent='測驗完成';$('liveState').textContent='已完成';$('timerNote').textContent=reason==='timeout'?durationLabel(limit)+'到，已自動交卷':reason==='complete'?'已全部打完！':'已提前交卷，依實際用時計算';lock(false);if(reason==='timeout'){$('clock').textContent='00:00';$('progress').value=0;$('liveProgressFill').style.width='0%';}tell('正在對齊文字並計算成績…');const result=align(chars(session.text,session.ignore),chars(finalText,session.ignore));liveText=committed;liveResult=result;paintLiveResult(result);updateLiveStats(seconds);$('liveClock').textContent=$('clock').textContent;showResult(result,seconds,reason);if(mp.active&&mp.racing)mpOnLocalFinish(result,seconds);}
-function showResult(result,seconds,reason){const c=result.counts,total=c.correct+c.sub+c.ins+c.del,accuracy=total?c.correct/total*100:0,minutes=seconds/60,net=minutes?c.correct/minutes:0,gross=minutes?result.inputLength/minutes:0;$('netSpeed').textContent=net.toFixed(1);$('grossSpeed').textContent=gross.toFixed(1);$('accuracy').textContent=accuracy.toFixed(1)+'%';$('elapsed').textContent=formatTime(seconds);$('finishReason').textContent=reason==='timeout'?'時間到，自動交卷':reason==='complete'?'全文完賽':'提前交卷';$('resultTitle').textContent=session.name;$('counts').textContent='正確 '+c.correct+' 字　／　錯字 '+c.sub+' 字　／　多字 '+c.ins+' 字　／　漏字 '+c.del+' 字　／　未輸入 '+result.tail.length+' 字';const frag=document.createDocumentFragment();for(const op of result.ops){const span=document.createElement('span');span.className=op.type==='correct'?'ok':op.type;span.textContent=op.type==='correct'?op.b:op.type==='sub'?'【'+op.a+'→'+op.b+'】':op.type==='ins'?'【＋'+op.b+'】':'【缺：'+op.a+'】';frag.append(span);}if(result.tail.length){const span=document.createElement('span');span.className='tail';span.textContent=result.tail.join('');frag.append(span);}$('diff').replaceChildren(frag);$('results').hidden=false;recordWeakness(result);history.unshift({date:Date.now(),name:session.name,net,accuracy,seconds});history=history.slice(0,20);save();renderHistory();renderWeakness();tell('測驗完成。下方可查看正確字速、正確率、逐字對齊與常錯字弱點分析。'+(seconds<30?'本次少於 30 秒，字速容易波動。':''));if(!mp.active)$('results').scrollIntoView({behavior:'smooth',block:'start'});}
-function renderHistory(){$('historyBody').replaceChildren();$('historySection').hidden=!history.length;for(const h of history){const tr=document.createElement('tr');for(const value of [new Date(h.date).toLocaleString('zh-TW',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}),h.name,h.net.toFixed(1),h.accuracy.toFixed(1)+'%',formatTime(h.seconds)]){const td=document.createElement('td');td.textContent=value;tr.append(td);}$('historyBody').append(tr);}}
-function updateLiveStats(frozenSeconds){const limit=session?session.duration:duration, seconds=typeof frozenSeconds==='number'?frozenSeconds:(state==='running'?Math.min(limit,elapsed()):0),length=chars(committed,session?session.ignore:false).length,c=liveResult?.counts,total=c?c.correct+c.sub+c.ins+c.del:0;if(state==='finished'&&typeof frozenSeconds!=='number')return;$('liveGross').textContent=seconds>0?(length*60/seconds).toFixed(1):'0.0';$('liveNet').textContent=seconds>0&&c?(c.correct*60/seconds).toFixed(1):'0.0';$('liveAccuracy').textContent=total?(c.correct/total*100).toFixed(1)+'%':(state==='finished'?'0.0%':'—');$('liveCounts').textContent=c?'對 '+c.correct+' · 錯 '+(c.sub+c.ins+c.del):(length?'比對中':'尚未輸入');$('liveNet').classList.toggle('live-pending',length>0&&liveText!==committed);$('liveAccuracy').classList.toggle('live-pending',length>0&&liveText!==committed);}
+function finish(reason){if(state!=='running')return;const limit=session?session.duration:duration, seconds=reason==='timeout'?limit:Math.min(limit,elapsed());clearInterval(tick);clearTimeout(liveTimer);liveSeq++;state='finished';finalText=committed;exitTestMode();$('typing').value=finalText;$('typing').disabled=true;composing=false;compositionRange=null;$('finishBtn').disabled=true;$('fsFinishBtn').disabled=true;$('startBtn').disabled=false;$('startBtn').textContent=ui('再測一次');$('phase').textContent=ui('測驗完成');$('liveState').textContent=ui('已完成');$('timerNote').textContent=reason==='timeout'?durationLabel(limit)+ui('到，已自動交卷'):reason==='complete'?ui('已全部打完！'):ui('已提前交卷，依實際用時計算');lock(false);if(reason==='timeout'){$('clock').textContent='00:00';$('progress').value=0;$('liveProgressFill').style.width='0%';}tell(ui('正在對齊文字並計算成績…'));const result=align(chars(session.text,session.ignore),chars(finalText,session.ignore));liveText=committed;liveResult=result;paintLiveResult(result);updateLiveStats(seconds);$('liveClock').textContent=$('clock').textContent;showResult(result,seconds,reason);if(mp.active&&mp.racing)mpOnLocalFinish(result,seconds);}
+function renderScoreLabels(result,reason){const c=result.counts;$('finishReason').textContent=reason==='timeout'?ui('時間到，自動交卷'):reason==='complete'?ui('全文完賽'):ui('提前交卷');$('resultTitle').textContent=session.name;$('counts').textContent=ui('正確 ')+c.correct+ui(' 字　／　錯字 ')+c.sub+ui(' 字　／　多字 ')+c.ins+ui(' 字　／　漏字 ')+c.del+ui(' 字　／　未輸入 ')+result.tail.length+ui(' 字');}
+let finishKind;
+function showResult(result,seconds,reason){finishKind=reason;const c=result.counts,total=c.correct+c.sub+c.ins+c.del,accuracy=total?c.correct/total*100:0,minutes=seconds/60,net=minutes?c.correct/minutes:0,gross=minutes?result.inputLength/minutes:0;$('netSpeed').textContent=net.toFixed(1);$('grossSpeed').textContent=gross.toFixed(1);$('accuracy').textContent=accuracy.toFixed(1)+'%';$('elapsed').textContent=formatTime(seconds);renderScoreLabels(result,reason);const frag=document.createDocumentFragment();for(const op of result.ops){const span=document.createElement('span');span.className=op.type==='correct'?'ok':op.type;span.textContent=op.type==='correct'?op.b:op.type==='sub'?'【'+op.a+'→'+op.b+'】':op.type==='ins'?'【＋'+op.b+'】':ui('【缺：')+op.a+'】';frag.append(span);}if(result.tail.length){const span=document.createElement('span');span.className='tail';span.textContent=result.tail.join('');frag.append(span);}$('diff').replaceChildren(frag);$('results').hidden=false;recordWeakness(result);history.unshift({date:Date.now(),name:session.name,net,accuracy,seconds});history=history.slice(0,20);save();renderHistory();renderWeakness();tell(ui('測驗完成。下方可查看正確字速、正確率、逐字對齊與常錯字弱點分析。')+(seconds<30?ui('本次少於 30 秒，字速容易波動。'):''));if(!mp.active)$('results').scrollIntoView({behavior:'smooth',block:'start'});}
+function renderHistory(){$('historyBody').replaceChildren();$('historySection').hidden=!history.length;for(const h of history){const tr=document.createElement('tr');for(const value of [new Date(h.date).toLocaleString(document.documentElement.lang,{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}),h.name,h.net.toFixed(1),h.accuracy.toFixed(1)+'%',formatTime(h.seconds)]){const td=document.createElement('td');td.textContent=value;tr.append(td);}$('historyBody').append(tr);}}
+function updateLiveStats(frozenSeconds){const limit=session?session.duration:duration, seconds=typeof frozenSeconds==='number'?frozenSeconds:(state==='running'?Math.min(limit,elapsed()):0),length=chars(committed,session?session.ignore:false).length,c=liveResult?.counts,total=c?c.correct+c.sub+c.ins+c.del:0;if(state==='finished'&&typeof frozenSeconds!=='number')return;$('liveGross').textContent=seconds>0?(length*60/seconds).toFixed(1):'0.0';$('liveNet').textContent=seconds>0&&c?(c.correct*60/seconds).toFixed(1):'0.0';$('liveAccuracy').textContent=total?(c.correct/total*100).toFixed(1)+'%':(state==='finished'?'0.0%':'—');$('liveCounts').textContent=c?ui('對 ')+c.correct+ui(' · 錯 ')+(c.sub+c.ins+c.del):(length?ui('比對中'):ui('尚未輸入'));$('liveNet').classList.toggle('live-pending',length>0&&liveText!==committed);$('liveAccuracy').classList.toggle('live-pending',length>0&&liveText!==committed);}
 function getAlignmentWorker(){if(alignmentWorker||workerFailed)return alignmentWorker;try{const code='const align='+align.toString()+';self.onmessage=event=>{const {seq,reference,input,text}=event.data;self.postMessage({seq,text,result:align(reference,input)});};';const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));alignmentWorker=new Worker(url);URL.revokeObjectURL(url);alignmentWorker.onmessage=e=>receiveLiveAlignment(e.data);alignmentWorker.onerror=e=>{e.preventDefault();alignmentWorker?.terminate();alignmentWorker=null;workerFailed=true;if(busy())scheduleLiveAlignment();};}catch(e){workerFailed=true;alignmentWorker=null;}return alignmentWorker;}
 function scheduleLiveAlignment(){clearTimeout(liveTimer);const seq=++liveSeq,text=committed,request={seq,text,reference:sourceChars,input:chars(text)};if(!busy())return;/* Ordinary three-minute passages update in the same input event, without a typing-pause debounce. */if(request.reference.length*request.input.length<=2000000){receiveLiveAlignment({seq,text,result:align(request.reference,request.input)});return;}liveTimer=setTimeout(()=>{if(!busy()||seq!==liveSeq)return;const worker=getAlignmentWorker();if(worker){try{worker.postMessage(request);return;}catch(e){worker.terminate();alignmentWorker=null;workerFailed=true;}}receiveLiveAlignment({seq,text,result:align(request.reference,request.input)});},0);}
 function receiveLiveAlignment({seq,text,result}){if(seq!==liveSeq||!busy()||text!==committed)return;liveResult=result;liveText=text;paintLiveResult(result);updateLiveStats();if(mp.active&&mp.racing){mpBroadcastProgress();if(sourceChars.length>0&&result.end>=sourceChars.length&&result.inputLength>=sourceChars.length)finish('complete');}}
@@ -1208,31 +1645,31 @@ $('fsAutoFollow').onchange=()=>{$('autoFollow').checked=$('fsAutoFollow').checke
 window.addEventListener('resize',()=>{renderInputOverlay();scheduleFollow();});
 document.addEventListener('fullscreenchange',()=>{updateFsButton();requestAnimationFrame(()=>{renderInputOverlay();scheduleFollow();});});
 function triggerFinish(){const limit=session?session.duration:duration;if(elapsed()>=limit)finish('timeout');else finish('manual');}
-function triggerReset(){if(state==='running'&&!confirm('要放棄這次測驗並重來嗎？'))return;reset();tell('已重設，按開始即可重新測驗。');}
+function triggerReset(){if(state==='running'&&!confirm(ui('要放棄這次測驗並重來嗎？')))return;reset();tell(ui('已重設，按開始即可重新測驗。'));}
 $('startBtn').onclick=arm;$('finishBtn').onclick=triggerFinish;$('fsFinishBtn').onclick=triggerFinish;$('resetBtn').onclick=triggerReset;$('fsResetBtn').onclick=triggerReset;
 $('fsToggleBtn').onclick=()=>{if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});}else{document.documentElement.requestFullscreen?.().catch(()=>{});}$('typing').focus();};
-document.querySelectorAll('.dur-btn').forEach(btn=>{btn.onclick=()=>{if(busy())return;const sec=Number(btn.dataset.sec);if(!VALID_DURATIONS.includes(sec))return;duration=sec;updateDurationUI();save();tell('已切換測驗時間為 '+durationLabel(duration)+'。');};});
-$('typing').addEventListener('beforeinput',e=>{if(!busy()){e.preventDefault();return;}if(['insertFromPaste','insertFromDrop'].includes(e.inputType)){e.preventDefault();tell('測驗區不接受貼上或拖放，請逐字輸入。');return;}if(state==='running'&&elapsed()>=(session?session.duration:duration)){e.preventDefault();finish('timeout');return;}if(state==='armed'&&(e.data||e.inputType.startsWith('insert')))begin();});
+document.querySelectorAll('.dur-btn').forEach(btn=>{btn.onclick=()=>{if(busy())return;const sec=Number(btn.dataset.sec);if(!VALID_DURATIONS.includes(sec))return;duration=sec;updateDurationUI();save();tell(ui('已切換測驗時間為 ')+durationLabel(duration)+'。');};});
+$('typing').addEventListener('beforeinput',e=>{if(!busy()){e.preventDefault();return;}if(['insertFromPaste','insertFromDrop'].includes(e.inputType)){e.preventDefault();tell(ui('測驗區不接受貼上或拖放，請逐字輸入。'));return;}if(state==='running'&&elapsed()>=(session?session.duration:duration)){e.preventDefault();finish('timeout');return;}if(state==='armed'&&(e.data||e.inputType.startsWith('insert')))begin();});
 $('typing').addEventListener('compositionstart',()=>{if(state==='armed')begin();if(state==='running'){if(elapsed()>=(session?session.duration:duration)){finish('timeout');return;}composing=true;const t=$('typing');compositionRange={start:t.selectionStart??t.value.length,end:t.selectionEnd??t.value.length,text:t.value};renderInputOverlay();}});
-function acceptInput(){if(state==='finished'){$('typing').value=finalText;renderInputOverlay();return;}if(!busy())return;if(state==='armed'&&$('typing').value)begin();if(state==='running'&&elapsed()>=(session?session.duration:duration)){finish('timeout');return;}const t=$('typing'),raw=t.value,caret=t.selectionStart??raw.length,clean=normalize(raw,session.ignore),cleanCaret=normalize(raw.slice(0,caret),session.ignore).length;if(chars(clean).length>MAX_INPUT||raw.length>80000){t.value=committed;renderInputOverlay();tell('每次最多輸入 4,000 個有效字元。可提前交卷，或繼續修正。');return;}if(clean!==raw){t.value=clean;t.setSelectionRange(cleanCaret,cleanCaret);}const changed=committed!==clean;committed=clean;updateCount();renderInputOverlay();updateLiveStats();if(changed)scheduleLiveAlignment();else scheduleFollow();}
+function acceptInput(){if(state==='finished'){$('typing').value=finalText;renderInputOverlay();return;}if(!busy())return;if(state==='armed'&&$('typing').value)begin();if(state==='running'&&elapsed()>=(session?session.duration:duration)){finish('timeout');return;}const t=$('typing'),raw=t.value,caret=t.selectionStart??raw.length,clean=normalize(raw,session.ignore),cleanCaret=normalize(raw.slice(0,caret),session.ignore).length;if(chars(clean).length>MAX_INPUT||raw.length>80000){t.value=committed;renderInputOverlay();tell(ui('每次最多輸入 4,000 個有效字元。可提前交卷，或繼續修正。'));return;}if(clean!==raw){t.value=clean;t.setSelectionRange(cleanCaret,cleanCaret);}const changed=committed!==clean;committed=clean;updateCount();renderInputOverlay();updateLiveStats();if(changed)scheduleLiveAlignment();else scheduleFollow();}
 $('typing').addEventListener('compositionend',()=>{composing=false;compositionRange=null;acceptInput();});$('typing').addEventListener('input',e=>{if(state==='finished'){$('typing').value=finalText;renderInputOverlay();return;}if(!composing&&!e.isComposing)acceptInput();else{renderInputOverlay();syncMirrorScroll();}});
-for(const event of ['paste','drop'])$('typing').addEventListener(event,e=>{e.preventDefault();tell('測驗區不接受貼上或拖放，請逐字輸入。');});
+for(const event of ['paste','drop'])$('typing').addEventListener(event,e=>{e.preventDefault();tell(ui('測驗區不接受貼上或拖放，請逐字輸入。'));});
 document.addEventListener('visibilitychange',()=>{if(state==='running')updateTimer();});
-function switchMode(nextMode){if(mode===nextMode||busy())return;mode=nextMode;if(mode==='auto'&&!autoDoc.text)generateAutoDoc();reset();renderDocs();save();tell(mode==='auto'?'已切換至語法短句生成模式。':'已切換至自訂文章模式。');}
+function switchMode(nextMode){if(mode===nextMode||busy())return;mode=nextMode;if(mode==='auto'&&!autoDoc.text)generateAutoDoc();reset();renderDocs();save();tell(mode==='auto'?ui('已切換至語法短句生成模式。'):ui('已切換至自訂文章模式。'));}
 $('modeAutoBtn').onclick=()=>switchMode('auto');
 $('modeCustomBtn').onclick=()=>switchMode('custom');
 function regenNow(msg){generateAutoDoc();reset();renderReference();save();if(msg)tell(msg);}
-$('regenBtn').onclick=()=>regenNow('已重新生成一篇全新語法短句測驗。');
-$('freqProfile').onchange=()=>{genConfig.profile=$('freqProfile').value;regenNow('已切換詞頻分布並重新生成文章。');};
-$('vocabTier').onchange=()=>{genConfig.tier=$('vocabTier').value;regenNow('已切換主題範圍並重新生成文章。');};
-$('genLength').onchange=()=>{genConfig.length=Number($('genLength').value)||600;regenNow('已調整目標字數並重新生成文章。');};
+$('regenBtn').onclick=()=>regenNow(ui('已重新生成一篇全新語法短句測驗。'));
+$('freqProfile').onchange=()=>{genConfig.profile=$('freqProfile').value;regenNow(ui('已切換詞頻分布並重新生成文章。'));};
+$('vocabTier').onchange=()=>{genConfig.tier=$('vocabTier').value;regenNow(ui('已切換主題範圍並重新生成文章。'));};
+$('genLength').onchange=()=>{genConfig.length=Number($('genLength').value)||600;regenNow(ui('已調整目標字數並重新生成文章。'));};
 $('autoRegen').onchange=()=>{genConfig.autoRegen=$('autoRegen').checked;save();};
 function toggleIgnorePunc(checked,fromFooter){
   const prev=session?session.ignore:$('ignorePunc').checked;
   if(busy()){
     if(checked&&chars(session.text,true).length===0){
       $('ignorePunc').checked=prev;$('fsIgnorePunc').checked=prev;
-      tell('忽略標點後這篇文章沒有可計分文字，無法切換。');
+      tell(ui('忽略標點後這篇文章沒有可計分文字，無法切換。'));
       if(fromFooter)$('typing').focus();
       return;
     }
@@ -1245,7 +1682,7 @@ function toggleIgnorePunc(checked,fromFooter){
     committed=clean;liveResult=null;liveText='';
     updateCount();renderInputOverlay();updateLiveStats();
     if(committed)scheduleLiveAlignment();else scheduleFollow();
-    tell(checked?'已切換為「忽略標點符號」，原文與比對已即時更新。':'已取消忽略標點符號，原文與比對已即時更新。');
+    tell(checked?ui('已切換為「忽略標點符號」，原文與比對已即時更新。'):ui('已取消忽略標點符號，原文與比對已即時更新。'));
     if(fromFooter)$('typing').focus();
   }else{
     $('ignorePunc').checked=checked;$('fsIgnorePunc').checked=checked;
@@ -1253,9 +1690,9 @@ function toggleIgnorePunc(checked,fromFooter){
   }
 }
 $('docSelect').onchange=()=>{selected=$('docSelect').value;reset();renderReference();save();};$('ignorePunc').onchange=()=>toggleIgnorePunc($('ignorePunc').checked,false);$('fsIgnorePunc').onchange=()=>toggleIgnorePunc($('fsIgnorePunc').checked,true);$('randomBtn').onclick=()=>{const options=docs.filter(x=>x.id!==selected);if(options.length)selected=options[Math.floor(Math.random()*options.length)].id;reset();renderDocs();save();};
-function openEditor(edit){const cur=docs.find(x=>x.id===selected)||docs[0];if(edit&&!cur)return;editId=edit?cur.id:null;$('editorTitle').textContent=edit?'編輯文章':'新增文章';$('articleName').value=edit?cur.name:'';$('articleText').value=edit?cur.text:'';$('editorError').textContent='';$('editor').showModal();}
-$('addBtn').onclick=()=>openEditor(false);$('editBtn').onclick=()=>openEditor(true);$('cancelEditor').onclick=()=>$('editor').close();$('editorForm').onsubmit=e=>{e.preventDefault();const name=$('articleName').value.trim(),text=$('articleText').value.trim(),count=chars(text).length;if(!name||!count){$('editorError').textContent='請填寫文章名稱與正文。';return;}if(count>MAX_DOC||text.length>80000){$('editorError').textContent='每篇最多 8,000 個有效字元，請分成較短的文章。';return;}if(!editId&&docs.length>=50){$('editorError').textContent='最多可保留 50 篇文章，請先刪除不需要的文章。';return;}if(editId){Object.assign(docs.find(x=>x.id===editId),{name,text});selected=editId;}else{const doc={id:uid(),name,text};docs.push(doc);selected=doc.id;}$('editor').close();reset();renderDocs();save();tell('已儲存文章「'+name+'」。');};
-$('deleteBtn').onclick=()=>{const cur=docs.find(x=>x.id===selected)||docs[0];if(!cur)return;if(!confirm('刪除文章「'+cur.name+'」？'))return;docs=docs.filter(x=>x.id!==cur.id);selected=docs[0]?.id||null;reset();renderDocs();save();tell('已刪除文章。');};
+function openEditor(edit){const cur=docs.find(x=>x.id===selected)||docs[0];if(edit&&!cur)return;editId=edit?cur.id:null;$('editorTitle').textContent=edit?ui('編輯文章'):ui('新增文章');$('articleName').value=edit?cur.name:'';$('articleText').value=edit?cur.text:'';$('editorError').textContent='';$('editor').showModal();}
+$('addBtn').onclick=()=>openEditor(false);$('editBtn').onclick=()=>openEditor(true);$('cancelEditor').onclick=()=>$('editor').close();$('editorForm').onsubmit=e=>{e.preventDefault();const name=$('articleName').value.trim(),text=$('articleText').value.trim(),count=chars(text).length;if(!name||!count){$('editorError').textContent=ui('請填寫文章名稱與正文。');return;}if(count>MAX_DOC||text.length>80000){$('editorError').textContent=ui('每篇最多 8,000 個有效字元，請分成較短的文章。');return;}if(!editId&&docs.length>=50){$('editorError').textContent=ui('最多可保留 50 篇文章，請先刪除不需要的文章。');return;}if(editId){Object.assign(docs.find(x=>x.id===editId),{name,text});selected=editId;}else{const doc={id:uid(),name,text};docs.push(doc);selected=doc.id;}$('editor').close();reset();renderDocs();save();tell(ui('已儲存文章「')+name+'」。');};
+$('deleteBtn').onclick=()=>{const cur=docs.find(x=>x.id===selected)||docs[0];if(!cur)return;if(!confirm(ui('刪除文章「')+cur.name+'」？'))return;docs=docs.filter(x=>x.id!==cur.id);selected=docs[0]?.id||null;reset();renderDocs();save();tell(ui('已刪除文章。'));};
 function stripMarkdown(md){
   return md
     .replace(/\r\n?/g,'\n')
@@ -1283,9 +1720,8 @@ function stripMarkdown(md){
     .replace(/\n{3,}/g,'\n\n')
     .trim();
 }
-$('importBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=async()=>{const files=Array.from($('fileInput').files),errors=[];let added=0;const encoding=$('encoding').value;lock(true);$('startBtn').disabled=true;try{for(const file of files){if(docs.length>=50){errors.push(file.name+'：題庫已滿 50 篇');continue;}if(!/\.(txt|md)$/i.test(file.name)){errors.push(file.name+'：僅支援 TXT／MD');continue;}if(file.size>500000){errors.push(file.name+'：檔案過大');continue;}try{const raw=new TextDecoder(encoding,{fatal:true}).decode(await file.arrayBuffer()).replace(/^\uFEFF/,''),text=(/\.md$/i.test(file.name)?stripMarkdown(raw):raw).trim(),count=chars(text).length;if(!count||count>MAX_DOC||text.length>80000){errors.push(file.name+'：文章空白或超過 8,000 字');continue;}const doc={id:uid(),name:file.name.replace(/\.(txt|md)$/i,'').slice(0,100)||'未命名文章',text};docs.push(doc);selected=doc.id;added++;}catch(e){errors.push(file.name+'：讀取失敗，請確認編碼是否應選 Big5');}}}finally{$('fileInput').value='';reset();renderDocs();save();tell('已匯入 '+added+' 篇文章。'+errors.join('；'));}};
-$('exportBtn').onclick=()=>{const copy=document.documentElement.cloneNode(true),bundle={id:uid(),docs};copy.querySelector('#embeddedData').textContent=JSON.stringify(bundle).replace(/</g,'\\u003c');copy.querySelector('#reference').replaceChildren();copy.querySelector('#typing').textContent='';copy.querySelector('#articleText').textContent='';copy.querySelector('#articleName').setAttribute('value','');copy.querySelector('#historyBody').replaceChildren();copy.querySelector('#diff').replaceChildren();copy.querySelector('#inputMirror').replaceChildren();copy.querySelector('#counts').textContent='';copy.querySelector('#resultTitle').textContent='';for(const id of ['netSpeed','grossSpeed','liveNet','liveGross'])copy.querySelector('#'+id).textContent='0.0';copy.querySelector('#accuracy').textContent='0%';copy.querySelector('#liveAccuracy').textContent='—';copy.querySelector('#liveClock').textContent='03:00';copy.querySelector('#liveCounts').textContent='尚未輸入';copy.querySelector('#editor').removeAttribute('open');const blob=new Blob(['<!DOCTYPE html>\n'+copy.outerHTML],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='中打測速_防背題.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);tell('已下載含 '+docs.length+' 篇文章的 HTML。用瀏覽器開啟即可使用；不包含練習紀錄。');};
-$('clearHistory').onclick=()=>{if(confirm('清除所有練習紀錄？')){history=[];save();renderHistory();}};
+$('importBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=async()=>{const files=Array.from($('fileInput').files),errors=[];let added=0;const encoding=$('encoding').value;lock(true);$('startBtn').disabled=true;try{for(const file of files){if(docs.length>=50){errors.push(file.name+ui('：題庫已滿 50 篇'));continue;}if(!/\.(txt|md)$/i.test(file.name)){errors.push(file.name+ui('：僅支援 TXT／MD'));continue;}if(file.size>500000){errors.push(file.name+ui('：檔案過大'));continue;}try{const raw=new TextDecoder(encoding,{fatal:true}).decode(await file.arrayBuffer()).replace(/^\uFEFF/,''),text=(/\.md$/i.test(file.name)?stripMarkdown(raw):raw).trim(),count=chars(text).length;if(!count||count>MAX_DOC||text.length>80000){errors.push(file.name+ui('：文章空白或超過 8,000 字'));continue;}const doc={id:uid(),name:file.name.replace(/\.(txt|md)$/i,'').slice(0,100)||ui('未命名文章'),text};docs.push(doc);selected=doc.id;added++;}catch(e){errors.push(file.name+ui('：讀取失敗，請確認編碼是否應選 Big5'));}}}finally{$('fileInput').value='';reset();renderDocs();save();tell(ui('已匯入 ')+added+ui(' 篇文章。')+errors.join('；'));}};
+$('clearHistory').onclick=()=>{if(confirm(ui('清除所有練習紀錄？'))){history=[];save();renderHistory();}};
 $('fontDecBtn').onclick=()=>stepFontSize(-1);
 $('fontIncBtn').onclick=()=>stepFontSize(1);
 $('fontLabelBtn').onclick=()=>{uiPrefs.fontSize=21;applyUiPrefs();save();};
@@ -1294,11 +1730,11 @@ $('fsFontIncBtn').onclick=()=>{stepFontSize(1);$('typing').focus();};
 $('fsThemeBtn').onclick=()=>{const next=THEMES[(THEMES.indexOf(uiPrefs.theme)+1)%THEMES.length];setTheme(next);$('typing').focus();};
 document.querySelectorAll('[data-theme-btn]').forEach(btn=>{btn.onclick=()=>setTheme(btn.dataset.themeBtn);});
 $('practiceWeakBtn').onclick=generateWeaknessDoc;
-$('clearWeakBtn').onclick=()=>{if(confirm('清除所有常錯字弱點統計？')){weakness={};save();renderWeakness();}};
+$('clearWeakBtn').onclick=()=>{if(confirm(ui('清除所有常錯字弱點統計？'))){weakness={};save();renderWeakness();}};
 
 /* ===== 多人即時賽車對戰（零伺服器：內建精簡 MQTT over WSS + BroadcastChannel 雙通道同步） ===== */
 const MP_COLORS=['#148f77','#d9534f','#2980b9','#e67e22','#8e44ad','#16a085','#c0392b','#2c3e50','#d4ac0d','#27ae60'];
-const MP_BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const MP_BROKERS=['wss://broker.emqx.io:8084/mqtt'];
 const mp={
   active:false,racing:false,isHost:false,room:'',myId:'p-'+Math.random().toString(36).slice(2,9),
   myColor:MP_COLORS[Math.floor(Math.random()*MP_COLORS.length)],
@@ -1324,7 +1760,7 @@ function mpConnectTransport(roomCode){
   mpDisconnectTransport();
   mp.room=roomCode;
   mp.wsConnected=false;
-  mpSetStatus('🔄 正在連線至即時對戰房間 '+roomCode+'…');
+  mpSetStatus(ui('🔄 正在連線至即時對戰房間 ')+roomCode+'…');
   if(typeof BroadcastChannel==='function'){
     try{
       mp.bc=new BroadcastChannel('typing-room-mp:'+roomCode);
@@ -1359,7 +1795,7 @@ function mpConnectTransport(roomCode){
             mpSendPacket([0x82,...mpEncLen(subPl.length),...subPl]);
             clearInterval(mp.pingTimer);
             mp.pingTimer=setInterval(()=>mpSendPacket([0xC0,0]),20000);
-            mpSetStatus('✅ 已連線！房號：'+mp.room+'（跨裝置與同機分頁皆可即時同步）');
+            mpSetStatus(ui('✅ 已連線！房號：')+mp.room+ui('（跨裝置與同機分頁皆可即時同步）'));
             mpEmit({type:'hello'});
           }else if(type===3){
             const tLen=(buf[off]<<8)|buf[off+1];
@@ -1376,10 +1812,10 @@ function mpConnectTransport(roomCode){
         mp.wsConnected=false;
         clearInterval(mp.pingTimer);
         if(!opened&&idx+1<MP_BROKERS.length){tryBroker(idx+1);}
-        else{mpSetStatus('⚠️ 雲端通道暫時斷線，已改用本機分頁同步（同瀏覽器仍可對戰）。');}
+        else{mpSetStatus(ui('⚠️ 雲端通道暫時斷線，已改用本機分頁同步（同瀏覽器仍可對戰）。'));}
       };
     }catch(e){
-      mpSetStatus('⚠️ 目前離線中，僅支援同瀏覽器多開分頁對戰。');
+      mpSetStatus(ui('⚠️ 目前離線中，僅支援同瀏覽器多開分頁對戰。'));
     }
   };
   tryBroker(mp.brokerIdx);
@@ -1400,7 +1836,7 @@ function mpDisconnectTransport(){
 }
 function mpEmit(payload){
   if(!mp.active||!mp.room)return;
-  const msg=Object.assign({mid:mp.myId+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6),from:mp.myId,nick:mpNick||'匿名賽車手',color:mp.myColor,isHost:mp.isHost,ts:Date.now()},payload);
+  const msg=Object.assign({mid:mp.myId+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6),from:mp.myId,nick:mpNick||ui('匿名賽車手'),color:mp.myColor,isHost:mp.isHost,ts:Date.now()},payload);
   mp.seenMids.add(msg.mid);
   if(mp.seenMids.size>400){mp.seenMids.clear();mp.seenMids.add(msg.mid);}
   if(mp.bc){try{mp.bc.postMessage(msg);}catch(e){}}
@@ -1408,7 +1844,7 @@ function mpEmit(payload){
 }
 function mpSetStatus(s){$('mpStatusMsg').textContent=s;}
 function mpEnsurePlayer(id,nick,color,isHost){
-  const cur=mp.players.get(id)||{id,nick:nick||'匿名',color:color||MP_COLORS[0],isHost:Boolean(isHost),typed:0,progress:0,net:0,accuracy:0,finished:false,elapsed:0,seen:Date.now()};
+  const cur=mp.players.get(id)||{id,nick:nick||ui('匿名'),color:color||MP_COLORS[0],isHost:Boolean(isHost),typed:0,progress:0,net:0,accuracy:0,finished:false,elapsed:0,seen:Date.now()};
   if(nick)cur.nick=nick;if(color)cur.color=color;if(typeof isHost==='boolean')cur.isHost=isHost;
   cur.seen=Date.now();mp.players.set(id,cur);return cur;
 }
@@ -1441,7 +1877,7 @@ function mpGenRoomCode(){
   return s;
 }
 function mpEnterRoom(roomCode,asHost){
-  mpNick=($('mpNickInput').value||'').trim().slice(0,16)||'賽車手'+Math.floor(100+Math.random()*900);
+  mpNick=($('mpNickInput').value||'').trim().slice(0,16)||ui('賽車手')+Math.floor(100+Math.random()*900);
   $('mpNickInput').value=mpNick;save();
   mp.active=true;mp.racing=false;mp.isHost=asHost;mp.players.clear();mp.seenMids.clear();
   mpEnsurePlayer(mp.myId,mpNick,mp.myColor,asHost);
@@ -1461,8 +1897,11 @@ function mpLeaveRoom(){
   $('mpCountdown').hidden=true;
   if($('mpPodiumModal').open)$('mpPodiumModal').close();
   $('mpPaneEntry').hidden=false;$('mpPaneLobby').hidden=true;
-  mpSetStatus('已離開對戰房間。');
-  if(busy())reset();
+  mpSetStatus(ui('已離開對戰房間。'));
+  if(mp.practice){
+    ({mode,autoDoc,duration}=mp.practice);mp.practice=null;
+    reset();renderDocs();save();
+  }else if(busy())reset();
 }
 function mpSortedPlayers(){
   return Array.from(mp.players.values()).sort((a,b)=>{
@@ -1473,14 +1912,14 @@ function mpSortedPlayers(){
 }
 function mpRenderLobby(){
   const list=Array.from(mp.players.values());
-  $('mpPlayerCount').textContent=list.length+' 人';
+  $('mpPlayerCount').textContent=list.length+ui(' 人');
   const wrap=$('mpLobbyPlayers');wrap.replaceChildren();
   const frag=document.createDocumentFragment();
   for(const p of list){
     const div=document.createElement('div');div.className='mp-player-chip';
     div.innerHTML=mpCarSvg(p.color)+'<div style="min-width:0;flex:1"><div class="mp-player-name"></div></div><span class="mp-badge'+(p.isHost?' host':'')+'"></span>';
-    div.querySelector('.mp-player-name').textContent=p.nick+(p.id===mp.myId?'（你）':'');
-    div.querySelector('.mp-badge').textContent=p.isHost?'👑 房主':'🎮 挑戰者';
+    div.querySelector('.mp-player-name').textContent=p.nick+(p.id===mp.myId?ui('（你）'):'');
+    div.querySelector('.mp-badge').textContent=p.isHost?ui('👑 房主'):ui('🎮 挑戰者');
     frag.append(div);
   }
   wrap.append(frag);
@@ -1498,8 +1937,8 @@ function mpRenderTrack(){
     pill.innerHTML='<span class="mp-rank-pos"></span><span class="mp-rank-dot"></span><span class="mp-rank-name"></span><span class="mp-rank-chars"></span>';
     pill.querySelector('.mp-rank-pos').textContent=rankStr;
     pill.querySelector('.mp-rank-dot').style.background=p.color;
-    pill.querySelector('.mp-rank-name').textContent=p.nick+(p.id===mp.myId?'(你)':'');
-    pill.querySelector('.mp-rank-chars').textContent=(p.typed||0)+' 字'+doneMark;
+    pill.querySelector('.mp-rank-name').textContent=p.nick+(p.id===mp.myId?ui('(你)'):'');
+    pill.querySelector('.mp-rank-chars').textContent=(p.typed||0)+ui(' 字')+doneMark;
     frag.append(pill);
   });
   wrap.append(frag);
@@ -1508,17 +1947,19 @@ function mpBuildRacePayload(){
   const rMode=$('mpRaceMode').value, rDur=Number($('mpDuration').value)||180, rLen=Number($('mpWordLen').value)||400;
   let text='', title='';
   if(rMode==='custom'){
-    text=($('mpCustomText').value||'').trim();
-    if(!chars(text).length){alert('請先貼上比賽文章，或切換為防背題短句題型。');return null;}
-    title='多人對戰｜自訂文章飆速';
+    text=convertArticle(($('mpCustomText').value||'').trim(),scriptChoice);
+    if(!chars(text).length){alert(ui('請先貼上比賽文章，或切換為防背題短句題型。'));return null;}
+    title=ui('多人對戰｜自訂文章飆速');
   }else{
     const prevTier=genConfig.tier, prevLen=genConfig.length;
     genConfig.tier=rMode;genConfig.length=rLen;
+    const before=autoDoc;
     const g=generateAutoDoc();
+    autoDoc=before;
     genConfig.tier=prevTier;genConfig.length=prevLen;
-    text=g.text;title='多人對戰｜'+g.name;
+    text=g.text;title=ui('多人對戰｜')+g.name;
   }
-  return {type:'start',raceId:'r-'+Date.now().toString(36),text,title,duration:rDur,startAt:Date.now()+3200};
+  return {type:'start',raceId:'r-'+Date.now().toString(36),text,title,script:scriptChoice,duration:rDur,startAt:Date.now()+3200};
 }
 function mpHostLaunchRace(){
   if(!mp.active||!mp.isHost)return;
@@ -1534,13 +1975,14 @@ function mpStartLocalCountdown(payload){
   clearInterval(mp.cdTimer);
   if($('mpModal').open)$('mpModal').close();
   if($('mpPodiumModal').open)$('mpPodiumModal').close();
-  mp.racing=true;mp.raceId=payload.raceId;mp.raceTitle=payload.title;mp.raceDuration=payload.duration||180;
+  if(!mp.racing)mp.practice={mode,autoDoc,duration};
+  mp.script=payload.script;mp.racing=true;mp.raceId=payload.raceId;mp.raceTitle=payload.title;mp.raceDuration=payload.duration||180;
   for(const p of mp.players.values()){p.typed=0;p.progress=0;p.net=0;p.accuracy=0;p.finished=false;p.elapsed=0;}
   mode='auto';
   autoDoc={id:payload.raceId,name:payload.title,text:payload.text,sentenceCount:payload.text.split('。').filter(Boolean).length,domainCount:DOMAINS.length};
   duration=mp.raceDuration;updateDurationUI();
   reset(true);renderDocs();
-  $('mpTrackRoomLabel').textContent='🏁 房號 '+mp.room;
+  $('mpTrackRoomLabel').textContent=ui('🏁 房號 ')+mp.room;
   document.body.classList.add('test-mode','mp-racing');
   mpRenderTrack();
   $('mpCountdown').hidden=false;
@@ -1549,11 +1991,11 @@ function mpStartLocalCountdown(payload){
     if(leftMs>200){
       const n=Math.ceil(leftMs/1000);
       $('mpCountdownNum').textContent=String(Math.min(3,Math.max(1,n)));
-      $('mpCountdownSub').textContent='房號 '+mp.room+' · 準備起跑！（點一下畫面可切換全螢幕）';
+      $('mpCountdownSub').textContent=ui('房號 ')+mp.room+ui(' · 準備起跑！（點一下畫面可切換全螢幕）');
     }else{
       clearInterval(mp.cdTimer);
       $('mpCountdownNum').textContent='GO!';
-      $('mpCountdownSub').textContent='開始衝刺！';
+      $('mpCountdownSub').textContent=ui('開始衝刺！');
       setTimeout(()=>{
         $('mpCountdown').hidden=true;
         arm();
@@ -1593,7 +2035,7 @@ function mpOnLocalFinish(result,seconds){
   mpRenderPodium();
   $('mpRematchBtn').hidden=!mp.isHost;
   $('mpPodiumWaitMsg').hidden=mp.isHost;
-  $('mpPodiumSub').textContent='房號 '+mp.room+' · '+mp.raceTitle;
+  $('mpPodiumSub').textContent=ui('房號 ')+mp.room+' · '+mp.raceTitle;
   if(!$('mpPodiumModal').open)$('mpPodiumModal').showModal();
 }
 function mpRenderPodium(){
@@ -1603,16 +2045,16 @@ function mpRenderPodium(){
   list.slice(0,3).forEach((p,idx)=>{
     const card=document.createElement('div');card.className='mp-podium-item'+(idx===0?' rank1':'');
     card.innerHTML='<div class="mp-podium-medal">'+medals[idx]+'</div>'+mpCarSvg(p.color)+'<div class="mp-player-name"></div><div class="mp-podium-speed"></div><div class="small"></div>';
-    card.querySelector('.mp-player-name').textContent=p.nick+(p.id===mp.myId?'（你）':'');
-    card.querySelector('.mp-podium-speed').textContent=p.net.toFixed(1)+' 字/分';
-    card.querySelector('.small').textContent=p.finished?('正確率 '+p.accuracy.toFixed(1)+'% · '+formatTime(p.elapsed)):('競速中 '+p.progress.toFixed(0)+'%');
+    card.querySelector('.mp-player-name').textContent=p.nick+(p.id===mp.myId?ui('（你）'):'');
+    card.querySelector('.mp-podium-speed').textContent=p.net.toFixed(1)+ui(' 字/分');
+    card.querySelector('.small').textContent=p.finished?(ui('正確率 ')+p.accuracy.toFixed(1)+'% · '+formatTime(p.elapsed)):(ui('競速中 ')+p.progress.toFixed(0)+'%');
     top3.append(card);
   });
   list.slice(3).forEach((p,idx)=>{
     const row=document.createElement('div');row.className='mp-player-chip';
     row.innerHTML='<strong>#'+(idx+4)+'</strong>'+mpCarSvg(p.color)+'<div class="mp-player-name" style="flex:1"></div><span class="small"></span>';
-    row.querySelector('.mp-player-name').textContent=p.nick+(p.id===mp.myId?'（你）':'');
-    row.querySelector('.small').textContent=p.net.toFixed(1)+' 字/分 · '+(p.finished?p.accuracy.toFixed(1)+'%':'競速中');
+    row.querySelector('.mp-player-name').textContent=p.nick+(p.id===mp.myId?ui('（你）'):'');
+    row.querySelector('.small').textContent=p.net.toFixed(1)+ui(' 字/分 · ')+(p.finished?p.accuracy.toFixed(1)+'%':ui('競速中'));
     rest.append(row);
   });
 }
@@ -1630,26 +2072,26 @@ $('mpRaceMode').onchange=()=>{
 $('mpCreateBtn').onclick=()=>mpEnterRoom(mpGenRoomCode(),true);
 $('mpJoinBtn').onclick=()=>{
   const code=($('mpRoomInput').value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
-  if(code.length<4){mpSetStatus('請輸入正確的房號（例如 6 碼英數字）。');return;}
+  if(code.length<4){mpSetStatus(ui('請輸入正確的房號（例如 6 碼英數字）。'));return;}
   mpEnterRoom(code,false);
 };
 $('mpCopyCodeBtn').onclick=$('mpLobbyCode').onclick=()=>{
-  navigator.clipboard?.writeText(mp.room).then(()=>mpSetStatus('📋 已複製房號：'+mp.room)).catch(()=>mpSetStatus('房號：'+mp.room));
+  navigator.clipboard?.writeText(mp.room).then(()=>mpSetStatus(ui('📋 已複製房號：')+mp.room)).catch(()=>mpSetStatus(ui('房號：')+mp.room));
 };
 $('mpCopyLinkBtn').onclick=()=>{
   const url=location.href.split('?')[0]+'?room='+mp.room;
-  navigator.clipboard?.writeText(url).then(()=>mpSetStatus('🔗 已複製邀請連結！朋友點開即可直接加入。')).catch(()=>mpSetStatus('邀請連結：'+url));
+  navigator.clipboard?.writeText(url).then(()=>mpSetStatus(ui('🔗 已複製邀請連結！朋友點開即可直接加入。'))).catch(()=>mpSetStatus(ui('邀請連結：')+url));
 };
 $('mpStartRaceBtn').onclick=mpHostLaunchRace;
 $('mpRematchBtn').onclick=mpHostLaunchRace;
 $('mpLeaveBtn').onclick=mpLeaveRoom;
-$('mpTrackLeaveBtn').onclick=()=>{if(!confirm('要離開目前的多人對戰房間嗎？'))return;mpLeaveRoom();};
+$('mpTrackLeaveBtn').onclick=()=>{if(!confirm(ui('要離開目前的多人對戰房間嗎？')))return;mpLeaveRoom();};
 $('mpPodiumLeaveBtn').onclick=mpLeaveRoom;
 $('mpCountdown').onclick=()=>{if(!document.fullscreenElement&&document.documentElement.requestFullscreen){try{document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}}};
 $('mpPodiumCloseBtn').onclick=()=>$('mpPodiumModal').close();
 window.addEventListener('beforeunload',e=>{if(mp.active)mpEmit({type:'leave'});if(state==='running'){e.preventDefault();e.returnValue='';}});
 applyUiPrefs();generateAutoDoc();reset();renderDocs();renderHistory();renderWeakness();save();
-(()=>{const r=new URLSearchParams(location.search).get('room');if(r){$('mpRoomInput').value=r.toUpperCase().slice(0,8);$('mpNickInput').value=mpNick||'';$('mpModal').showModal();mpSetStatus('已帶入邀請房號 '+r.toUpperCase()+'，填寫暱稱後按「加入房間」即可參賽！');}})();
+(()=>{const r=new URLSearchParams(location.search).get('room');if(r){$('mpRoomInput').value=r.toUpperCase().slice(0,8);$('mpNickInput').value=mpNick||'';$('mpModal').showModal();mpSetStatus(ui('已帶入邀請房號 ')+r.toUpperCase()+ui('，填寫暱稱後按「加入房間」即可參賽！'));}})();
 </script>
 
 
@@ -1690,14 +2132,14 @@ applyUiPrefs();generateAutoDoc();reset();renderDocs();renderHistory();renderWeak
       id: 'Hanya kunjungan halaman daring', vi: 'Chỉ đếm lượt xem trực tuyến', th: 'นับเฉพาะการเข้าชมหน้าออนไลน์'
     };
     function notice() {
-      const status = document.getElementById('updateStatus');
+      const status = document.getElementById('credits');
       if (!status) return;
       const note = document.createElement('small');
       note.dir = 'auto';
       note.style.display = 'block';
       note.style.overflowWrap = 'anywhere';
       function translate() {
-        const lang = document.documentElement.lang.replace(/^zh-Hant.*$/, 'zh-TW').replace(/^zh-Hans.*$/, 'zh-CN');
+        const lang = document.documentElement.lang;
         note.textContent = (labels[lang] || labels.en) + ' · GoatCounter';
       }
       translate();
@@ -1708,68 +2150,94 @@ applyUiPrefs();generateAutoDoc();reset();renderDocs();renderHistory();renderWeak
     else notice();
   })();
   </script>
-<dialog id="appGuide" aria-labelledby="appVersion"><button type="button" id="closeGuide" aria-label="關閉">×</button><div class="app-release"><b id="appVersion"></b> <button type="button" id="update" hidden>Check for updates and install</button><div id="updateStatus" role="status"></div></div></dialog>
 <script>
-// Keep the current session intact. New files take effect on the next launch.
+// Download the pristine artifact, never the running editor.
 (() => {
-  const APP_VERSION = 'v007';
-  const labels = {
-  "zh-TW": ["使用說明","檢查更新並安裝","檢查中…","已是最新版。","新版已下載，下次開啟時生效。","更新失敗，請確認連線後再試。","連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。","主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。","離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。"]
-};
-  const el = id => document.getElementById(id);
-  const help = el('appHelp');
-  const button = el('update');
-  const status = el('updateStatus');
-  const language = () => 'zh-TW';
-  function text() {
-    const code = language();
-    return labels[code] || labels[code.split('-')[0]] ||
-      (/^zh/i.test(code) ? labels[/Hans|CN/i.test(code) ? 'zh-CN' : 'zh-TW'] : labels.en);
-  }
-  const installedMode = navigator.standalone === true ||
-  (typeof matchMedia === 'function' && matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches);
-  let message;
-  function render() {
-    const t = text();
-    help.setAttribute('aria-label', t[0]);
-    el('appVersion').textContent = APP_VERSION;
-    button.textContent = t[1];
-    status.textContent = t[message] || (location.protocol === 'file:' ? t[8] : installedMode && "serviceWorker" in navigator ? t[7] : t[6]);
+  const APP_VERSION = 'v008';
+  const el=id=>document.getElementById(id);
+  const help=el('appHelp'), button=el('update'), status=el('updateStatus'), link=el('download');
+  const installedMode=navigator.standalone===true || matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches;
+  let message='';
+  function render(){
+    help.setAttribute('aria-label',ui('使用說明'));
+    el('appVersion').textContent=APP_VERSION;
+    status.textContent=ui(button.hidden?'連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。':'主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。');
+    el('updateResult').textContent=ui(message);
   }
   render();
-  help.onclick = () => { render(); el('appGuide').showModal(); };
-  el('closeGuide').onclick = () => el('appGuide').close();
-  if (location.protocol === 'file:' || !('serviceWorker' in navigator)) return;
-  const workers = navigator.serviceWorker;
-  workers.register('./sw.js', {updateViaCache:'none'}).catch(() => { message = 5; render(); });
-  // On a first, uncontrolled visit the network has already supplied this page.
-  if (!workers.controller) {
-    workers.ready.then(reg => reg.active.postMessage(installedMode ? 'prime-installed' : 'prime-browser'))
-      .catch(()=>{});
+  document.addEventListener('interfacechange',render);
+  help.onclick=()=>{render();el('appGuide').showModal()};
+  el('closeGuide').onclick=()=>el('appGuide').close();
+
+  // ONLINE:source
+  const sourceURL=new URL(link.href);
+  if(!sourceURL.searchParams.has('__assets'))sourceURL.searchParams.set('__assets',installedMode?'installed':'browser');
+  async function getBlank(){
+    const response=await fetch(sourceURL,{cache:'no-store',referrerPolicy:'no-referrer'});
+    if(!response.ok)throw Error('Missing file');
+    const text=await response.text();
+    if(!text.includes("const APP_VERSION = '"+APP_VERSION+"';") || !text.includes('id="standalone"') || !text.includes('<script id="embeddedData" type="application/json">{"id":"typing-room-v2","docs":[]}</'+'script>'))throw Error('Version mismatch');
+    return text;
   }
-  button.hidden = !installedMode;
-  button.onclick = async () => {
-    if (button.disabled) return;
-    button.disabled = true;
-    message = 2;
-    render();
-    const channel = new MessageChannel();
-    let timeout;
-    try {
-      const version = await new Promise((resolve, reject) => {
-        timeout = setTimeout(reject, 30000);
-        channel.port1.onmessage = e => resolve(e.data);
-        workers.ready.then(reg => reg.active.postMessage('check-and-update', [channel.port2])).catch(reject);
-      });
-      message = !Number.isInteger(version) ? 5 : version > Number(APP_VERSION.slice(1)) ? 4 : 3;
-    } catch { message = 5; }
-    finally {
-      clearTimeout(timeout);
-      channel.port1.close();
-      button.disabled = false;
-      render();
+  // END:source
+  let pending;
+  function prepare(){
+    pending??=getBlank().catch(()=>{pending=null;return null});
+    return pending;
+  }
+  prepare();
+  async function download(withArticles){
+    const target=el('saveStatus');
+    const blank=await prepare();
+    if(!blank){
+      target.textContent=ui('目前版本的離線檔尚未備妥。請確認連線後再試。');
+      if(!el('appGuide').open)tell(target.textContent);
+      return;
     }
+    target.textContent='';
+    const file=withArticles?blank.replace(/(<script id="embeddedData" type="application\/json">)[^<]*/,(_,tag)=>
+      tag+JSON.stringify({id:uid(),docs}).replaceAll('<','\\u003c')):blank;
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([file],{type:'text/html;charset=utf-8'}));
+    a.download='typingTest-'+APP_VERSION+(withArticles?'-articles':'')+'.html';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    if(withArticles)tell(ui('已匯出題庫，檔案包含自訂文章，不含練習紀錄。'));
+  }
+  link.download='typingTest-'+APP_VERSION+'.html';
+  link.onclick=e=>{e.preventDefault();download(false)};
+  el('exportBtn').onclick=()=>download(true);
+  document.addEventListener('keydown',e=>{
+    if(e.defaultPrevented || e.altKey || e.shiftKey || e.ctrlKey===e.metaKey || e.key.toLowerCase()!=='s')return;
+    e.preventDefault();
+    if(!e.repeat)download(false);
+  },true);
+  // ONLINE:update
+  if(location.protocol==='file:' || !('serviceWorker' in navigator))return;
+  const workers=navigator.serviceWorker;
+  workers.register('./sw.js',{updateViaCache:'none'}).then(()=>{
+    button.hidden=!installedMode;
+    render();
+    if(!workers.controller)workers.ready.then(reg=>reg.active.postMessage(installedMode?'prime-installed':'prime-browser'));
+  }).catch(()=>{message='無法啟用離線快取。';render()});
+  button.onclick=async()=>{
+    if(button.disabled)return;
+    button.disabled=true;
+    message='檢查中…';render();
+    const channel=new MessageChannel();
+    let timeout;
+    try{
+      const version=await new Promise((resolve,reject)=>{
+        timeout=setTimeout(reject,30000);
+        channel.port1.onmessage=e=>resolve(e.data);
+        workers.ready.then(reg=>reg.active.postMessage('check-and-update',[channel.port2])).catch(reject);
+      });
+      if(!Number.isInteger(version))throw Error();
+      message=version>Number(APP_VERSION.slice(1))?'新版已下載，下次開啟時生效。':'已是最新版。';
+    }catch{message='更新失敗，請確認連線後再試。'}
+    finally{clearTimeout(timeout);channel.port1.close();button.disabled=false;render()}
   };
+  // END:update
 })();
 </script>
 </body></html>

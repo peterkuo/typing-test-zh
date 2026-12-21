@@ -205,7 +205,7 @@
   }
 };
   const language=()=>{
-    const code='zh-TW';
+    const code=document.documentElement.lang;
     return messages[code] ? code : /^zh/i.test(code) ? (/Hans|CN/i.test(code)?'zh-CN':'zh-TW') : messages[code.split('-')[0]] ? code.split('-')[0] : 'en';
   };
   const target=document.getElementById('appGuide');
@@ -243,7 +243,7 @@
       meta.append(tag,stamp);
       const path = './history/'+version+'.html';
       const open = make('a',words.openPast);
-      open.href = path+'?lang='+encodeURIComponent(lang);
+      open.href = path+'?lang='+encodeURIComponent(document.documentElement.dataset.nameLanguage || lang);
       open.target = '_blank';
       open.rel = 'noopener noreferrer';
       const download = make('a',words.savePast);
@@ -293,7 +293,7 @@
     if(panel.open)render();
   }
   translate();
-  document.getElementById('langSelect')?.addEventListener('change',translate);
+  document.addEventListener('interfacechange',translate);
   new MutationObserver(translate)
     .observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();

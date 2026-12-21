@@ -4,7 +4,7 @@
 
 ## 1. 專案定位與核心原則
 
-- **零建置、單檔離線架構**：整個應用是一個完全自包含的單一 HTML 檔案（純 HTML + CSS + Vanilla JS，無 bundler、無 npm 依賴、無外部 JS 框架）。請盡量維持「雙擊 HTML 即可離線開啟」的特性。
+- 先讀相鄰 webapp-kit 的共用規範與交接，依兩階段授權、收件匣和鎖定流程操作。打字以電腦和實體鍵盤為主。介面支援繁簡中文，分頁與安裝名稱支援 18 語。題文字形、介面語言各自保存，不轉換計分輸入。
 - **防背題＋注音友善**：預設不使用固定範例文章，而是透過 24 大領域的動賓搭配與 11 種中文語法句型即時組句，確保注音輸入法（新注音／自然輸入法等）的上下文自動選字正常運作。
 - **錯一字不連鎖判錯**：計分核心採用前綴最小編輯距離序列對齊（`align()`），容許替換、漏字、多字後自動重新接回原文。
 - **全螢幕零外層捲動**：測驗模式（`body.test-mode`）嚴格鎖定 `100dvh; overflow: hidden;`，確保頂端統計列、多人即時排行條、雙欄文章與輸入區、頁尾控制列同時可見。
@@ -19,11 +19,11 @@
 | `AGENTS.md` | 本文件（AI 接手架構與修改注意事項） |
 | `LICENSE` | MIT 授權條款 |
 
-> **重要同步規則**：`index.html` 與 `中打測速_防背題.html` 目前內容完全一致。修改功能後請務必同步兩份檔案（例如改完 `中打測速_防背題.html` 後直接複製覆蓋 `index.html`）。
+> 不再手抄首頁。index.html 為來源，opencc.js 與 simplified.js 提供轉換及獨立簡體詞庫。首頁及授權、產製工具或相依有改動時執行 node tools/prepare-preview.mjs，同步產生 typingTest.html 與中打測速_防背題.html。兩者必須相同，不含線上服務。提交時包含兩份。發布前驗證已測的預覽號，禁止另加版。
 
 ## 3. 單檔內部架構地圖
 
-整個程式集中在單一 HTML 檔中，由上而下分為五大區塊：
+主要操作在 index.html，歷史選單在 versions.js，安裝與瀏覽器快取在 sw.js。
 
 ### A. 樣式與主題系統（`<style>`）
 - **共用排版幾何（`.text-surface`）**：原文區（`#reference`）、輸入框（`#typing`）與底層錯誤標示鏡像層（`#inputMirror`）共用完全一致的字型、字級（`--type-size`）、行高（`--type-line`）、內距與 `scrollbar-gutter: stable`。**修改其中一個的字體／間距時，三者必須保持同步，否則錯字底線會偏移。**
@@ -31,6 +31,8 @@
 - **專注全螢幕排版**：`body.test-mode` 隱藏頁首、設定區與歷史紀錄，並以 `flex-direction: column; height: 100dvh` 分配空間；多人對戰時加上 `body.mp-racing` 顯示頂端單列即時排行條（`#mpRaceTrack`）並隱藏單人「重來」按鈕。
 
 ### B. 詞頻語法短句生成引擎
+
+- 以下為繁體邏輯。簡體使用 simplified.js 的獨立搭配、句型與 jieba 詞頻，來源與授權見 docs/RIGHTS.md。修改資料須重新比對來源與測試，禁止拿繁體排序或轉換結果替代簡體語料。
 - `SHARED`：共用時間詞、助動詞、副詞（含成語）、因果／轉折／條件／目的連接詞。
 - `DOMAINS`（24 個領域）與 `EXTRA_POOLS`（進階詞彙擴充層）：每個領域包含 `group`（`work` / `life` / `growth` / `society` / `humanities`）、`subjects`、`actions`（`{ v: [...], o: [...] }` 動賓搭配群組）、`causes`、`goals`、`outcomes`。
 - `pickWeighted(list, profile, avoid)`：依 `zipf` / `balanced` / `uniform` 權重抽樣，並對近期用過的詞彙降權（`base * 0.03`）避免重複。
@@ -53,7 +55,7 @@
 
 ### E. 零伺服器多人即時對戰（`mp`）
 - **雙通道傳輸**：
-  - 跨裝置：內嵌極簡純 JS **MQTT v3.1.1 over WebSocket**（連線至 `wss://broker.emqx.io:8084/mqtt`，備援 `wss://broker.hivemq.com:8884/mqtt`，主題 `typing-room-zh/v1/<ROOM_CODE>`）。
+  - 跨裝置：內嵌極簡純 JS **MQTT v3.1.1 over WebSocket**（連線至 `wss://broker.emqx.io:8084/mqtt`，無其他雲端備援，斷線時保留同機分頁同步，主題 `typing-room-zh/v1/<ROOM_CODE>`）。
   - 同機離線：`BroadcastChannel('typing-room-mp:<ROOM_CODE>')`。
   - 訊息皆附 `mid` 並透過 `mp.seenMids` 去重。
 - **訊息格式**：`hello`、`ping`、`leave`、`start`（房主廣播動態生成的 `text`、`duration`、`startAt`）、`progress`（廣播 `typed`、`progress`、`net`、`accuracy`、`finished`、`elapsed`）。
@@ -61,24 +63,11 @@
 
 ### F. 本機儲存與統計
 - `localStorage` 鍵值：`typing-room:typing-room-v2`（儲存 `docs`、`selected`、`history`、`mode`、`genConfig`、`duration`、`uiPrefs`、`weakness`、`mpNick`）。
-- 頁面底部附有 GoatCounter 統計腳本（若自行 Fork 部署，記得換成自己的站點代碼或移除）。
+- 只有正式站啟用 GoatCounter。另存工具和含題庫匯出保持分開。不可從執行中的頁面或使用者資料產製空白工具。
 
-## 4. 修改後建議驗證指令
+## 4. 修改後驗證
 
-本專案無需安裝套件，只要本機有 Node.js，改完後執行以下腳本即可一次驗證 JS 語法、DOM ID 完整性與詞句生成品質：
-
-```bash
-node -e '
-const fs = require("fs");
-const html = fs.readFileSync("index.html", "utf8");
-const scripts = [...html.matchAll(/<script(?:[^>]*)>([\s\S]*?)<\/script>/g)];
-const mainScript = scripts[1][1];
-new Function(mainScript);
-const ids = new Set([...mainScript.matchAll(/\$\x27([^\\\x27]+)\x27/g)].map(m => m[1]));
-const missing = [...ids].filter(id => !html.includes(`id="${id}"`) && id !== "mirrorCaret");
-console.log("Syntax OK | Missing IDs:", missing);
-'
-```
+依 README 執行預覽產製、--check、node --test 與 node tools/browser-check.cjs。確認兩個語言設定、組字、成績、三個下載入口與冷啟動。核對歷史隔離與已安裝版本不被瀏覽器更新。實機結果分開記錄。
 
 ## 5. 歡迎魔改方向
 

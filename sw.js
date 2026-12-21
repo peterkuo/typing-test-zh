@@ -2,7 +2,7 @@
 const prefix = 'webapp:' + self.registration.scope + ':';
 const installed = prefix + 'manual';
 const files = [
-  './', './index.html', './versions.js', './manifest.webmanifest',
+  './', './index.html', './versions.js', './opencc.js', './simplified.js', './typingTest.html', './manifest.webmanifest',
   './manifest-zh-TW.webmanifest', './manifest-zh-CN.webmanifest', './manifest-ja.webmanifest',
   './manifest-ko.webmanifest', './manifest-es.webmanifest', './manifest-pt.webmanifest',
   './manifest-fr.webmanifest', './manifest-de.webmanifest', './manifest-it.webmanifest',
@@ -32,10 +32,20 @@ self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
 async function completeHistoryMenu(name) {
   try {
     const cache = await caches.open(name);
-    if (await cache.match('./versions.js')) return;
+    const menu = await cache.match('./versions.js');
     const page = await cache.match('./index.html');
-    if (!page || !(await page.text()).includes('src="./versions.js"')) return;
-    await cache.add(new Request('./versions.js',{cache:'reload'}));
+    if (!page) return;
+    const html=await page.text();
+    if (!menu && html.includes('src="./versions.js"')) await cache.add(new Request('./versions.js',{cache:'reload'}));
+    if (!html.includes('src="./opencc.js"')) return;
+    const missing=[];
+    for (const file of ['./opencc.js','./simplified.js','./typingTest.html']){
+      if (!await cache.match(file)) missing.push(file);
+    }
+    if (!missing.length) return;
+    const offline=await fetch('./typingTest.html',{cache:'no-store'});
+    if (await versionOf(offline.clone()) !== await versionOf(await cache.match('./index.html'))) return;
+    await cache.addAll(missing.map(file=>new Request(file,{cache:'reload'})));
   } catch { /* Offline. Keep the existing release and retry on launch. */ }
 }
 self.addEventListener('activate', event => event.waitUntil((async () => {
