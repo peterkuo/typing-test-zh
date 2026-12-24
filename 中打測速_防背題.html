@@ -6,7 +6,7 @@
 <title>字速練習室｜中打測速（防背題版）</title>
   <meta name="apple-mobile-web-app-title" content="中文打字測速">
   <meta name="application-name" content="中文打字測速">
-    <script>
+      <script>
 document.addEventListener("DOMContentLoaded",()=>{
 
   (() => {
@@ -343,6 +343,10 @@ body { padding-top: calc(env(safe-area-inset-top,0px) + clamp(14px,3svh,32px)) }
 #closeGuide { float: inline-end }
 .app-release { font: 16px/1.5 system-ui; text-align: start; overflow-wrap: anywhere }
 .app-ver-line { display: inline-flex; align-items: baseline; gap: 6px; line-height: 44px; margin-inline-end: 12px; user-select: text }
+.header-ver { display: inline-flex; align-items: baseline; gap: 4px; margin-inline-start: 10px; letter-spacing: 0; font-size: 12px; color: #b9d5cc; user-select: text }
+.header-byline { opacity: .88; user-select: text }
+.share-btn { border: 1px solid #ffffff38; background: #ffffff14; color: #e8f5ef; padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600 }
+.share-btn:hover:not(:disabled) { background: #ffffff28; border-color: #9fd7bd; color: #fff }
 #appVersion { line-height: 44px }
 .app-byline { font-weight: 400; color: #526862; user-select: text }
 #moreApps { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; padding: 6px 2px; color: #206150; font: 600 14px/1.4 system-ui; text-decoration: underline; text-underline-offset: 3px }
@@ -366,7 +370,7 @@ body { padding-top: calc(env(safe-area-inset-top,0px) + clamp(14px,3svh,32px)) }
 
 </head>
 <body>
-<header><div><div class="eyebrow">CHINESE TYPING TEST · ANTI-MEMORIZATION</div><h1>字速練習室</h1><p>每次依詞頻即時組句，沒有固定題庫可背，測出真實中打速度。</p></div><div class="header-tools"><label class="choice">介面語言<select id="langSelect"><option value="auto">自動偵測</option><option value="zh-TW" data-verbatim>繁體中文</option><option value="zh-CN" data-verbatim>简体中文</option></select></label><button type="button" id="appHelp" aria-haspopup="dialog" aria-label="Help">?</button><div class="tool-group" role="group" aria-label="字體大小"><button type="button" class="tool-btn" id="fontDecBtn" title="縮小字體">A-</button><button type="button" class="tool-btn" id="fontLabelBtn" title="重設字體大小">21px</button><button type="button" class="tool-btn" id="fontIncBtn" title="放大字體">A+</button></div><div class="tool-group" role="group" aria-label="色彩主題"><button type="button" class="tool-btn active" data-theme-btn="light">☀️ 明亮</button><button type="button" class="tool-btn" data-theme-btn="eyecare">🌿 護眼</button><button type="button" class="tool-btn" data-theme-btn="dark">🌙 深色</button></div><button type="button" class="mp-entry-btn" id="mpOpenBtn">🏁 多人對戰</button></div></header>
+<header><div><div class="eyebrow">CHINESE TYPING TEST · ANTI-MEMORIZATION<span class="header-ver" dir="ltr"><span id="headerVersion"></span> <span class="header-byline" data-verbatim>by TaiOne</span></span></div><h1>字速練習室</h1><p>每次依詞頻即時組句，沒有固定題庫可背，測出真實中打速度。</p></div><div class="header-tools"><label class="choice">介面語言<select id="langSelect"><option value="auto">自動偵測</option><option value="zh-TW" data-verbatim>繁體中文</option><option value="zh-CN" data-verbatim>简体中文</option></select></label><button type="button" class="share-btn" id="shareAppBtn">🔗 分享</button><button type="button" id="appHelp" aria-haspopup="dialog" aria-label="Help">?</button><div class="tool-group" role="group" aria-label="字體大小"><button type="button" class="tool-btn" id="fontDecBtn" title="縮小字體">A-</button><button type="button" class="tool-btn" id="fontLabelBtn" title="重設字體大小">21px</button><button type="button" class="tool-btn" id="fontIncBtn" title="放大字體">A+</button></div><div class="tool-group" role="group" aria-label="色彩主題"><button type="button" class="tool-btn active" data-theme-btn="light">☀️ 明亮</button><button type="button" class="tool-btn" data-theme-btn="eyecare">🌿 護眼</button><button type="button" class="tool-btn" data-theme-btn="dark">🌙 深色</button></div><button type="button" class="mp-entry-btn" id="mpOpenBtn">🏁 多人對戰</button></div></header>
 <main>
 <div class="live-bar" aria-label="即時測驗統計">
 <div class="live-item"><span class="live-label">剩餘時間<span class="live-state" id="liveState">準備就緒</span></span><span id="liveClock" class="live-value" role="timer" aria-label="即時剩餘時間">03:00</span></div>
@@ -411,7 +415,7 @@ body { padding-top: calc(env(safe-area-inset-top,0px) + clamp(14px,3svh,32px)) }
 </div>
 </div>
 <div id="notice" class="status" role="status" aria-live="polite">已重設，按開始即可重新測驗。</div>
-<section class="card results" id="results" hidden="" tabindex="-1"><div class="row between"><h2>這次的練習成果</h2><span class="small" id="resultTitle"></span></div><div class="stats"><div class="stat"><span>正確字速</span><b id="netSpeed">0.0</b><span>正確字／分</span></div><div class="stat"><span>輸入字速</span><b id="grossSpeed">0.0</b><span>輸入字／分</span></div><div class="stat"><span>正確率</span><b id="accuracy">0%</b><span>漏字也納入計算</span></div><div class="stat"><span>測驗用時</span><b id="elapsed">3:00</b><span id="finishReason">時間到</span></div></div><div class="counts" id="counts"></div><div class="legend"><span><i style="background:#73a78a"></i>正確</span><span><i style="background:#e99e9c"></i>錯字【原→輸入】</span><span><i style="background:#dbc071"></i>多字【＋字】</span><span><i style="background:#b69cd8"></i>漏字【缺：字】</span><span><i style="background:#b4bfbc"></i>尚未輸入</span></div><div id="diff" class="diff" aria-label="逐字對齊結果"></div><p class="small">修正後的最終文字才計分。若文章有重複字句，會選擇修改最少、相同字較多的對齊方式。</p></section>
+<section class="card results" id="results" hidden="" tabindex="-1"><div class="row between"><h2>這次的練習成果</h2><div class="row"><span class="small" id="resultTitle"></span><button type="button" id="shareResultBtn">📤 分享成績</button></div></div><div class="stats"><div class="stat"><span>正確字速</span><b id="netSpeed">0.0</b><span>正確字／分</span></div><div class="stat"><span>輸入字速</span><b id="grossSpeed">0.0</b><span>輸入字／分</span></div><div class="stat"><span>正確率</span><b id="accuracy">0%</b><span>漏字也納入計算</span></div><div class="stat"><span>測驗用時</span><b id="elapsed">3:00</b><span id="finishReason">時間到</span></div></div><div class="counts" id="counts"></div><div class="legend"><span><i style="background:#73a78a"></i>正確</span><span><i style="background:#e99e9c"></i>錯字【原→輸入】</span><span><i style="background:#dbc071"></i>多字【＋字】</span><span><i style="background:#b69cd8"></i>漏字【缺：字】</span><span><i style="background:#b4bfbc"></i>尚未輸入</span></div><div id="diff" class="diff" aria-label="逐字對齊結果"></div><p class="small">修正後的最終文字才計分。若文章有重複字句，會選擇修改最少、相同字較多的對齊方式。</p></section>
 <details class="card details"><summary>怎麼計分？為什麼不會像其他測速軟體「錯一字就錯一大段」？</summary><p>許多傳統中打測速軟體是「按固定位置逐字比對」（第 1 字對第 1 字、第 2 字對第 2 字），只要中間不小心漏打或多打一個字，後面整段文字全部錯位，明明只錯 1 字卻被算錯一整大段，成績瞬間大失真。</p><p>本工具改採「最小編輯距離」逐字序列對齊：自動找出兩邊能重新接起來的相同片段，容許中間出現錯字、漏字或多字。替換、漏字、多字各只算 1 個錯誤，錯一字後立刻接回原文，不會連鎖判錯；同時每次依詞頻即時重組語法短句，沒有固定文章可以背題庫，更能真實反映平常的中文輸入速度。</p><ul><li>正確字速＝對齊後正確字數 ÷ 實際測驗分鐘數。</li><li>輸入字速＝最終輸入字數 ÷ 實際測驗分鐘數。修正掉的字不重複累加。</li><li>正確率＝正確字數 ÷（正確＋錯字＋多字＋漏字）× 100%。完全沒輸入時顯示 0%。</li><li>開啟「自動跟隨」時，前兩行自然往下輸入，之後游標和原文綠框盡量留在各自的第三行。空間不足時會往上調整。取消勾選即可自行捲動。輸入區以紅底標錯字、黃底標多字；漏字用紫色細線標示，原文的漏字則標為紫底。中文輸入法正在組字的部分暫不判錯，其他已確認文字的錯誤標示會持續保留。從原文開頭對齊到最可能的輸入終點；中途跳過的字算漏字，終點以後尚未打到的文章不扣分。同分時，優先選正確字較多、與輸入長度較接近的終點。</li><li>例如原文「今天天氣很好」，輸入「今天天很好」：5 字正確、1 字漏打，正確率 83.3%；後面的「很好」仍算正確。</li><li>原文與輸入區使用相同字型、字級、行高、寬度及捲軸留白。空白、全形空白與換行會自動移除，兩區皆依同一方式折行。標點預設計分；勾選忽略後，原文與已確認的輸入也會移除標點；全形與半形標點在計分時視為不同字。輸入不會自動轉換繁簡體，請依畫面題文輸入。</li><li>可自由選擇 1、3、5、10 分鐘測驗時長；按「開始測驗」會自動切換全螢幕並將原文與輸入區等比排滿畫面，提前交卷依實際用時計算。切換視窗仍繼續計時；輸入法尚未確認的組字不計入，時間到後不能補字。</li><li><strong>每 2～4 句描述一個情境</strong>，從 45 個主題輪流抽選。目標字數不含標點，最後一段會寫完。繁體採小麥注音詞頻，簡體採 jieba 詞頻。輕度加權用平方根，均勻抽樣讓較少見的詞也常有機會出現。勾選「忽略標點符號」即可只打正文。</li><li>支援 UTF-8 或 Big5 純文字 TXT／MD 自訂文章（匯入 `.md` 會自動清除 `#`、`**`、清單、連結網址與程式碼區塊等 Markdown 語法，只保留正文）。每篇最多 8,000 個有效字元、最多 50 篇；每次輸入上限 4,000 個有效字元。</li></ul></details>
 <section class="card history" id="historySection"><div class="row between"><h2>最近練習</h2><button id="clearHistory">清除紀錄</button></div><div class="table-wrap"><table><thead><tr><th>時間</th><th>文章</th><th>正確字／分</th><th>正確率</th><th>用時</th></tr></thead><tbody id="historyBody"></tbody></table></div></section>
 <section class="card weakness" id="weaknessSection" hidden=""><div class="row between"><div><h2 style="margin:0">常錯字統計（弱點分析）</h2><p class="small" id="weakSummary" style="margin:4px 0 0">累計記錄每次測驗中打錯或漏打的字，幫你找出最常卡關的字元。</p></div><div class="row"><button type="button" class="primary" id="practiceWeakBtn">🎯 針對弱點生成加強篇</button><button type="button" id="clearWeakBtn">清除弱點統計</button></div></div><div class="weak-grid" id="weakGrid"></div></section>
@@ -2453,7 +2457,7 @@ applyUiPrefs();generateAutoDoc();reset();renderDocs();renderHistory();renderWeak
 
 // Download the pristine artifact, never the running editor.
 (() => {
-  const APP_VERSION = 'v012';
+  const APP_VERSION = 'v013';
   const el=id=>document.getElementById(id);
   const help=el('appHelp'), button=el('update'), status=el('updateStatus'), link=el('download');
   let message='';
@@ -2461,6 +2465,7 @@ applyUiPrefs();generateAutoDoc();reset();renderDocs();renderHistory();renderWeak
     const cn=document.documentElement.lang==='zh-CN';
     help.setAttribute('aria-label',ui('使用說明'));
     el('appVersion').textContent=APP_VERSION;
+    if(el('headerVersion'))el('headerVersion').textContent=APP_VERSION;
     const moreApps=el('moreApps');
     if(moreApps){
       moreApps.textContent=cn?'查看 TaiOne 的其他应用 ↗':'查看 TaiOne 的其他應用程式 ↗';
@@ -2471,6 +2476,34 @@ applyUiPrefs();generateAutoDoc();reset();renderDocs();renderHistory();renderWeak
   }
   render();
   document.addEventListener('interfacechange',render);
+  const PUBLIC_URL='https://peterkuo.github.io/typing-test-zh/';
+  async function shareContent(title,text){
+    const copyText=text+'\n'+PUBLIC_URL;
+    if(navigator.share){
+      try{
+        await navigator.share({title,text,url:PUBLIC_URL});
+        return;
+      }catch(err){
+        if(err&&err.name==='AbortError')return;
+      }
+    }
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        await navigator.clipboard.writeText(copyText);
+        tell(ui('已複製分享連結與摘要。'));
+        return;
+      }
+    }catch{}
+    window.prompt(ui('請複製以下分享內容：'),copyText);
+  }
+  if(el('shareAppBtn'))el('shareAppBtn').onclick=()=>shareContent(
+    ui('字速練習室｜中打測速（防背題版）'),
+    ui('每次依詞頻即時組句，沒有固定題庫可背，來測測你的真實中文打字速度！')
+  );
+  if(el('shareResultBtn'))el('shareResultBtn').onclick=()=>shareContent(
+    ui('字速練習室測驗成績'),
+    ui('字速練習室測驗成績：正確字速 ')+el('netSpeed').textContent+ui(' 字／分、正確率 ')+el('accuracy').textContent+ui('、用時 ')+el('elapsed').textContent
+  );
   help.onclick=()=>{render();el('appGuide').showModal()};
   el('closeGuide').onclick=()=>el('appGuide').close();
 

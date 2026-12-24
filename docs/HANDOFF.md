@@ -1,5 +1,14 @@
 # 中打測速交接
 
+## v013 R053 分享按鈕、頁首版號署名與輕量圖示（2026-12-25）
+- 授權與範圍：使用者授權依判斷開工實作、Git 提交、GitHub Pages 發布並收尾。本機保留未追蹤檔 `docs/HANDOFF_FOR_CODEX.md`（內容原則已全數整併至 `docs/KNOWLEDGE.md`，可由使用者自行刪除），透過乾淨副本執行 `tools/publish.mjs` 封存 `v012` 並發布 `v013`。
+- 已完成項目：
+  - **R053 分享按鈕**：本專案歸類為「成果／互動／帶參數設定型 App」（含測驗成果、多人房號邀請與防背題練習），於主頁 `.header-tools` 新增 `#shareAppBtn`（🔗 分享）並於結算區 `#results` 新增 `#shareResultBtn`（📤 分享成績）；優先 `navigator.share`（取消不報成功），回退剪貼簿複製或 `prompt`，一律分享公開正式站網址且不夾帶自訂文章內容。
+  - **R042 頁首版號署名**：於 `<header>` `.eyebrow` 同行右側新增純文字 `v013 by TaiOne`（`#headerVersion`，`dir="ltr"`、不可點擊、無 `tabindex`、可選取複製），與「？」說明視窗頂端 `#appVersion` 及底部 `#moreApps` 齊備。
+  - **輕量 favicon**：`<head>` 補上 inline SVG data URI `<link id="appIcon" rel="icon">`，消除線上版瀏覽器自動請求 `/favicon.ico` 404；`tools/prepare-preview.mjs` 於離線單檔產製時自動剝除 `<link id="appIcon">` 以維持離線零 `<link>` 檢查。
+- 測試與驗證：執行 `node tools/prepare-preview.mjs` 編為 `v013` 並同步產出 `typingTest.html` 與 `中打測速_防背題.html`；`prepare-preview.mjs --check` 與 `node --test` 9/9 通過；無頭 Edge（線上本機與離線 `file://`）驗證 0 `console.error`、0 `pageerror`、0 失敗請求（含無 `/favicon.ico` 404）、桌面 `1280x800` 與手機 `390x844` 無水平溢位、主頁與結算分享鍵正常、R042 頁首與「？」版號署名及 `#moreApps` 置底正確。
+- 已知限制與下一步：手機/平板實機（iOS/iPadOS Safari、Android Chrome）、macOS `⌘S`、原生注音／拼音候選窗與跨網 EMQX 對戰仍待實機驗證；`webApps` 公開目錄版號待另行同步至 `v013`。
+
 ## v012 規範檢查與修補（2026-12-25）
 - 授權與範圍：使用者授權本輪規範檢查修補、收尾文件更新、Git 提交與 GitHub Pages 發布。無 `.webapp-kit` 基準，依 `webapp-kit` 原文人工比對；本機保留未追蹤私人交接檔 `docs/HANDOFF_FOR_CODEX.md`，以乾淨副本透過 `tools/publish.mjs` 封存 `v011` 並發布 `v012`。`webApps` 公開目錄版號待另行同步。
 - 已完成修補：

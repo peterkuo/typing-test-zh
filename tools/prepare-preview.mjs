@@ -18,7 +18,7 @@ export function offline(page){
   const localSource=String.raw`async function getBlank(){return pristine}`;
   const fixed=page
     .replace('<head>','<head>\n<meta name="robots" content="noindex"><meta id="standalone" http-equiv="Content-Security-Policy" content="'+policy+'">')
-    .replace(/<meta name="google-site-verification".*\n|<link id="installManifest".*\n|<script defer src="\.\/versions\.js"><\/script>/g,'')
+    .replace(/<meta name="google-site-verification".*\n|<link id="appIcon".*\n|<link id="installManifest".*\n|<script defer src="\.\/versions\.js"><\/script>/g,'')
     .replace(/      const link = document.getElementById\('installManifest'\);[\s\S]*?link.setAttribute\('href', url\);/,'')
     .replace(/<script>\s*\/\/ Count public page visits only\.[\s\S]*?<\/script>/,'')
     .replace(/\/\/ ONLINE:source[\s\S]*?\/\/ END:source/,()=>localSource)
