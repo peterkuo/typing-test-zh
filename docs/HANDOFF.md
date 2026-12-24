@@ -1,5 +1,16 @@
 # 中打測速交接
 
+## v012 規範檢查與修補（2026-12-25）
+- 授權與範圍：使用者授權本輪規範檢查修補、收尾文件更新、Git 提交與 GitHub Pages 發布。無 `.webapp-kit` 基準，依 `webapp-kit` 原文人工比對；本機保留未追蹤私人交接檔 `docs/HANDOFF_FOR_CODEX.md`，以乾淨副本透過 `tools/publish.mjs` 封存 `v011` 並發布 `v012`。`webApps` 公開目錄版號待另行同步。
+- 已完成修補：
+  - **R042 補齊**：在 `#appGuide` 頂部版號旁同列新增不可點擊、可選取複製、`dir="ltr"` 的純文字 `by TaiOne`（獨立於 `#appVersion`）；在 `#appGuide` 最底部新增 `<a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer">`（繁簡雙語與「另開分頁」`aria-label`，觸控高 44px）。
+  - **版面順序**：調整 `versions.js` 將歷史版本區塊插在 `#moreApps` 之前，確保線上版與離線單檔版連結均位於說明視窗最底部。
+  - **初篩核實**：`index.html` 的重複 `id="embeddedData"` 實為誤報（真實 DOM 142 個唯一 `id`、0 重複；另兩處在 JS 檢查字串與正規式）。
+  - **知識庫**：依 `webapp-kit/template/docs/KNOWLEDGE.md` 新建精簡 `docs/KNOWLEDGE.md`。
+- 測試方式與結果：執行 `node tools/prepare-preview.mjs` 編為 `v012` 並同步更新 `typingTest.html` 與 `中打測速_防背題.html`；`node tools/prepare-preview.mjs --check` 通過，`node --test` 9/9 通過。無頭 Edge 隔離煙霧驗證通過桌面 `1280x800` 與手機 `390x844`（主頁、`?` 說明與 `test-mode` 零水平溢位、主按鍵可見）、R042 繁簡雙語與置底位置、IME 組字不計分、錯字修正 100.0%、繁簡異字嚴格判錯 85.7%、`localStorage` 重整還原與離線 `file://` 冷開（0 HTTP 請求、0 `console.error`/`pageerror`；線上本機僅瀏覽器自動請求 `/favicon.ico` 回 404）。
+- 已知限制與未實測：手機/平板實機（iOS/iPadOS Safari、Android Chrome）螢幕鍵盤、瀏海安全區與原生安裝更新、macOS 實體 `⌘S`、原生注音／拼音候選窗與跨網 EMQX 多人對戰未實測；共用 Local 清單舊檔名 `typingTest.html` 404 另案追蹤。
+- 下一步（留待下次討論）：(1) **R053 分享按鈕**（建議歸類成果／互動型，置於主頁與結算／頒獎台）；(2) 主頁 `<header>` 是否另顯示 `vXXX by TaiOne`；(3) `docs/HANDOFF_FOR_CODEX.md` 去留與是否補輕量 favicon；(4) 同步 `webApps` 公開目錄版號至 `v012` 並查驗線上 Pages。
+
 ## v011 繁簡情境題文
 - 使用者指定方案 B，授權直接實作、Git 與 Pages。基準 v010（9983fe5、部署 #2549）。保留本機私人交接檔，僅從乾淨副本封存前版及發布。正式提交和清單查共用部署紀錄。
 - 繁簡各 45 個主題，每段 2～4 句。兩句用單獨的短結尾，三、四句用另一條連續情節。弱點加強以完整情境篩選。對戰由房主傳題文及實際主題數。介面、第三行跟隨、全螢幕配置、計分、私人文章和統計不改。來源與核對步驟見 RIGHTS.md。

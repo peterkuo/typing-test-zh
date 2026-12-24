@@ -342,7 +342,11 @@ body { padding-top: calc(env(safe-area-inset-top,0px) + clamp(14px,3svh,32px)) }
 #appGuide::backdrop { background: #10282470 }
 #closeGuide { float: inline-end }
 .app-release { font: 16px/1.5 system-ui; text-align: start; overflow-wrap: anywhere }
-#appVersion { line-height: 44px; margin-inline-end: 12px }
+.app-ver-line { display: inline-flex; align-items: baseline; gap: 6px; line-height: 44px; margin-inline-end: 12px; user-select: text }
+#appVersion { line-height: 44px }
+.app-byline { font-weight: 400; color: #526862; user-select: text }
+#moreApps { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; padding: 6px 2px; color: #206150; font: 600 14px/1.4 system-ui; text-decoration: underline; text-underline-offset: 3px }
+#moreApps:focus-visible { outline: 3px solid #81c6b5; outline-offset: 2px; border-radius: 6px }
 #update:not([hidden]) { display: block; padding: 10px 16px; font: inherit; background: #206150; color: white; border: 0; border-radius: 12px; cursor: pointer; min-height: 44px }
 @media(max-width:540px){header{flex-direction:column;align-items:stretch} .header-tools{justify-content:flex-start}}
 .choice,.script-options{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -514,7 +518,7 @@ body { padding-top: calc(env(safe-area-inset-top,0px) + clamp(14px,3svh,32px)) }
 <dialog id="appGuide" aria-labelledby="appVersion">
   <button type="button" id="closeGuide" aria-label="關閉">×</button>
   <div class="app-release">
-    <b id="appVersion"></b>
+    <div class="app-ver-line" dir="ltr"><b id="appVersion"></b> <span class="app-byline" data-verbatim>by TaiOne</span></div>
     <div id="updateGroup">
       <button type="button" id="update" hidden>檢查更新並安裝</button>
       <div id="updateStatus" role="status"></div>
@@ -814,6 +818,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre></details>
   </div>
+  <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-verbatim>查看 TaiOne 的其他應用程式 ↗</a>
 </dialog>
 <script src="./opencc.js"></script>
 <script src="./simplified.js"></script>
@@ -1748,14 +1753,20 @@ applyUiPrefs();generateAutoDoc();reset();renderDocs();renderHistory();renderWeak
 <script>
 // Download the pristine artifact, never the running editor.
 (() => {
-  const APP_VERSION = 'v011';
+  const APP_VERSION = 'v012';
   const el=id=>document.getElementById(id);
   const help=el('appHelp'), button=el('update'), status=el('updateStatus'), link=el('download');
   const installedMode=navigator.standalone===true || matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches;
   let message='';
   function render(){
+    const cn=document.documentElement.lang==='zh-CN';
     help.setAttribute('aria-label',ui('使用說明'));
     el('appVersion').textContent=APP_VERSION;
+    const moreApps=el('moreApps');
+    if(moreApps){
+      moreApps.textContent=cn?'查看 TaiOne 的其他应用 ↗':'查看 TaiOne 的其他應用程式 ↗';
+      moreApps.setAttribute('aria-label',cn?'查看 TaiOne 的其他应用（在新标签页中打开）':'查看 TaiOne 的其他應用程式（另開分頁）');
+    }
     status.textContent=ui(button.hidden?'連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。':'主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。');
     el('updateResult').textContent=ui(message);
   }
