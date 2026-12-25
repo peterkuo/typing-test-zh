@@ -1,5 +1,16 @@
 # 中打測速交接
 
+## v014 R2 規範升級、UI 打磨、錯誤逃生與 CI（2026-12-25）
+- 授權與範圍：使用者全權委任升級至 `webapp-kit` `d6540e5` 最新規範、打磨 UI/互動、封存 `v013`、補齊 CI、更新四層知識庫並發布 GitHub Pages。本機保留未追蹤檔 `docs/HANDOFF_FOR_CODEX.md`（不納入 Git 提交）；不修改 `webApps` 公開清單。
+- 已完成項目：
+  - **四層 `docs/KNOWLEDGE.md`**：依 `webapp-kit/template/docs/KNOWLEDGE.md` 重整（🎯 願景／憲法／真人原話 → 💡 給人看的技術真相與決策依據 → ⭐ 核心決策與踩坑 → 📥 近期收件區，約 63 行，≤ 150 行）。
+  - **穩健性底線**：主儲存鍵 `typing-room:typing-room-v2` 新增 `schemaVersion: 1`（無痛相容 v0 舊資料），分離「讀取損毀 JSON」與「寫入失敗」；新增 `sanitizeWeakness()` 避免 `null`/異常型別/`__proto__` 導致 `renderWeakness()` 崩潰；保留字面 `localStorage.(getItem|setItem|removeItem)(` 以相容 `history.mjs` 隔離。新增全域 `error` / `unhandledrejection` 逃生條（`#errorBanner`，附「重新載入／重設設定／關閉」）。維持 Zero CDN Drift。
+  - **系列一致性與 UI 打磨**：補齊共用 CSS Design Tokens（`--bg`、`--surface`、`--ink`、`--accent`、`--line`、`--radius`、`--tap-min: 44px`）、表單與摘要 `:focus-visible`、主頁與彈窗主要按鈕 ≥ 44×44px（測驗模式 `body.test-mode` 維持矮螢幕 `--control` 不擠壓第三行跟隨）、`@media (prefers-reduced-motion: reduce)` 與動態 `scrollIntoView`、`theme-color` 隨三主題連動、WCAG AA 對比度修正（`--muted`、`live-label`/`live-unit`/`live-state`、`.diff .tail`）。修復深色模式下 `#appGuide` 白底、`.mp-status` 淺底、`.mp-code-big`/`.mp-badge` 低協調問題，並修正 `THEME_LABELS` 預先呼叫 `ui()` 的瑕疵。
+  - **微互動契約、R053 與 Open Graph**：補齊 `<meta name="description">` 與 `og:type` / `og:title` / `og:description`。新增底部固定不擠版 1.8 秒自動淡出 `#toast`，並接上 `#shareAppBtn`、`#shareResultBtn`、`#mpCopyCodeBtn`／`#mpCopyLinkBtn`。新增 `?` 開說明快捷鍵（輸入框／測驗中／彈窗開啟時不攔截），`Esc` 關閉彈窗（不破壞注音退出全螢幕保護）。
+  - **GitHub Actions CI**：新增 `.github/workflows/verify.yml` 與 `tools/smoke.mjs`（CI 跑 `prepare-preview.mjs --check`、`node --test`、Playwright Chromium 桌面/手機/離線煙霧測試與公開主分支部署後檢查）。
+- 封存與驗證：已封存 `v013`（`5bc9ded`）至 `history/v013.html` 並更新 `history/index.json`；`prepare-preview.mjs --check` 與 `node --test` 9/9 通過。無頭 Edge CDP 11 組煙霧測試全 PASS（0 `console.error`/`pageerror`/HTTP≥400/外部請求、桌面 `1280x800` 與手機 `390x844` 無水平溢位、三主題 WCAG AA 5.45–15.11:1、深色 `#appGuide` 為 `rgb(23, 34, 38)`、主按鍵 44px、Toast 1.8s 不擠版、`?` 快捷鍵、`schemaVersion: 1` 重整還原、損毀 JSON 與惡意 `weakness` 安全降級、錯誤逃生條、`test-mode` 4 尺寸零溢位、IME 組字不計分、100.0% 交卷＋分享、繁簡雙語、離線單檔 `file://` 0 HTTP / 0 error）。
+- 已知限制與下一步：手機/平板實機（iOS/iPadOS Safari、Android Chrome）、macOS 實體 `⌘S`、原生注音／拼音候選窗與跨網 EMQX 多人對戰仍待實機驗證；`webApps` 公開目錄版號待協調者批次同步至 `v014`。
+
 ## v013 R053 分享按鈕、頁首版號署名與輕量圖示（2026-12-25）
 - 授權與範圍：使用者授權依判斷開工實作、Git 提交、GitHub Pages 發布並收尾。本機保留未追蹤檔 `docs/HANDOFF_FOR_CODEX.md`（內容原則已全數整併至 `docs/KNOWLEDGE.md`，可由使用者自行刪除），透過乾淨副本執行 `tools/publish.mjs` 封存 `v012` 並發布 `v013`。
 - 已完成項目：
