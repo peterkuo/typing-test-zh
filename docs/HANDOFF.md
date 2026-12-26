@@ -1,5 +1,15 @@
 # 中打測速交接
 
+## v015 REVIEW.md Top 3 修繕、首頁 80/20 瘦身與 R098/R099 落地（2026-12-26）
+- 授權與範圍：批次 `BatchA-PublicRem` 全量自動化校準授權，依 `docs/REVIEW.md`（原評分 80）直接實作 Top 3 高槓桿修繕與關鍵 UX 改善、測試驗證並提交推送；保留未追蹤本機檔 `docs/HANDOFF_FOR_CODEX.md`（不納入 Git）。
+- 已完成項目：
+  - **Top 1 消除待機雙計時器＋可點擊輸入區**：非測驗狀態（`body:not(.test-mode)`）隱藏 `.live-bar`，消除與 `.card.timer` 重複的 `03:00` 倒數鐘與進度條；在 `.typing-stack` 待機狀態加入可點擊引導層 `#typingOverlayBtn`，點擊直接呼叫 `arm()` 進入專注測驗，消除輸入框鎖死無反應的挫折感。
+  - **Top 2 首頁 80/20 減法＋收斂 `<header>`＋去工程師腔＋單色 SVG**：`<header>` 精簡為多人對戰（移除漸層陰影改純色扁平）、分享與「？」三入口；將 `#langSelect`（介面語言）、字體大小與三主題切換收進 `#appGuide`（？）頂端 `#prefGroup`（保留 `#testFooter` 測驗中快切）。`#autoPanel` 將 `#freqProfile`（改白話「日常高頻詞／均衡詞彙／多樣進階詞」）與 `#autoRegen` 收進「進階出題選項」摺疊，`#modeAutoBtn` 改為「防背題短文」；`#customPanel` 將編碼與匯出收進「進階匯入與匯出」摺疊。全站按鈕、標題、選單與對戰介面系統 Emoji 全面替換為 1.5px 單色線條 SVG。
+  - **Top 3 補齊頒獎台分享＋遠離刪除鍵＋R098/R099**：於 `#mpPodiumModal` 新增 `#mpSharePodiumBtn`（「分享戰報」），支援複製／系統分享對戰名次、淨字速、正確率與 `?room=` 連結；`#customPanel` 將 `#deleteBtn` 推至操作列最右側拉開間距；升級 `#toast` 為 `popover="manual"` Top Layer Toast（R098，開啟 `<dialog>` 時仍顯示在最頂層），並為刪除文章、清除練習紀錄、清除弱點統計加上 5 秒「復原（Undo）」緩衝（R099）。
+  - **測試與建置同步**：同步更新 `tools/smoke.mjs` 與 `tools/browser-check.cjs` 對齊 `#appGuide` 偏好設定與待機 `.live-bar` 隱藏；執行 `node tools/prepare-preview.mjs` 編版為 `v015` 並重建 `typingTest.html` 與 `中打測速_防背題.html`。
+- 驗證結果：`node tools/prepare-preview.mjs --check` 通過、`node --test` 9/9 通過、`stability-lint.mjs typing-test-zh` 0 error / 0 warn、`stability-smoke.mjs typing-test-zh` 5/5 gates 全通過。
+- 待辦：`webApps` 公開清單版號待總控批次同步至 `v015`（已加入 `directory-queue`）；若需封存 `v014` 至 `history/` 可於後續正式 release 流程由乾淨副本執行 `tools/publish.mjs`。
+
 ## v014 R2 規範升級、UI 打磨、錯誤逃生與 CI（2026-12-25）
 - 授權與範圍：使用者全權委任升級至 `webapp-kit` `d6540e5` 最新規範、打磨 UI/互動、封存 `v013`、補齊 CI、更新四層知識庫並發布 GitHub Pages。本機保留未追蹤檔 `docs/HANDOFF_FOR_CODEX.md`（不納入 Git 提交）；不修改 `webApps` 公開清單。
 - 已完成項目：

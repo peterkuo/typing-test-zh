@@ -102,9 +102,21 @@
 /* Shared text geometry: same font, border, padding, wrapping and scrollbar gutter. */
 :root{--type-size:21px;--type-line:40px;--field-height:360px}
 .workspace{align-items:start}.workspace .card{min-width:0}.text-surface{font-family:ui-monospace,"SFMono-Regular",Consolas,"Noto Sans Mono CJK TC","Microsoft JhengHei",monospace;font-size:var(--type-size);font-weight:400;font-style:normal;line-height:var(--type-line);letter-spacing:0;word-spacing:0;text-align:left;text-indent:0;text-transform:none;white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere;line-break:anywhere;tab-size:4;font-variant-ligatures:none;box-sizing:border-box;width:100%;padding:16px 18px;border:1px solid #cddbd3;border-radius:10px;overflow-y:scroll;overflow-x:hidden;scrollbar-gutter:stable;scrollbar-width:auto;scroll-behavior:auto}
-.reading.text-surface{height:var(--field-height);background:#f5f7f1;margin:0}.typing-stack{position:relative;height:var(--field-height);background:#fff;border-radius:10px;isolation:isolate}.typing-stack:has(textarea:disabled){background:#f7f8f5}.typing.text-surface,.input-mirror{position:absolute;inset:0;height:100%;margin:0;resize:none}.typing.text-surface{z-index:2;background:transparent;color:var(--ink);caret-color:#102f26;appearance:none;-webkit-appearance:none}.typing.text-surface:disabled{background:transparent;color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1}.input-mirror{z-index:1;pointer-events:none;color:transparent;background:transparent;scrollbar-color:transparent transparent;border-color:transparent}.input-mirror::-webkit-scrollbar-thumb,.input-mirror::-webkit-scrollbar-track{background:transparent}.input-mirror span{color:transparent}.input-mirror .input-sub{background:#ffd9d9;text-decoration:underline wavy #ba373b;text-decoration-skip-ink:none;text-underline-offset:4px}.input-mirror .input-ins{background:#ffe6ad;text-decoration:underline wavy #986500;text-decoration-skip-ink:none;text-underline-offset:4px}.input-mirror .missing-before{box-shadow:inset 2px 0 #8c55bd}.input-mirror .missing-end{display:inline;position:relative}.input-mirror .missing-end::after{content:"";position:absolute;left:0;top:0;height:1.15em;border-left:2px solid #8c55bd}.ref-char{border-radius:2px}.ref-char.read-ok{color:#40705c;background:#e8f0e6}.ref-char.read-sub{background:#ffd9d9;color:#91343a}.ref-char.read-del{background:#eee0fa;color:#76449a;text-decoration:underline dotted #8c55bd;text-underline-offset:4px}.ref-char.target-current{outline:2px solid #2b8968;outline-offset:-1px;background:#d8edce;color:#143e2c}.follow-label{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);white-space:nowrap}.field-heading{min-height:30px}.workspace .field-heading{gap:7px}.source-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.typing-legend{display:flex;gap:12px;flex-wrap:wrap;line-height:1.6;margin-top:10px;font-size:12px;color:var(--muted)}.typing-legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}.typing-legend .wrong::before{background:#f0a8a8}.typing-legend .extra::before{background:#e8c277}.typing-legend .missing::before{background:#bb91dd}.live-bar{position:static;display:grid;grid-template-columns:1.18fr 1fr 1fr 1fr;gap:0;padding:13px 8px;margin-bottom:18px;border:1px solid #cfddd3;border-radius:14px;background:var(--paper);box-shadow:0 3px 12px #1735260a}.live-item{padding:0 18px;border-left:1px solid #dfe8df;min-width:0}.live-item:first-child{border-left:0}.live-item .live-label{display:block;font-size:12px;color:var(--muted);white-space:nowrap}.live-value{font-size:29px;line-height:1.35;color:#17654f;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.live-unit{font-size:11px;color:var(--muted);font-weight:400;margin-left:5px}.live-state{font-size:11px;font-weight:500;color:var(--muted);margin-left:9px}.live-value.urgent{color:#a53035}.results{scroll-margin-top:18px}.top{scroll-margin-top:18px}#typingHint{min-height:44px}.layout-info{margin-top:10px}.live-pending{opacity:.68}
+.reading.text-surface{height:var(--field-height);background:#f5f7f1;margin:0}.typing-stack{position:relative;height:var(--field-height);background:#fff;border-radius:10px;isolation:isolate}.typing-stack:has(textarea:disabled){background:#f7f8f5}.typing.text-surface,.input-mirror{position:absolute;inset:0;height:100%;margin:0;resize:none}.typing.text-surface{z-index:2;background:transparent;color:var(--ink);caret-color:#102f26;appearance:none;-webkit-appearance:none}.typing.text-surface:disabled{background:transparent;color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1}.input-mirror{z-index:1;pointer-events:none;color:transparent;background:transparent;scrollbar-color:transparent transparent;border-color:transparent}.input-mirror::-webkit-scrollbar-thumb,.input-mirror::-webkit-scrollbar-track{background:transparent}.input-mirror span{color:transparent}.input-mirror .input-sub{background:#ffd9d9;text-decoration:underline wavy #ba373b;text-decoration-skip-ink:none;text-underline-offset:4px}.input-mirror .input-ins{background:#ffe6ad;text-decoration:underline wavy #986500;text-decoration-skip-ink:none;text-underline-offset:4px}.input-mirror .missing-before{box-shadow:inset 2px 0 #8c55bd}.input-mirror .missing-end{display:inline;position:relative}.input-mirror .missing-end::after{content:"";position:absolute;left:0;top:0;height:1.15em;border-left:2px solid #8c55bd}.ref-char{border-radius:2px}.ref-char.read-ok{color:#40705c;background:#e8f0e6}.ref-char.read-sub{background:#ffd9d9;color:#91343a}.ref-char.read-del{background:#eee0fa;color:#76449a;text-decoration:underline dotted #8c55bd;text-underline-offset:4px}.ref-char.target-current{outline:2px solid #2b8968;outline-offset:-1px;background:#d8edce;color:#143e2c}.follow-label{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);white-space:nowrap}.field-heading{min-height:30px}.workspace .field-heading{gap:7px}.source-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.typing-legend{display:flex;gap:12px;flex-wrap:wrap;line-height:1.6;margin-top:10px;font-size:12px;color:var(--muted)}.typing-legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}.typing-legend .wrong::before{background:#f0a8a8}.typing-legend .extra::before{background:#e8c277}.typing-legend .missing::before{background:#bb91dd}.live-bar{position:static;display:grid;grid-template-columns:1.18fr 1fr 1fr 1fr;gap:0;padding:13px 8px;margin-bottom:18px;border:1px solid #cfddd3;border-radius:14px;background:var(--paper);box-shadow:0 3px 12px #1735260a}
+body:not(.test-mode) .live-bar{display:none}
+.ico{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.btn-ico{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.typing-overlay{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:100%;border:1px dashed #9eb9ab;border-radius:10px;background:rgba(247,249,245,.86);backdrop-filter:blur(2px);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;padding:16px;text-align:center}
+.typing-overlay:hover{background:rgba(234,244,239,.92);border-color:var(--accent);color:var(--accent)}
+.typing-overlay small{font-size:12px;font-weight:400;color:var(--muted)}
+.typing-overlay .ico{width:24px;height:24px;color:var(--accent)}
+body.test-mode .typing-overlay{display:none!important}
+body[data-theme="eyecare"] .typing-overlay{background:rgba(247,243,232,.88);border-color:#bfb59c}
+body[data-theme="eyecare"] .typing-overlay:hover{background:rgba(238,233,218,.94);border-color:var(--accent)}
+body[data-theme="dark"] .typing-overlay{background:rgba(16,24,27,.84);border-color:#355057}
+body[data-theme="dark"] .typing-overlay:hover{background:rgba(25,44,41,.92);border-color:var(--accent)}.live-item{padding:0 18px;border-left:1px solid #dfe8df;min-width:0}.live-item:first-child{border-left:0}.live-item .live-label{display:block;font-size:12px;color:var(--muted);white-space:nowrap}.live-value{font-size:29px;line-height:1.35;color:#17654f;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.live-unit{font-size:11px;color:var(--muted);font-weight:400;margin-left:5px}.live-state{font-size:11px;font-weight:500;color:var(--muted);margin-left:9px}.live-value.urgent{color:#a53035}.results{scroll-margin-top:18px}.top{scroll-margin-top:18px}#typingHint{min-height:44px}.layout-info{margin-top:10px}.live-pending{opacity:.68}
 @media(max-width:780px){:root{--field-height:300px}.live-bar{padding:10px 0;margin-bottom:14px}.live-item{padding:0 9px}.live-value{font-size:20px}.live-state{display:none}.live-unit{display:block;margin:0;font-size:10px}.live-item .live-label{font-size:11px}.workspace{grid-template-columns:minmax(0,1fr)}.text-surface{padding:14px 12px}.results{scroll-margin-top:18px}}@media(max-width:380px){.live-item{padding:0 6px}.live-value{font-size:18px}.field-heading h2{font-size:15px}}@media print{.live-bar{display:none!important}}
-.mode-tabs{display:inline-flex;background:#edf2ed;padding:3px;border-radius:10px;gap:3px}.mode-tab{border:0;background:transparent;padding:6px 12px;min-height:38px;border-radius:7px;font-size:13px;color:var(--muted);font-weight:600}.mode-tab:hover:not(:disabled){background:#e2ebe4;color:var(--ink)}.mode-tab.active{background:#fff;color:var(--green);box-shadow:0 1px 4px #17352614}.gen-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gen-field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}.gen-field select{width:100%;padding:9px 10px;font-size:13px;color:var(--ink)}.check-inline{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);cursor:pointer}.empty-custom{padding:14px;border:1px dashed #c8d8ce;border-radius:9px;background:#f7faf6;font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.6}@media(max-width:780px){.gen-grid{grid-template-columns:1fr}}
+.mode-tabs{display:inline-flex;background:#edf2ed;padding:3px;border-radius:10px;gap:3px}.mode-tab{border:0;background:transparent;padding:6px 12px;min-height:38px;border-radius:7px;font-size:13px;color:var(--muted);font-weight:600}.mode-tab:hover:not(:disabled){background:#e2ebe4;color:var(--ink)}.mode-tab.active{background:#fff;color:var(--green);box-shadow:0 1px 4px #17352614}.gen-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gen-field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}.gen-field select{width:100%;padding:9px 10px;font-size:13px;color:var(--ink)}.adv-options{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}.adv-options summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);min-height:36px;display:inline-flex;align-items:center;gap:6px;user-select:none}.adv-options summary:hover{color:var(--ink)}.adv-body{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}.adv-body .gen-field{min-width:190px;flex:1}.custom-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.custom-actions .danger-push{margin-inline-start:auto;border-color:#e0b8b9}.custom-actions .danger-push:hover:not(:disabled){border-color:var(--red);background:#fdf2f2;color:var(--red)}body[data-theme="dark"] .custom-actions .danger-push{border-color:#683337}body[data-theme="dark"] .custom-actions .danger-push:hover:not(:disabled){border-color:var(--red);background:#3a1d20}.check-inline{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);cursor:pointer}.empty-custom{padding:14px;border:1px dashed #c8d8ce;border-radius:9px;background:#f7faf6;font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.6}@media(max-width:780px){.gen-grid{grid-template-columns:1fr}}
 .duration-picker{display:flex;justify-content:center;gap:6px;margin:2px 0 8px;flex-wrap:wrap}.dur-btn{padding:6px 14px;min-height:var(--tap-min);min-width:58px;font-size:13px;border-radius:8px;border:1px solid var(--line);background:#f7faf7;color:var(--muted);font-weight:600}.dur-btn.active{background:var(--green);border-color:var(--green);color:#fff}.dur-btn:hover:not(:disabled):not(.active){border-color:var(--green);color:var(--ink);background:#eef7f2}
 .live-progress{grid-column:1/-1;height:4px;background:#e4ede6;border-radius:99px;overflow:hidden;margin:10px 14px 0}.live-progress-fill{height:100%;width:100%;background:var(--green);transition:width .12s linear}.live-progress-fill.urgent{background:var(--red)}
 .test-footer{display:none}
@@ -219,14 +231,17 @@ body.mp-racing #fsResetBtn{display:none}
 @media(max-width:780px),(max-height:480px){
   body.test-mode main{--edge:3px;--gap:3px}
 }
-/* 頂部快捷列（字級、主題、多人對戰） */
+/* 頂部快捷列與偏好設定 */
 .header-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.tool-group{display:inline-flex;align-items:center;min-height:var(--tap-min);background:#ffffff14;border:1px solid #ffffff26;border-radius:10px;padding:3px;gap:2px}
-.tool-btn{border:0;background:transparent;color:#d9ede4;padding:0 10px;min-height:36px;min-width:36px;border-radius:7px;font-size:12px;font-weight:600;white-space:nowrap}
-.tool-btn:hover:not(:disabled){background:#ffffff24;color:#fff;border-color:transparent}
-.tool-btn.active{background:#fff;color:var(--ink)}
-.mp-entry-btn{background:linear-gradient(135deg,#1d8a6f,#146d59);color:#fff;border:1px solid #59c3a7;padding:0 15px;min-height:var(--tap-min);display:inline-flex;align-items:center;border-radius:10px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 3px 10px #00000028}
-.mp-entry-btn:hover:not(:disabled){background:linear-gradient(135deg,#229e80,#188068);border-color:#89dec7;color:#fff}
+.guide-prefs{margin:12px 0;padding:12px 0;border-block:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.pref-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pref-label{font-size:13px;font-weight:600;color:var(--ink)}
+.tool-group{display:inline-flex;align-items:center;min-height:var(--tap-min);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.tool-btn{border:0;background:transparent;color:var(--muted);padding:0 10px;min-height:36px;min-width:36px;border-radius:7px;font-size:13px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.tool-btn:hover:not(:disabled){background:var(--paper);color:var(--ink);border-color:transparent}
+.tool-btn.active{background:var(--accent);color:#fff}
+.mp-entry-btn{background:#1b7a63;color:#fff;border:1px solid #4ba88f;padding:0 14px;min-height:var(--tap-min);display:inline-flex;align-items:center;gap:6px;border-radius:10px;font-size:13px;font-weight:600;white-space:nowrap}
+.mp-entry-btn:hover:not(:disabled){background:#218d73;border-color:#7fd0b9;color:#fff}
 .fs-tool-btn{padding:6px 10px!important;font-size:12px!important}
 /* 護眼主題（柔和暖紙色） */
 body[data-theme="eyecare"]{--ink:#2c2920;--muted:#5c5649;--green:#2d6a4f;--accent:var(--green);--line:#dcd5c2;--paper:#f7f3e8;--surface:var(--paper);--bg:#ece6d6;--red:#a63636}
@@ -344,7 +359,10 @@ body[data-theme="dark"] .mp-rank-chars{color:#56d6b1}
 .mp-podium-top3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
 .mp-podium-item{background:#f7faf6;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
 .mp-podium-item.rank1{border-color:#e2b243;box-shadow:0 4px 16px #e2b24328}
-.mp-podium-medal{font-size:28px;line-height:1}
+.mp-podium-medal{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:28px;padding:0 10px;border-radius:999px;background:#edf2ed;color:var(--ink);font-size:13px;font-weight:700;line-height:1}
+.mp-podium-item.rank1 .mp-podium-medal{background:#f7e9c2;color:#7a5200}
+body[data-theme="dark"] .mp-podium-medal{background:#223237;color:var(--ink)}
+body[data-theme="dark"] .mp-podium-item.rank1 .mp-podium-medal{background:#4a3712;color:#ffd479}
 .mp-podium-speed{font-size:22px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
 .mp-podium-rest{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
 @media(max-width:780px){.mp-grid{grid-template-columns:1fr}.mp-lane{grid-template-columns:28px 76px 1fr 94px}.header-tools{justify-content:flex-start}}
@@ -352,7 +370,7 @@ body[data-theme="dark"] .mp-rank-chars{color:#56d6b1}
 <style>
 body { padding-top: calc(env(safe-area-inset-top,0px) + clamp(14px,3svh,32px)) }
 #appHelp, #closeGuide { width: 44px; height: 44px; flex-shrink: 0; border: 1px solid currentColor; color: inherit; background: transparent; border-radius: 50%; font: bold 20px system-ui; cursor: pointer }
-#appGuide { margin: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--line); width: min(88vw,360px); box-sizing: border-box; padding: 18px; border-radius: 18px }
+#appGuide { margin: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--line); width: min(92vw,420px); box-sizing: border-box; padding: 18px; border-radius: 18px }
 #appGuide::backdrop { background: #10282470 }
 #closeGuide { float: inline-end }
 .app-release { font: 16px/1.5 system-ui; text-align: start; overflow-wrap: anywhere }
@@ -381,8 +399,11 @@ body { padding-top: calc(env(safe-area-inset-top,0px) + clamp(14px,3svh,32px)) }
 #credits pre{white-space:pre-wrap;font:12px/1.5 monospace}
 #credits summary{cursor:pointer;min-height:var(--tap-min);display:flex;align-items:center}
 #updateStatus:not(:empty) { margin-top: 8px }
-#toast { position: fixed; left: 50%; bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px)); transform: translate(-50%, 10px); z-index: 300; padding: 10px 18px; border-radius: 999px; background: #182d35; color: #f1f7f4; font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px #00000038; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; max-width: calc(100vw - 32px); text-align: center }
-#toast.show { opacity: 1; transform: translate(-50%, 0) }
+#toast { position: fixed; inset: auto; margin: 0; border: 0; left: 50%; bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px)); transform: translate(-50%, 10px); z-index: 300; display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px; background: #182d35; color: #f1f7f4; font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px #00000038; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; max-width: calc(100vw - 32px); text-align: center }
+#toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto }
+#toast:not(.show):not(:popover-open) { visibility: hidden }
+#toastUndoBtn { border: 1px solid currentColor; background: transparent; color: inherit; min-height: 32px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer }
+#toastUndoBtn:hover { opacity: .85; background: rgba(255,255,255,.14) }
 body[data-theme="eyecare"] #toast { background: #2d3a33; color: #fbf8ef }
 body[data-theme="dark"] #toast { background: #e4eceb; color: #0f171a }
 #errorBanner { position: fixed; inset-inline: 12px; bottom: max(12px, env(safe-area-inset-bottom, 0px)); z-index: 400; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; max-width: 720px; margin: auto; padding: 12px 16px; border-radius: var(--radius); background: #fff4f4; color: #7a1f24; border: 1px solid #e0b0b2; box-shadow: 0 8px 24px #00000024; font-size: 13px }
@@ -396,7 +417,7 @@ body[data-theme="dark"] #errorBanner { background: #3b1a1d; color: #ffd6d8; bord
   <script defer src="./versions.js"></script>
 </head>
 <body>
-<header><div><div class="eyebrow">CHINESE TYPING TEST · ANTI-MEMORIZATION<span class="header-ver" dir="ltr"><span id="headerVersion"></span> <span class="header-byline" data-verbatim>by TaiOne</span></span></div><h1>字速練習室</h1><p>每次依詞頻即時組句，沒有固定題庫可背，測出真實中打速度。</p></div><div class="header-tools"><label class="choice">介面語言<select id="langSelect"><option value="auto">自動偵測</option><option value="zh-TW" data-verbatim>繁體中文</option><option value="zh-CN" data-verbatim>简体中文</option></select></label><button type="button" class="share-btn" id="shareAppBtn">🔗 分享</button><button type="button" id="appHelp" aria-haspopup="dialog" aria-label="Help">?</button><div class="tool-group" role="group" aria-label="字體大小"><button type="button" class="tool-btn" id="fontDecBtn" title="縮小字體">A-</button><button type="button" class="tool-btn" id="fontLabelBtn" title="重設字體大小">21px</button><button type="button" class="tool-btn" id="fontIncBtn" title="放大字體">A+</button></div><div class="tool-group" role="group" aria-label="色彩主題"><button type="button" class="tool-btn active" data-theme-btn="light">☀️ 明亮</button><button type="button" class="tool-btn" data-theme-btn="eyecare">🌿 護眼</button><button type="button" class="tool-btn" data-theme-btn="dark">🌙 深色</button></div><button type="button" class="mp-entry-btn" id="mpOpenBtn">🏁 多人對戰</button></div></header>
+<header><div><div class="eyebrow">CHINESE TYPING TEST · ANTI-MEMORIZATION<span class="header-ver" dir="ltr"><span id="headerVersion"></span> <span class="header-byline" data-verbatim>by TaiOne</span></span></div><h1>字速練習室</h1><p>每次依詞頻即時組句，沒有固定題庫可背，測出真實中打速度。</p></div><div class="header-tools"><button type="button" class="mp-entry-btn" id="mpOpenBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4m0 1h12l-2 4 2 4H4"/></svg>多人對戰</button><button type="button" class="share-btn" id="shareAppBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5 15.4 17.5M15.4 6.5 8.6 10.5"/></svg>分享</button><button type="button" id="appHelp" aria-haspopup="dialog" aria-label="設定與說明">?</button></div></header>
 <main>
 <div class="live-bar" aria-label="即時測驗統計">
 <div class="live-item"><span class="live-label">剩餘時間<span class="live-state" id="liveState">準備就緒</span></span><span id="liveClock" class="live-value" role="timer" aria-label="即時剩餘時間">03:00</span></div>
@@ -406,17 +427,17 @@ body[data-theme="dark"] #errorBanner { background: #3b1a1d; color: #ffd6d8; bord
 <div class="live-progress" aria-hidden="true"><div class="live-progress-fill" id="liveProgressFill"></div></div>
 </div>
 <div id="mpRaceTrack" class="mp-race-track" aria-label="多人即時排行">
-<div class="mp-track-head"><strong id="mpTrackRoomLabel">🏁 房號</strong></div>
+<div class="mp-track-head"><strong id="mpTrackRoomLabel">房號</strong></div>
 <div id="mpRaceLanes" class="mp-lanes"></div>
-<button type="button" id="mpTrackLeaveBtn" class="fs-tool-btn" style="flex-shrink:0">🚪 離開</button>
+<button type="button" id="mpTrackLeaveBtn" class="fs-tool-btn btn-ico" style="flex-shrink:0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>離開</button>
 </div>
 <div class="top">
-<section class="card"><div class="row between" style="margin-bottom:14px"><h2 style="margin:0"><span class="step">01</span>選擇測驗來源</h2><div class="mode-tabs" role="tablist" aria-label="測驗來源模式"><button type="button" role="tab" id="modeAutoBtn" class="mode-tab active" aria-selected="true">語法短句生成</button><button type="button" role="tab" id="modeCustomBtn" class="mode-tab" aria-selected="false">自訂文章</button></div></div><div class="script-options"><label class="choice">題文字形<select id="promptScript"><option value="original">保留原文</option><option value="zh-TW">繁體</option><option value="zh-CN">簡體</option></select></label><small id="scriptHint"></small></div><div id="autoPanel"><div class="gen-grid"><label class="gen-field">詞頻分布<select id="freqProfile"><option value="zipf" selected="">繁體詞頻加權（小麥注音）</option><option value="balanced">輕度加權（較均衡）</option><option value="uniform">均勻抽樣（多樣詞彙）</option></select></label><label class="gen-field">主題範圍<select id="vocabTier"><option value="all" selected="">綜合全部（45 主題）</option><option value="work">職場・科技・財經・工程</option><option value="life">居家・通勤・消費・旅遊</option><option value="growth">學習・校園・心理・醫學</option><option value="society">社會・法政・科學・地理</option><option value="humanities">歷史・文學・哲學・藝文建築</option></select></label><label class="gen-field">目標字數<select id="genLength"><option value="400">400 字</option><option value="600" selected="">600 字</option><option value="800">800 字</option><option value="1000">1000 字</option><option value="1500">1500 字</option><option value="2000">2000 字</option></select></label></div><div class="row" style="margin-top:12px"><button type="button" class="primary" id="regenBtn">換一篇（重新生成）</button><label class="check-inline"><input type="checkbox" id="autoRegen" checked="">再測一次自動換新篇</label></div></div><div id="customPanel" hidden=""><div id="customEmpty" class="empty-custom" hidden="">目前尚未加入自訂文章。你可以點下方「匯入 TXT／MD」或「貼上文章」建立自己的題庫。</div><select id="docSelect" class="document-picker" aria-label="測驗文章"></select><div class="row"><button id="importBtn">匯入 TXT／MD</button><button id="addBtn">貼上文章</button><button id="editBtn">編輯</button><button id="deleteBtn" class="danger">刪除</button><button id="randomBtn">隨機選文</button></div><input id="fileInput" type="file" accept=".txt,.md,text/plain,text/markdown" multiple="" hidden=""><div class="row" style="margin-top:12px"><label for="encoding" class="small">檔案編碼 <select id="encoding"><option value="utf-8">UTF-8</option><option value="big5">Big5</option></select></label><button id="exportBtn">下載含題庫的 HTML</button></div></div><div class="row controls"><label><input type="checkbox" id="ignorePunc">忽略標點符號</label></div><p class="small" id="docInfo"></p><p class="subtle" id="storageNote">設定、自訂文章與最近成績只保存在這個瀏覽器；離線即可使用。</p></section>
+<section class="card"><div class="row between" style="margin-bottom:14px"><h2 style="margin:0"><span class="step">01</span>選擇測驗來源</h2><div class="mode-tabs" role="tablist" aria-label="測驗來源模式"><button type="button" role="tab" id="modeAutoBtn" class="mode-tab active" aria-selected="true">防背題短文</button><button type="button" role="tab" id="modeCustomBtn" class="mode-tab" aria-selected="false">自訂文章</button></div></div><div class="script-options"><label class="choice">題文字形<select id="promptScript"><option value="original">保留原文</option><option value="zh-TW">繁體</option><option value="zh-CN">簡體</option></select></label><small id="scriptHint"></small></div><div id="autoPanel"><div class="gen-grid"><label class="gen-field">主題範圍<select id="vocabTier"><option value="all" selected="">綜合全部（45 主題）</option><option value="work">職場・科技・財經・工程</option><option value="life">居家・通勤・消費・旅遊</option><option value="growth">學習・校園・心理・醫學</option><option value="society">社會・法政・科學・地理</option><option value="humanities">歷史・文學・哲學・藝文建築</option></select></label><label class="gen-field">目標字數<select id="genLength"><option value="400">400 字</option><option value="600" selected="">600 字</option><option value="800">800 字</option><option value="1000">1000 字</option><option value="1500">1500 字</option><option value="2000">2000 字</option></select></label></div><div class="row" style="margin-top:12px"><button type="button" class="primary" id="regenBtn">換一篇（重新生成）</button></div><details class="adv-options"><summary>進階出題選項</summary><div class="adv-body"><label class="gen-field">選詞傾向<select id="freqProfile"><option value="zipf" selected="">日常高頻詞（小麥注音）</option><option value="balanced">均衡詞彙</option><option value="uniform">多樣進階詞</option></select></label><label class="check-inline"><input type="checkbox" id="autoRegen" checked="">再測一次自動換新篇</label></div></details></div><div id="customPanel" hidden=""><div id="customEmpty" class="empty-custom" hidden="">目前尚未加入自訂文章。你可以點下方「匯入 TXT／MD」或「貼上文章」建立自己的題庫。</div><select id="docSelect" class="document-picker" aria-label="測驗文章"></select><div class="custom-actions"><button id="importBtn">匯入 TXT／MD</button><button id="addBtn">貼上文章</button><button id="editBtn">編輯</button><button id="randomBtn">隨機選文</button><button id="deleteBtn" class="danger danger-push">刪除</button></div><input id="fileInput" type="file" accept=".txt,.md,text/plain,text/markdown" multiple="" hidden=""><details class="adv-options"><summary>進階匯入與匯出</summary><div class="adv-body"><label for="encoding" class="small">檔案編碼 <select id="encoding"><option value="utf-8">UTF-8</option><option value="big5">Big5</option></select></label><button id="exportBtn">下載含題庫的 HTML</button></div></details></div><div class="row controls"><label><input type="checkbox" id="ignorePunc">忽略標點符號</label></div><p class="small" id="docInfo"></p><p class="subtle" id="storageNote">設定、自訂文章與最近成績只保存在這個瀏覽器；離線即可使用。</p></section>
 <section class="card timer"><div class="subtle" id="phase">準備就緒</div><div id="clock" class="clock" role="timer" aria-label="剩餘時間">03:00</div><div class="duration-picker" role="group" aria-label="測驗時間長度"><button type="button" class="dur-btn" data-sec="60">1 分</button><button type="button" class="dur-btn active" data-sec="180">3 分</button><button type="button" class="dur-btn" data-sec="300">5 分</button><button type="button" class="dur-btn" data-sec="600">10 分</button></div><progress id="progress" max="180" value="180" aria-label="剩餘時間進度"></progress><div class="row"><button class="primary" id="startBtn">開始測驗</button><button id="finishBtn" disabled="">提前交卷</button><button id="resetBtn" disabled="">重來</button></div><p class="timer-note" id="timerNote">按開始自動全螢幕，第一次輸入才計時</p></section>
 </div>
 <div class="workspace">
 <section class="card"><div class="row between field-heading"><h2><span class="step">02</span>照著文章輸入</h2><div class="source-meta"><label class="follow-label"><input type="checkbox" id="autoFollow" checked="">自動跟隨</label><span class="pill" id="sourceCount">0 字</span></div></div><div class="reading text-surface" id="reference" tabindex="0" aria-label="測驗原文"></div><p class="small hint layout-info">綠框是目前輸入位置。兩區同字型、字級與寬度；空白與段落換行已移除，自動折行。</p></section>
-<section class="card"><div class="row between field-heading"><h2><span class="step">03</span>你的輸入</h2><span class="pill" id="inputCount">已輸入 0 字</span></div><div class="typing-stack"><div id="inputMirror" class="input-mirror text-surface" aria-hidden="true"></div><textarea class="typing text-surface" id="typing" placeholder="從原文第一個字開始輸入…" aria-label="打字測驗輸入區" aria-describedby="typingHint" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" wrap="soft" disabled=""></textarea></div><div class="typing-legend"><span class="wrong">紅底：錯字</span><span class="extra">黃底：多字</span><span class="missing">紫線：此處漏字（原文標紫底）</span></div><p class="small hint" id="typingHint">選字確認後即時比對；組字本身不判錯，前面已確認的錯字持續標示。可用退格修正，不必按 Enter 換行。</p></section>
+<section class="card"><div class="row between field-heading"><h2><span class="step">03</span>你的輸入</h2><span class="pill" id="inputCount">已輸入 0 字</span></div><div class="typing-stack"><div id="inputMirror" class="input-mirror text-surface" aria-hidden="true"></div><textarea class="typing text-surface" id="typing" placeholder="從原文第一個字開始輸入…" aria-label="打字測驗輸入區" aria-describedby="typingHint" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" wrap="soft" disabled=""></textarea><button type="button" id="typingOverlayBtn" class="typing-overlay"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8"/></svg><span>點擊此處開始測驗</span><small>將自動進入全螢幕專注模式，輸入第一個字才計時</small></button></div><div class="typing-legend"><span class="wrong">紅底：錯字</span><span class="extra">黃底：多字</span><span class="missing">紫線：此處漏字（原文標紫底）</span></div><p class="small hint" id="typingHint">選字確認後即時比對；組字本身不判錯，前面已確認的錯字持續標示。可用退格修正，不必按 Enter 換行。</p></section>
 </div>
 <div id="testFooter" class="test-footer" aria-label="測驗控制列">
 <div class="tf-left">
@@ -430,7 +451,7 @@ body[data-theme="dark"] #errorBanner { background: #3b1a1d; color: #ffd6d8; bord
 <label class="follow-label"><input type="checkbox" id="fsAutoFollow" checked="">自動跟隨</label>
 <button type="button" id="fsFontDecBtn" title="縮小字體" aria-label="縮小字體">A−</button>
 <button type="button" id="fsFontIncBtn" title="放大字體" aria-label="放大字體">A+</button>
-<button type="button" id="fsThemeBtn" class="icon-btn" title="切換主題" aria-label="切換主題">☀️</button>
+<button type="button" id="fsThemeBtn" class="icon-btn" title="切換主題" aria-label="切換主題"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </div>
 <div class="tf-actions">
 <button type="button" id="fsToggleBtn" class="icon-btn" title="進入全螢幕" aria-label="進入全螢幕">
@@ -441,15 +462,15 @@ body[data-theme="dark"] #errorBanner { background: #3b1a1d; color: #ffd6d8; bord
 </div>
 </div>
 <div id="notice" class="status" role="status" aria-live="polite">已重設，按開始即可重新測驗。</div>
-<section class="card results" id="results" hidden="" tabindex="-1"><div class="row between"><h2>這次的練習成果</h2><div class="row"><span class="small" id="resultTitle"></span><button type="button" id="shareResultBtn">📤 分享成績</button></div></div><div class="stats"><div class="stat"><span>正確字速</span><b id="netSpeed">0.0</b><span>正確字／分</span></div><div class="stat"><span>輸入字速</span><b id="grossSpeed">0.0</b><span>輸入字／分</span></div><div class="stat"><span>正確率</span><b id="accuracy">0%</b><span>漏字也納入計算</span></div><div class="stat"><span>測驗用時</span><b id="elapsed">3:00</b><span id="finishReason">時間到</span></div></div><div class="counts" id="counts"></div><div class="legend"><span><i style="background:#73a78a"></i>正確</span><span><i style="background:#e99e9c"></i>錯字【原→輸入】</span><span><i style="background:#dbc071"></i>多字【＋字】</span><span><i style="background:#b69cd8"></i>漏字【缺：字】</span><span><i style="background:#b4bfbc"></i>尚未輸入</span></div><div id="diff" class="diff" aria-label="逐字對齊結果"></div><p class="small">修正後的最終文字才計分。若文章有重複字句，會選擇修改最少、相同字較多的對齊方式。</p></section>
+<section class="card results" id="results" hidden="" tabindex="-1"><div class="row between"><h2>這次的練習成果</h2><div class="row"><span class="small" id="resultTitle"></span><button type="button" id="shareResultBtn" class="btn-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5 15.4 17.5M15.4 6.5 8.6 10.5"/></svg>分享成績</button></div></div><div class="stats"><div class="stat"><span>正確字速</span><b id="netSpeed">0.0</b><span>正確字／分</span></div><div class="stat"><span>輸入字速</span><b id="grossSpeed">0.0</b><span>輸入字／分</span></div><div class="stat"><span>正確率</span><b id="accuracy">0%</b><span>漏字也納入計算</span></div><div class="stat"><span>測驗用時</span><b id="elapsed">3:00</b><span id="finishReason">時間到</span></div></div><div class="counts" id="counts"></div><div class="legend"><span><i style="background:#73a78a"></i>正確</span><span><i style="background:#e99e9c"></i>錯字【原→輸入】</span><span><i style="background:#dbc071"></i>多字【＋字】</span><span><i style="background:#b69cd8"></i>漏字【缺：字】</span><span><i style="background:#b4bfbc"></i>尚未輸入</span></div><div id="diff" class="diff" aria-label="逐字對齊結果"></div><p class="small">修正後的最終文字才計分。若文章有重複字句，會選擇修改最少、相同字較多的對齊方式。</p></section>
 <details class="card details"><summary>怎麼計分？為什麼不會像其他測速軟體「錯一字就錯一大段」？</summary><p>許多傳統中打測速軟體是「按固定位置逐字比對」（第 1 字對第 1 字、第 2 字對第 2 字），只要中間不小心漏打或多打一個字，後面整段文字全部錯位，明明只錯 1 字卻被算錯一整大段，成績瞬間大失真。</p><p>本工具改採「最小編輯距離」逐字序列對齊：自動找出兩邊能重新接起來的相同片段，容許中間出現錯字、漏字或多字。替換、漏字、多字各只算 1 個錯誤，錯一字後立刻接回原文，不會連鎖判錯；同時每次依詞頻即時重組語法短句，沒有固定文章可以背題庫，更能真實反映平常的中文輸入速度。</p><ul><li>正確字速＝對齊後正確字數 ÷ 實際測驗分鐘數。</li><li>輸入字速＝最終輸入字數 ÷ 實際測驗分鐘數。修正掉的字不重複累加。</li><li>正確率＝正確字數 ÷（正確＋錯字＋多字＋漏字）× 100%。完全沒輸入時顯示 0%。</li><li>開啟「自動跟隨」時，前兩行自然往下輸入，之後游標和原文綠框盡量留在各自的第三行。空間不足時會往上調整。取消勾選即可自行捲動。輸入區以紅底標錯字、黃底標多字；漏字用紫色細線標示，原文的漏字則標為紫底。中文輸入法正在組字的部分暫不判錯，其他已確認文字的錯誤標示會持續保留。從原文開頭對齊到最可能的輸入終點；中途跳過的字算漏字，終點以後尚未打到的文章不扣分。同分時，優先選正確字較多、與輸入長度較接近的終點。</li><li>例如原文「今天天氣很好」，輸入「今天天很好」：5 字正確、1 字漏打，正確率 83.3%；後面的「很好」仍算正確。</li><li>原文與輸入區使用相同字型、字級、行高、寬度及捲軸留白。空白、全形空白與換行會自動移除，兩區皆依同一方式折行。標點預設計分；勾選忽略後，原文與已確認的輸入也會移除標點；全形與半形標點在計分時視為不同字。輸入不會自動轉換繁簡體，請依畫面題文輸入。</li><li>可自由選擇 1、3、5、10 分鐘測驗時長；按「開始測驗」會自動切換全螢幕並將原文與輸入區等比排滿畫面，提前交卷依實際用時計算。切換視窗仍繼續計時；輸入法尚未確認的組字不計入，時間到後不能補字。</li><li><strong>每 2～4 句描述一個情境</strong>，從 45 個主題輪流抽選。目標字數不含標點，最後一段會寫完。繁體採小麥注音詞頻，簡體採 jieba 詞頻。輕度加權用平方根，均勻抽樣讓較少見的詞也常有機會出現。勾選「忽略標點符號」即可只打正文。</li><li>支援 UTF-8 或 Big5 純文字 TXT／MD 自訂文章（匯入 `.md` 會自動清除 `#`、`**`、清單、連結網址與程式碼區塊等 Markdown 語法，只保留正文）。每篇最多 8,000 個有效字元、最多 50 篇；每次輸入上限 4,000 個有效字元。</li></ul></details>
 <section class="card history" id="historySection"><div class="row between"><h2>最近練習</h2><button id="clearHistory">清除紀錄</button></div><div class="table-wrap"><table><thead><tr><th>時間</th><th>文章</th><th>正確字／分</th><th>正確率</th><th>用時</th></tr></thead><tbody id="historyBody"></tbody></table></div></section>
-<section class="card weakness" id="weaknessSection" hidden=""><div class="row between"><div><h2 style="margin:0">常錯字統計（弱點分析）</h2><p class="small" id="weakSummary" style="margin:4px 0 0">累計記錄每次測驗中打錯或漏打的字，幫你找出最常卡關的字元。</p></div><div class="row"><button type="button" class="primary" id="practiceWeakBtn">🎯 針對弱點生成加強篇</button><button type="button" id="clearWeakBtn">清除弱點統計</button></div></div><div class="weak-grid" id="weakGrid"></div></section>
+<section class="card weakness" id="weaknessSection" hidden=""><div class="row between"><div><h2 style="margin:0">常錯字統計（弱點分析）</h2><p class="small" id="weakSummary" style="margin:4px 0 0">累計記錄每次測驗中打錯或漏打的字，幫你找出最常卡關的字元。</p></div><div class="row"><button type="button" class="primary btn-ico" id="practiceWeakBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>針對弱點生成加強篇</button><button type="button" id="clearWeakBtn">清除弱點統計</button></div></div><div class="weak-grid" id="weakGrid"></div></section>
 <footer>不需安裝、不需連線（多人對戰會透過公開即時通道同步）。單人練習紀錄保存在本機瀏覽器。</footer>
 </main>
 <dialog id="mpModal" class="mp-dialog">
   <div class="mp-head">
-    <div><h2>🏁 多人即時賽車對戰</h2><p class="small" style="margin:4px 0 0">公開通道會傳送房號、暱稱、題文及成績。請勿使用私人資料。</p></div>
+    <div><h2 class="btn-ico" style="justify-content:flex-start"><svg class="ico" style="width:20px;height:20px" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4m0 1h12l-2 4 2 4H4"/></svg>多人即時賽車對戰</h2><p class="small" style="margin:4px 0 0">公開通道會傳送房號、暱稱、題文及成績。請勿使用私人資料。</p></div>
     <button type="button" class="mp-close" id="mpCloseBtn" aria-label="關閉">✕</button>
   </div>
   <div id="mpPaneEntry">
@@ -457,16 +478,16 @@ body[data-theme="dark"] #errorBanner { background: #3b1a1d; color: #ffd6d8; bord
     <input id="mpNickInput" maxlength="16" placeholder="例如：小明、快手阿杰" value="">
     <div class="mp-grid">
       <div class="mp-card">
-        <h3>👑 我當房主開房</h3>
+        <h3>建立房間（房主）</h3>
         <span class="small" id="mpScript"></span><label>比賽題型
           <select id="mpRaceMode">
-            <option value="all" selected="">⚡ 綜合防背題短句（45 主題）</option>
-            <option value="work">💼 職場・科技・財經・工程</option>
-            <option value="life">🌿 居家・通勤・消費・旅遊</option>
-            <option value="growth">🎓 學習・校園・心理・醫學</option>
-            <option value="society">🌍 社會・法政・科學・地理</option>
-            <option value="humanities">📚 歷史・文學・哲學・藝文</option>
-            <option value="custom">📜 自訂文章／貼上短文飆速</option>
+            <option value="all" selected="">綜合防背題短文（45 主題）</option>
+            <option value="work">職場・科技・財經・工程</option>
+            <option value="life">居家・通勤・消費・旅遊</option>
+            <option value="growth">學習・校園・心理・醫學</option>
+            <option value="society">社會・法政・科學・地理</option>
+            <option value="humanities">歷史・文學・哲學・藝文</option>
+            <option value="custom">自訂文章／貼上短文飆速</option>
           </select>
         </label>
         <div class="row" style="margin:0">
@@ -490,15 +511,15 @@ body[data-theme="dark"] #errorBanner { background: #3b1a1d; color: #ffd6d8; bord
             <textarea id="mpCustomText" placeholder="貼上任何文章、短文或試題…"></textarea>
           </label>
         </div>
-        <button type="button" class="primary" id="mpCreateBtn">🚀 建立對戰房間</button>
+        <button type="button" class="primary btn-ico" id="mpCreateBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>建立對戰房間</button>
       </div>
       <div class="mp-card">
-        <h3>🎮 加入朋友房間</h3>
+        <h3>加入朋友房間</h3>
         <p class="small" style="margin:0">向房主取得 6 碼房號，或直接開啟房主分享的邀請連結。</p>
         <label>6 碼房號
           <input id="mpRoomInput" class="mp-code-input" maxlength="8" placeholder="輸入房號" autocomplete="off">
         </label>
-        <button type="button" class="primary" id="mpJoinBtn">⚡ 加入房間</button>
+        <button type="button" class="primary btn-ico" id="mpJoinBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>加入房間</button>
       </div>
     </div>
   </div>
@@ -509,17 +530,17 @@ body[data-theme="dark"] #errorBanner { background: #3b1a1d; color: #ffd6d8; bord
         <div class="mp-code-big" id="mpLobbyCode" title="點擊複製房號">------</div>
       </div>
       <div class="row" style="margin:0">
-        <button type="button" id="mpCopyCodeBtn">📋 複製房號</button>
-        <button type="button" id="mpCopyLinkBtn">🔗 複製邀請連結</button>
+        <button type="button" id="mpCopyCodeBtn" class="btn-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>複製房號</button>
+        <button type="button" id="mpCopyLinkBtn" class="btn-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg>複製邀請連結</button>
       </div>
     </div>
     <div class="row between"><strong id="mpLobbyMeta">已加入的賽車手</strong><span class="pill" id="mpPlayerCount">1 人</span></div>
     <div class="mp-players" id="mpLobbyPlayers"></div>
     <div class="row between" style="margin-top:12px">
-      <button type="button" id="mpLeaveBtn">🚪 離開房間</button>
+      <button type="button" id="mpLeaveBtn" class="btn-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>離開房間</button>
       <div class="row" style="margin:0">
-        <span class="small" id="mpWaitHostMsg" hidden="">⏳ 等待房主按下開始比賽…</span>
-        <button type="button" class="primary" id="mpStartRaceBtn" hidden="">🏁 開始比賽 (3-2-1)</button>
+        <span class="small" id="mpWaitHostMsg" hidden="">等待房主按下開始比賽…</span>
+        <button type="button" class="primary btn-ico" id="mpStartRaceBtn" hidden=""><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>開始比賽 (3-2-1)</button>
       </div>
     </div>
   </div>
@@ -527,16 +548,17 @@ body[data-theme="dark"] #errorBanner { background: #3b1a1d; color: #ffd6d8; bord
 </dialog>
 <dialog id="mpPodiumModal" class="mp-dialog">
   <div class="mp-head">
-    <div><h2>🏆 對戰即時頒獎台</h2><p class="small" id="mpPodiumSub" style="margin:4px 0 0">所有參賽者的即時完賽成績會持續更新。</p></div>
+    <div><h2 class="btn-ico" style="justify-content:flex-start"><svg class="ico" style="width:20px;height:20px" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>對戰即時頒獎台</h2><p class="small" id="mpPodiumSub" style="margin:4px 0 0">所有參賽者的即時完賽成績會持續更新。</p></div>
     <button type="button" class="mp-close" id="mpPodiumCloseBtn" aria-label="關閉">✕</button>
   </div>
   <div class="mp-podium-top3" id="mpPodiumTop3"></div>
   <div class="mp-podium-rest" id="mpPodiumRest"></div>
   <div class="row between" style="margin-top:14px">
-    <button type="button" id="mpPodiumLeaveBtn">🚪 離開房間</button>
+    <button type="button" id="mpPodiumLeaveBtn" class="btn-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>離開房間</button>
     <div class="row" style="margin:0">
-      <span class="small" id="mpPodiumWaitMsg" hidden="">⏳ 等待房主發起下一局…</span>
-      <button type="button" class="primary" id="mpRematchBtn" hidden="">🔄 再戰一局 (3-2-1)</button>
+      <button type="button" id="mpSharePodiumBtn" class="btn-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5 15.4 17.5M15.4 6.5 8.6 10.5"/></svg>分享戰報</button>
+      <span class="small" id="mpPodiumWaitMsg" hidden="">等待房主發起下一局…</span>
+      <button type="button" class="primary btn-ico" id="mpRematchBtn" hidden=""><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>再戰一局 (3-2-1)</button>
     </div>
   </div>
 </dialog>
@@ -549,6 +571,20 @@ body[data-theme="dark"] #errorBanner { background: #3b1a1d; color: #ffd6d8; bord
   <button type="button" id="closeGuide" aria-label="關閉">×</button>
   <div class="app-release">
     <div class="app-ver-line" dir="ltr"><b id="appVersion"></b> <span class="app-byline" data-verbatim>by TaiOne</span></div>
+    <section id="prefGroup" class="guide-prefs" aria-label="偏好設定">
+      <div class="pref-row">
+        <label class="pref-label" for="langSelect">介面語言</label>
+        <select id="langSelect"><option value="auto">自動偵測</option><option value="zh-TW" data-verbatim>繁體中文</option><option value="zh-CN" data-verbatim>简体中文</option></select>
+      </div>
+      <div class="pref-row">
+        <span class="pref-label">字體大小</span>
+        <div class="tool-group" role="group" aria-label="字體大小"><button type="button" class="tool-btn" id="fontDecBtn" title="縮小字體">A-</button><button type="button" class="tool-btn" id="fontLabelBtn" title="重設字體大小">21px</button><button type="button" class="tool-btn" id="fontIncBtn" title="放大字體">A+</button></div>
+      </div>
+      <div class="pref-row">
+        <span class="pref-label">色彩主題</span>
+        <div class="tool-group" role="group" aria-label="色彩主題"><button type="button" class="tool-btn active" data-theme-btn="light"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>明亮</button><button type="button" class="tool-btn" data-theme-btn="eyecare"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10zM2 21c0-3 1.9-5.5 5-6.5"/></svg>護眼</button><button type="button" class="tool-btn" data-theme-btn="dark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>深色</button></div>
+      </div>
+    </section>
     <div id="updateGroup">
       <button type="button" id="update" hidden>檢查更新並安裝</button>
       <div id="updateStatus" role="status"></div>
@@ -850,7 +886,7 @@ SOFTWARE.
   </div>
   <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-verbatim>查看 TaiOne 的其他應用程式 ↗</a>
 </dialog>
-<div id="toast" role="status" aria-live="polite"></div>
+<div id="toast" popover="manual" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastUndoBtn" hidden="">復原</button></div>
 <div id="errorBanner" role="alert" hidden=""><span>發生未預期的錯誤，已保護你的頁面。你可以重新載入或重設設定。</span><div class="row" style="gap:8px;margin:0"><button type="button" id="errReloadBtn">重新載入</button><button type="button" id="errResetBtn">重設設定</button><button type="button" id="errDismissBtn" aria-label="關閉">×</button></div></div>
 <script src="./opencc.js"></script>
 <script src="./simplified.js"></script>
@@ -907,7 +943,7 @@ function renderScript(){
   $('promptScript').querySelector('[value="original"]').hidden=!custom;
   $('promptScript').value=mp.racing?(mp.script==='zh-CN'?'zh-CN':'zh-TW'):custom?customScript:scriptChoice;
   const cn=(mp.racing?mp.script:scriptChoice)==='zh-CN';
-  $('freqProfile').options[0].textContent=ui(cn?'簡體詞頻加權（jieba）':'繁體詞頻加權（小麥注音）');
+  $('freqProfile').options[0].textContent=ui(cn?'日常高頻詞（jieba）':'日常高頻詞（小麥注音）');
   $('scriptHint').textContent=ui(custom?'只轉換本次題文，原稿不變。請按顯示的字形輸入。':
     cn?'簡體詞庫與詞頻。按簡體題文計分。':'繁體詞庫與詞頻。按繁體題文計分。');
   $('reference').lang=$('promptScript').value==='original'?'zh':$('promptScript').value;
@@ -962,15 +998,67 @@ const SCHEMA_VERSION=1;
 const embedded=JSON.parse($('embeddedData').textContent), key='typing-room:'+embedded.id;
 let mode='auto', genConfig={profile:'zipf',tier:'all',length:600,autoRegen:true}, autoDoc={id:'auto',name:'語法短句',text:'',sentenceCount:0,domainCount:0};
 let uiPrefs={theme:'light',fontSize:21}, weakness={}, mpNick='';
-const FONT_SIZES=[16,18,21,24,28,32], THEMES=['light','eyecare','dark'], THEME_LABELS={light:'☀️ 明亮',eyecare:'🌿 護眼',dark:'🌙 深色'}, THEME_COLORS={light:'#182d35',eyecare:'#2d3a33',dark:'#0b1215'};
+const FONT_SIZES=[16,18,21,24,28,32], THEMES=['light','eyecare','dark'], THEME_LABELS={light:'明亮',eyecare:'護眼',dark:'深色'}, THEME_COLORS={light:'#182d35',eyecare:'#2d3a33',dark:'#0b1215'};
+const THEME_ICONS={
+  light:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  eyecare:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10zM2 21c0-3 1.9-5.5 5-6.5"/></svg>',
+  dark:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+};
 function prefersReducedMotion(){return typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;}
-let toastTimer=null;
-function showToast(msg,ms=1800){
+let toastTimer=null, toastHideTimer=null, toastUndoFn=null;
+function hideToast(){
   const el=$('toast');if(!el)return;
-  clearTimeout(toastTimer);
-  el.textContent=msg;
+  clearTimeout(toastTimer);clearTimeout(toastHideTimer);
+  toastUndoFn=null;
+  el.classList.remove('show');
+  toastHideTimer=setTimeout(()=>{
+    try{if(typeof el.hidePopover==='function'&&el.matches(':popover-open'))el.hidePopover();}catch{}
+  },200);
+}
+function showToast(msg,opts){
+  const el=$('toast'), msgEl=$('toastMsg'), undoBtn=$('toastUndoBtn');if(!el||!msgEl)return;
+  clearTimeout(toastTimer);clearTimeout(toastHideTimer);
+  const ms=typeof opts==='number'?opts:(opts?.ms||(opts?.onUndo?5000:1800));
+  toastUndoFn=typeof opts==='object'&&typeof opts?.onUndo==='function'?opts.onUndo:null;
+  msgEl.textContent=msg;
+  if(undoBtn){
+    undoBtn.hidden=!toastUndoFn;
+    undoBtn.textContent=ui('復原');
+  }
+  try{
+    if(typeof el.showPopover==='function'){
+      if(el.matches(':popover-open'))el.hidePopover();
+      el.showPopover();
+    }
+  }catch{}
   el.classList.add('show');
-  toastTimer=setTimeout(()=>el.classList.remove('show'),ms);
+  toastTimer=setTimeout(hideToast,ms);
+}
+if($('toastUndoBtn'))$('toastUndoBtn').onclick=()=>{
+  const fn=toastUndoFn;
+  hideToast();
+  if(fn)fn();
+};
+const PUBLIC_URL='https://peterkuo.github.io/typing-test-zh/';
+async function shareContent(title,text,url=PUBLIC_URL){
+  const copyText=url?(text+'\n'+url):text;
+  if(navigator.share){
+    try{
+      await navigator.share(url?{title,text,url}:{title,text});
+      return;
+    }catch(err){
+      if(err&&err.name==='AbortError')return;
+    }
+  }
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(copyText);
+      showToast(ui('已複製分享內容。'));
+      tell(ui('已複製分享內容。'));
+      return;
+    }
+  }catch{}
+  window.prompt(ui('請複製以下分享內容：'),copyText);
 }
 function sanitizeWeakness(raw){
   const clean={};
@@ -1032,8 +1120,8 @@ function applyUiPrefs(){
   document.documentElement.style.setProperty('--type-size',uiPrefs.fontSize+'px');
   document.documentElement.style.setProperty('--type-line',Math.round(uiPrefs.fontSize*1.9)+'px');
   $('fontLabelBtn').textContent=uiPrefs.fontSize+'px';
-  const themeButton=$('fsThemeBtn'),[icon,label]=ui(THEME_LABELS[uiPrefs.theme]).split(' ');
-  themeButton.textContent=icon;
+  const themeButton=$('fsThemeBtn'),label=ui(THEME_LABELS[uiPrefs.theme]||THEME_LABELS.light);
+  themeButton.innerHTML=THEME_ICONS[uiPrefs.theme]||THEME_ICONS.light;
   themeButton.title=ui('切換主題，目前為')+label;
   themeButton.setAttribute('aria-label',themeButton.title);
   document.querySelectorAll('[data-theme-btn]').forEach(btn=>btn.classList.toggle('active',btn.dataset.themeBtn===uiPrefs.theme));
@@ -1205,14 +1293,20 @@ function renderDocs(){
   renderReference();
   lock(busy());
 }
+function updateTypingOverlay(){
+  const btn=$('typingOverlayBtn');if(!btn)return;
+  const d=current();
+  btn.hidden=state!=='ready'||busy()||!d||!d.text||sourceChars.length===0;
+}
 function renderReference(){
   const d=busy()?session:current();
   if(!d||!d.text){
     sourceChars=[];sourceSpans=[];sourceClasses=[];activeSourceIndex=-1;
     $('reference').replaceChildren();
     $('sourceCount').textContent=ui('0 字');
-    $('docInfo').textContent=mode==='custom'?ui('尚未加入自訂文章，請匯入 TXT／MD 或貼上文章，或切換至「語法短句生成」。'):ui('請按「換一篇」生成文章。');
+    $('docInfo').textContent=mode==='custom'?ui('尚未加入自訂文章，請匯入 TXT／MD 或貼上文章，或切換至「防背題短文」。'):ui('請按「換一篇」生成文章。');
     $('startBtn').disabled=true;
+    updateTypingOverlay();
     return;
   }
   sourceChars=chars(d.text,$('ignorePunc').checked);sourceSpans=[];sourceClasses=[];activeSourceIndex=-1;
@@ -1221,28 +1315,29 @@ function renderReference(){
   $('reference').replaceChildren(frag);$('reference').scrollTop=0;$('sourceCount').textContent=sourceChars.length+ui(' 字');
   describeDocument(d);
   if(!busy())$('startBtn').disabled=false;
+  updateTypingOverlay();
   setSourceTarget(0);
 }
 function describeDocument(d){
   if(mode==='auto'){
-    $('docInfo').textContent=ui('依詞頻動態組句 · 本篇 ')+sourceChars.length+ui(' 個計分字元 · 共 ')+autoDoc.sentenceCount+ui(' 句（涵蓋 ')+autoDoc.domainCount+ui(' 個主題）');
+    $('docInfo').textContent=ui('依詞頻動態組句 · 本篇 ')+sourceChars.length+ui(' 個有效字數 · 共 ')+autoDoc.sentenceCount+ui(' 句（涵蓋 ')+autoDoc.domainCount+ui(' 個主題）');
   }else{
-    $('docInfo').textContent=ui('自訂題庫共 ')+docs.length+ui(' 篇文章 · 本篇 ')+sourceChars.length+ui(' 個計分字元')+(sourceChars.length<300?ui(' · 文章較短，建議自行加入較長的文章。'):'');
+    $('docInfo').textContent=ui('自訂題庫共 ')+docs.length+ui(' 篇文章 · 本篇 ')+sourceChars.length+ui(' 個有效字數')+(sourceChars.length<300?ui(' · 文章較短，建議自行加入較長的文章。'):'');
   }
 }
 function updateCount(){const n=chars(committed,session?session.ignore:$('ignorePunc').checked).length;$('inputCount').textContent=ui('已輸入 ')+n+ui(' 字');$('tfProgress').textContent=n+' / '+sourceChars.length;$('tfProgress').setAttribute('aria-label',ui('已輸入 ')+n+' / '+sourceChars.length+ui(' 字'));}
-function reset(keepFs=false){clearInterval(tick);clearTimeout(liveTimer);liveSeq++;liveResult=null;liveText='';cursorMap=[0];state='ready';composing=false;compositionRange=null;committed='';finalText='';session=null;if(!keepFs)exitTestMode();$('typing').value='';$('typing').disabled=true;$('results').hidden=true;const clockStr=formatClock(duration);$('clock').textContent=clockStr;$('clock').classList.remove('urgent');$('progress').max=duration;$('progress').value=duration;$('liveProgressFill').style.width='100%';$('liveProgressFill').classList.remove('urgent');$('phase').textContent=ui('準備就緒');$('timerNote').textContent=ui('按開始自動全螢幕，第一次輸入才計時');$('startBtn').disabled=false;$('startBtn').textContent=ui('開始測驗');$('finishBtn').disabled=true;$('fsFinishBtn').disabled=true;$('resetBtn').disabled=true;lock(false);updateDurationUI();updateCount();$('typing').scrollTop=0;$('reference').scrollTop=0;renderInputOverlay();clearSourceMarks();updateLiveStats();$('liveClock').textContent=clockStr;$('liveClock').classList.remove('urgent');$('liveState').textContent=ui('準備就緒');}
+function reset(keepFs=false){clearInterval(tick);clearTimeout(liveTimer);liveSeq++;liveResult=null;liveText='';cursorMap=[0];state='ready';composing=false;compositionRange=null;committed='';finalText='';session=null;if(!keepFs)exitTestMode();$('typing').value='';$('typing').disabled=true;$('results').hidden=true;const clockStr=formatClock(duration);$('clock').textContent=clockStr;$('clock').classList.remove('urgent');$('progress').max=duration;$('progress').value=duration;$('liveProgressFill').style.width='100%';$('liveProgressFill').classList.remove('urgent');$('phase').textContent=ui('準備就緒');$('timerNote').textContent=ui('按開始自動全螢幕，第一次輸入才計時');$('startBtn').disabled=false;$('startBtn').textContent=ui('開始測驗');$('finishBtn').disabled=true;$('fsFinishBtn').disabled=true;$('resetBtn').disabled=true;lock(false);updateDurationUI();updateCount();$('typing').scrollTop=0;$('reference').scrollTop=0;renderInputOverlay();clearSourceMarks();updateLiveStats();$('liveClock').textContent=clockStr;$('liveClock').classList.remove('urgent');$('liveState').textContent=ui('準備就緒');updateTypingOverlay();}
 function elapsed(){return Math.max(performance.now()-started,Date.now()-wallStarted,0)/1000;}
 function begin(){if(state!=='armed')return;state='running';started=performance.now();wallStarted=Date.now();$('phase').textContent=ui('測驗進行中');$('liveState').textContent=ui('進行中');tell(ui('測驗進行中（')+durationLabel(session.duration)+ui('）。原文會自動跟隨游標；選字確認後即時標示錯字。'));$('timerNote').textContent=ui('保持節奏，正確比急快更重要');$('finishBtn').disabled=false;$('fsFinishBtn').disabled=false;tick=setInterval(updateTimer,100);updateTimer();}
 function updateTimer(){if(state!=='running')return;const limit=session?session.duration:duration, left=Math.max(0,limit-elapsed()), urgent=left<=Math.min(20,limit*0.2);$('clock').textContent=formatClock(left);$('clock').classList.toggle('urgent',urgent);$('progress').max=limit;$('progress').value=left;$('liveClock').textContent=$('clock').textContent;$('liveClock').classList.toggle('urgent',urgent);$('liveProgressFill').style.width=(limit?left/limit*100:0).toFixed(2)+'%';$('liveProgressFill').classList.toggle('urgent',urgent);updateLiveStats();if(left<=0)finish('timeout');}
-function arm(){if(mode==='auto'&&state==='finished'&&genConfig.autoRegen){generateAutoDoc();renderReference();}const d=current();if(!d||chars(d.text,$('ignorePunc').checked).length===0){tell(mode==='custom'&&!d?ui('請先新增或匯入文章，或切換至「語法短句生成」。'):ui('忽略標點後，這篇文章沒有可計分的文字，請換一篇或取消忽略標點。'));return;}reset(true);state='armed';session={name:d.name,text:d.text,ignore:$('ignorePunc').checked,duration};lock(true);$('typing').disabled=false;$('typing').placeholder=ui('從原文第一個字開始輸入…');$('startBtn').disabled=true;$('resetBtn').disabled=false;$('fsFinishBtn').disabled=true;$('tfTitle').textContent=$('tfTitle').title=d.name;$('fsAutoFollow').checked=$('autoFollow').checked;$('fsIgnorePunc').checked=$('ignorePunc').checked;updateCount();$('phase').textContent=ui('等待第一個輸入');$('liveState').textContent=ui('等待輸入');$('timerNote').textContent=ui('輸入第一個按鍵／開始組字時啟動');tell(ui('已進入全螢幕測驗。第一次輸入後開始 ')+durationLabel(duration)+ui('倒數。'));$('typing').scrollTop=0;enterTestMode();}
+function arm(){if(mode==='auto'&&state==='finished'&&genConfig.autoRegen){generateAutoDoc();renderReference();}const d=current();if(!d||chars(d.text,$('ignorePunc').checked).length===0){tell(mode==='custom'&&!d?ui('請先新增或匯入文章，或切換至「防背題短文」。'):ui('忽略標點後，這篇文章沒有可計分的文字，請換一篇或取消忽略標點。'));return;}reset(true);state='armed';session={name:d.name,text:d.text,ignore:$('ignorePunc').checked,duration};lock(true);updateTypingOverlay();$('typing').disabled=false;$('typing').placeholder=ui('從原文第一個字開始輸入…');$('startBtn').disabled=true;$('resetBtn').disabled=false;$('fsFinishBtn').disabled=true;$('tfTitle').textContent=$('tfTitle').title=d.name;$('fsAutoFollow').checked=$('autoFollow').checked;$('fsIgnorePunc').checked=$('ignorePunc').checked;updateCount();$('phase').textContent=ui('等待第一個輸入');$('liveState').textContent=ui('等待輸入');$('timerNote').textContent=ui('輸入第一個按鍵／開始組字時啟動');tell(ui('已進入全螢幕測驗。第一次輸入後開始 ')+durationLabel(duration)+ui('倒數。'));$('typing').scrollTop=0;enterTestMode();}
 /* Prefix edit alignment. Unit-cost substitution / insertion / deletion.
    Full input is aligned to a prefix of reference; untouched suffix is free.
    Ties: more exact matches, then endpoint nearest typed length, then earliest.
    Directions: 1 diagonal, 2 deletion from reference, 3 extra input. */
 function align(reference,input){const m=reference.length,n=input.length,w=m+1,trace=new Uint8Array((n+1)*w);let cost=new Uint16Array(w),matches=new Uint16Array(w),next=new Uint16Array(w),nextMatches=new Uint16Array(w);for(let j=1;j<=m;j++){cost[j]=j;trace[j]=2;}for(let i=1;i<=n;i++){next[0]=i;nextMatches[0]=0;trace[i*w]=3;for(let j=1;j<=m;j++){const same=input[i-1]===reference[j-1];let best=cost[j-1]+(same?0:1),hit=matches[j-1]+(same?1:0),dir=1;const del=next[j-1]+1,dh=nextMatches[j-1];if(del<best||(del===best&&dh>hit)){best=del;hit=dh;dir=2;}const ins=cost[j]+1,ih=matches[j];if(ins<best||(ins===best&&ih>hit)){best=ins;hit=ih;dir=3;}next[j]=best;nextMatches[j]=hit;trace[i*w+j]=dir;}[cost,next]=[next,cost];[matches,nextMatches]=[nextMatches,matches];}let end=0;for(let j=1;j<=m;j++){if(cost[j]<cost[end]||(cost[j]===cost[end]&&(matches[j]>matches[end]||(matches[j]===matches[end]&&Math.abs(j-n)<Math.abs(end-n)))))end=j;}let i=n,j=end;const ops=[],counts={correct:0,sub:0,ins:0,del:0};while(i||j){const dir=trace[i*w+j];if(dir===1){const a=reference[--j],b=input[--i],type=a===b?'correct':'sub';counts[type]++;ops.push({type,a,b});}else if(dir===2){counts.del++;ops.push({type:'del',a:reference[--j]});}else{counts.ins++;ops.push({type:'ins',b:input[--i]});}}ops.reverse();return {ops,counts,end,tail:reference.slice(end),inputLength:n};}
 function formatTime(s){const tenth=Math.round(s*10);return Math.floor(tenth/600)+':'+String(Math.floor(tenth/10)%60).padStart(2,'0')+(tenth%10?'.'+tenth%10:'');}
-function finish(reason){if(state!=='running')return;const limit=session?session.duration:duration, seconds=reason==='timeout'?limit:Math.min(limit,elapsed());clearInterval(tick);clearTimeout(liveTimer);liveSeq++;state='finished';finalText=committed;exitTestMode();$('typing').value=finalText;$('typing').disabled=true;composing=false;compositionRange=null;$('finishBtn').disabled=true;$('fsFinishBtn').disabled=true;$('startBtn').disabled=false;$('startBtn').textContent=ui('再測一次');$('phase').textContent=ui('測驗完成');$('liveState').textContent=ui('已完成');$('timerNote').textContent=reason==='timeout'?durationLabel(limit)+ui('到，已自動交卷'):reason==='complete'?ui('已全部打完！'):ui('已提前交卷，依實際用時計算');lock(false);if(reason==='timeout'){$('clock').textContent='00:00';$('progress').value=0;$('liveProgressFill').style.width='0%';}tell(ui('正在對齊文字並計算成績…'));const result=align(chars(session.text,session.ignore),chars(finalText,session.ignore));liveText=committed;liveResult=result;paintLiveResult(result);updateLiveStats(seconds);$('liveClock').textContent=$('clock').textContent;showResult(result,seconds,reason);if(mp.active&&mp.racing)mpOnLocalFinish(result,seconds);}
+function finish(reason){if(state!=='running')return;const limit=session?session.duration:duration, seconds=reason==='timeout'?limit:Math.min(limit,elapsed());clearInterval(tick);clearTimeout(liveTimer);liveSeq++;state='finished';finalText=committed;exitTestMode();$('typing').value=finalText;$('typing').disabled=true;composing=false;compositionRange=null;$('finishBtn').disabled=true;$('fsFinishBtn').disabled=true;$('startBtn').disabled=false;$('startBtn').textContent=ui('再測一次');updateTypingOverlay();$('phase').textContent=ui('測驗完成');$('liveState').textContent=ui('已完成');$('timerNote').textContent=reason==='timeout'?durationLabel(limit)+ui('到，已自動交卷'):reason==='complete'?ui('已全部打完！'):ui('已提前交卷，依實際用時計算');lock(false);if(reason==='timeout'){$('clock').textContent='00:00';$('progress').value=0;$('liveProgressFill').style.width='0%';}tell(ui('正在對齊文字並計算成績…'));const result=align(chars(session.text,session.ignore),chars(finalText,session.ignore));liveText=committed;liveResult=result;paintLiveResult(result);updateLiveStats(seconds);$('liveClock').textContent=$('clock').textContent;showResult(result,seconds,reason);if(mp.active&&mp.racing)mpOnLocalFinish(result,seconds);}
 function renderScoreLabels(result,reason){const c=result.counts;$('finishReason').textContent=reason==='timeout'?ui('時間到，自動交卷'):reason==='complete'?ui('全文完賽'):ui('提前交卷');$('resultTitle').textContent=session.name;$('counts').textContent=ui('正確 ')+c.correct+ui(' 字　／　錯字 ')+c.sub+ui(' 字　／　多字 ')+c.ins+ui(' 字　／　漏字 ')+c.del+ui(' 字　／　未輸入 ')+result.tail.length+ui(' 字');}
 let finishKind;
 function showResult(result,seconds,reason){finishKind=reason;const c=result.counts,total=c.correct+c.sub+c.ins+c.del,accuracy=total?c.correct/total*100:0,minutes=seconds/60,net=minutes?c.correct/minutes:0,gross=minutes?result.inputLength/minutes:0;$('netSpeed').textContent=net.toFixed(1);$('grossSpeed').textContent=gross.toFixed(1);$('accuracy').textContent=accuracy.toFixed(1)+'%';$('elapsed').textContent=formatTime(seconds);renderScoreLabels(result,reason);const frag=document.createDocumentFragment();for(const op of result.ops){const span=document.createElement('span');span.className=op.type==='correct'?'ok':op.type;span.textContent=op.type==='correct'?op.b:op.type==='sub'?'【'+op.a+'→'+op.b+'】':op.type==='ins'?'【＋'+op.b+'】':ui('【缺：')+op.a+'】';frag.append(span);}if(result.tail.length){const span=document.createElement('span');span.className='tail';span.textContent=result.tail.join('');frag.append(span);}$('diff').replaceChildren(frag);$('results').hidden=false;recordWeakness(result);history.unshift({date:Date.now(),name:session.name,net,accuracy,seconds});history=history.slice(0,20);save();renderHistory();renderWeakness();tell(ui('測驗完成。下方可查看正確字速、正確率、逐字對齊與常錯字弱點分析。')+(seconds<30?ui('本次少於 30 秒，字速容易波動。'):''));if(!mp.active)$('results').scrollIntoView({behavior:prefersReducedMotion()?'auto':'smooth',block:'start'});}
@@ -1317,7 +1412,7 @@ window.addEventListener('resize',()=>{renderInputOverlay();scheduleFollow();});
 document.addEventListener('fullscreenchange',()=>{updateFsButton();requestAnimationFrame(()=>{renderInputOverlay();scheduleFollow();});});
 function triggerFinish(){const limit=session?session.duration:duration;if(elapsed()>=limit)finish('timeout');else finish('manual');}
 function triggerReset(){if(state==='running'&&!confirm(ui('要放棄這次測驗並重來嗎？')))return;reset();tell(ui('已重設，按開始即可重新測驗。'));}
-$('startBtn').onclick=arm;$('finishBtn').onclick=triggerFinish;$('fsFinishBtn').onclick=triggerFinish;$('resetBtn').onclick=triggerReset;$('fsResetBtn').onclick=triggerReset;
+$('startBtn').onclick=arm;if($('typingOverlayBtn'))$('typingOverlayBtn').onclick=arm;$('finishBtn').onclick=triggerFinish;$('fsFinishBtn').onclick=triggerFinish;$('resetBtn').onclick=triggerReset;$('fsResetBtn').onclick=triggerReset;
 $('fsToggleBtn').onclick=()=>{if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});}else{document.documentElement.requestFullscreen?.().catch(()=>{});}$('typing').focus();};
 document.querySelectorAll('.dur-btn').forEach(btn=>{btn.onclick=()=>{if(busy())return;const sec=Number(btn.dataset.sec);if(!VALID_DURATIONS.includes(sec))return;duration=sec;updateDurationUI();save();tell(ui('已切換測驗時間為 ')+durationLabel(duration)+'。');};});
 $('typing').addEventListener('beforeinput',e=>{if(!busy()){e.preventDefault();return;}if(['insertFromPaste','insertFromDrop'].includes(e.inputType)){e.preventDefault();tell(ui('測驗區不接受貼上或拖放，請逐字輸入。'));return;}if(state==='running'&&elapsed()>=(session?session.duration:duration)){e.preventDefault();finish('timeout');return;}if(state==='armed'&&(e.data||e.inputType.startsWith('insert')))begin();});
@@ -1326,7 +1421,7 @@ function acceptInput(){if(state==='finished'){$('typing').value=finalText;render
 $('typing').addEventListener('compositionend',()=>{composing=false;compositionRange=null;acceptInput();});$('typing').addEventListener('input',e=>{if(state==='finished'){$('typing').value=finalText;renderInputOverlay();return;}if(!composing&&!e.isComposing)acceptInput();else{renderInputOverlay();scheduleFollow();}});
 for(const event of ['paste','drop'])$('typing').addEventListener(event,e=>{e.preventDefault();tell(ui('測驗區不接受貼上或拖放，請逐字輸入。'));});
 document.addEventListener('visibilitychange',()=>{if(state==='running')updateTimer();});
-function switchMode(nextMode){if(mode===nextMode||busy())return;mode=nextMode;if(mode==='auto'&&!autoDoc.text)generateAutoDoc();reset();renderDocs();save();tell(mode==='auto'?ui('已切換至語法短句生成模式。'):ui('已切換至自訂文章模式。'));}
+function switchMode(nextMode){if(mode===nextMode||busy())return;mode=nextMode;if(mode==='auto'&&!autoDoc.text)generateAutoDoc();reset();renderDocs();save();tell(mode==='auto'?ui('已切換至防背題短文模式。'):ui('已切換至自訂文章模式。'));}
 $('modeAutoBtn').onclick=()=>switchMode('auto');
 $('modeCustomBtn').onclick=()=>switchMode('custom');
 function regenNow(msg){generateAutoDoc();reset();renderReference();save();if(msg)tell(msg);}
@@ -1363,7 +1458,24 @@ function toggleIgnorePunc(checked,fromFooter){
 $('docSelect').onchange=()=>{selected=$('docSelect').value;reset();renderReference();save();};$('ignorePunc').onchange=()=>toggleIgnorePunc($('ignorePunc').checked,false);$('fsIgnorePunc').onchange=()=>toggleIgnorePunc($('fsIgnorePunc').checked,true);$('randomBtn').onclick=()=>{const options=docs.filter(x=>x.id!==selected);if(options.length)selected=options[Math.floor(Math.random()*options.length)].id;reset();renderDocs();save();};
 function openEditor(edit){const cur=docs.find(x=>x.id===selected)||docs[0];if(edit&&!cur)return;editId=edit?cur.id:null;$('editorTitle').textContent=edit?ui('編輯文章'):ui('新增文章');$('articleName').value=edit?cur.name:'';$('articleText').value=edit?cur.text:'';$('editorError').textContent='';$('editor').showModal();}
 $('addBtn').onclick=()=>openEditor(false);$('editBtn').onclick=()=>openEditor(true);$('cancelEditor').onclick=()=>$('editor').close();$('editorForm').onsubmit=e=>{e.preventDefault();const name=$('articleName').value.trim(),text=$('articleText').value.trim(),count=chars(text).length;if(!name||!count){$('editorError').textContent=ui('請填寫文章名稱與正文。');return;}if(count>MAX_DOC||text.length>80000){$('editorError').textContent=ui('每篇最多 8,000 個有效字元，請分成較短的文章。');return;}if(!editId&&docs.length>=50){$('editorError').textContent=ui('最多可保留 50 篇文章，請先刪除不需要的文章。');return;}if(editId){Object.assign(docs.find(x=>x.id===editId),{name,text});selected=editId;}else{const doc={id:uid(),name,text};docs.push(doc);selected=doc.id;}$('editor').close();reset();renderDocs();save();tell(ui('已儲存文章「')+name+'」。');};
-$('deleteBtn').onclick=()=>{const cur=docs.find(x=>x.id===selected)||docs[0];if(!cur)return;if(!confirm(ui('刪除文章「')+cur.name+'」？'))return;docs=docs.filter(x=>x.id!==cur.id);selected=docs[0]?.id||null;reset();renderDocs();save();tell(ui('已刪除文章。'));};
+$('deleteBtn').onclick=()=>{
+  const idx=docs.findIndex(x=>x.id===selected);
+  const pos=idx>=0?idx:0, cur=docs[pos];
+  if(!cur)return;
+  const removed={...cur};
+  docs=docs.filter(x=>x.id!==cur.id);
+  selected=docs[Math.min(pos,docs.length-1)]?.id||null;
+  reset();renderDocs();save();
+  tell(ui('已刪除文章「')+removed.name+'」。');
+  showToast(ui('已刪除文章「')+removed.name+'」',{ms:5000,onUndo:()=>{
+    if(docs.some(x=>x.id===removed.id))return;
+    docs.splice(Math.min(pos,docs.length),0,removed);
+    selected=removed.id;
+    reset();renderDocs();save();
+    tell(ui('已復原文章「')+removed.name+'」。');
+    showToast(ui('已復原文章。'));
+  }});
+};
 function stripMarkdown(md){
   return md
     .replace(/\r\n?/g,'\n')
@@ -1392,7 +1504,15 @@ function stripMarkdown(md){
     .trim();
 }
 $('importBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=async()=>{const files=Array.from($('fileInput').files),errors=[];let added=0;const encoding=$('encoding').value;lock(true);$('startBtn').disabled=true;try{for(const file of files){if(docs.length>=50){errors.push(file.name+ui('：題庫已滿 50 篇'));continue;}if(!/\.(txt|md)$/i.test(file.name)){errors.push(file.name+ui('：僅支援 TXT／MD'));continue;}if(file.size>500000){errors.push(file.name+ui('：檔案過大'));continue;}try{const raw=new TextDecoder(encoding,{fatal:true}).decode(await file.arrayBuffer()).replace(/^\uFEFF/,''),text=(/\.md$/i.test(file.name)?stripMarkdown(raw):raw).trim(),count=chars(text).length;if(!count||count>MAX_DOC||text.length>80000){errors.push(file.name+ui('：文章空白或超過 8,000 字'));continue;}const doc={id:uid(),name:file.name.replace(/\.(txt|md)$/i,'').slice(0,100)||ui('未命名文章'),text};docs.push(doc);selected=doc.id;added++;}catch(e){errors.push(file.name+ui('：讀取失敗，請確認編碼是否應選 Big5'));}}}finally{$('fileInput').value='';reset();renderDocs();save();tell(ui('已匯入 ')+added+ui(' 篇文章。')+errors.join('；'));}};
-$('clearHistory').onclick=()=>{if(confirm(ui('清除所有練習紀錄？'))){history=[];save();renderHistory();}};
+$('clearHistory').onclick=()=>{
+  if(!history.length)return;
+  const prev=history.slice();
+  history=[];save();renderHistory();
+  showToast(ui('已清除練習紀錄'),{ms:5000,onUndo:()=>{
+    history=prev;save();renderHistory();
+    showToast(ui('已復原練習紀錄。'));
+  }});
+};
 $('fontDecBtn').onclick=()=>stepFontSize(-1);
 $('fontIncBtn').onclick=()=>stepFontSize(1);
 $('fontLabelBtn').onclick=()=>{uiPrefs.fontSize=21;applyUiPrefs();save();};
@@ -1401,7 +1521,15 @@ $('fsFontIncBtn').onclick=()=>{stepFontSize(1);$('typing').focus();};
 $('fsThemeBtn').onclick=()=>{const next=THEMES[(THEMES.indexOf(uiPrefs.theme)+1)%THEMES.length];setTheme(next);$('typing').focus();};
 document.querySelectorAll('[data-theme-btn]').forEach(btn=>{btn.onclick=()=>setTheme(btn.dataset.themeBtn);});
 $('practiceWeakBtn').onclick=generateWeaknessDoc;
-$('clearWeakBtn').onclick=()=>{if(confirm(ui('清除所有常錯字弱點統計？'))){weakness={};save();renderWeakness();}};
+$('clearWeakBtn').onclick=()=>{
+  if(!Object.keys(weakness).length)return;
+  const prev=JSON.parse(JSON.stringify(weakness));
+  weakness={};save();renderWeakness();
+  showToast(ui('已清除常錯字統計'),{ms:5000,onUndo:()=>{
+    weakness=prev;save();renderWeakness();
+    showToast(ui('已復原常錯字統計。'));
+  }});
+};
 
 /* ===== 多人即時賽車對戰（零伺服器：內建精簡 MQTT over WSS + BroadcastChannel 雙通道同步） ===== */
 const MP_COLORS=['#148f77','#d9534f','#2980b9','#e67e22','#8e44ad','#16a085','#c0392b','#2c3e50','#d4ac0d','#27ae60'];
@@ -1431,7 +1559,7 @@ function mpConnectTransport(roomCode){
   mpDisconnectTransport();
   mp.room=roomCode;
   mp.wsConnected=false;
-  mpSetStatus(ui('🔄 正在連線至即時對戰房間 ')+roomCode+'…');
+  mpSetStatus(ui('正在連線至即時對戰房間 ')+roomCode+'…');
   if(typeof BroadcastChannel==='function'){
     try{
       mp.bc=new BroadcastChannel('typing-room-mp:'+roomCode);
@@ -1466,7 +1594,7 @@ function mpConnectTransport(roomCode){
             mpSendPacket([0x82,...mpEncLen(subPl.length),...subPl]);
             clearInterval(mp.pingTimer);
             mp.pingTimer=setInterval(()=>mpSendPacket([0xC0,0]),20000);
-            mpSetStatus(ui('✅ 已連線！房號：')+mp.room+ui('（跨裝置與同機分頁皆可即時同步）'));
+            mpSetStatus(ui('已連線！房號：')+mp.room+ui('（跨裝置與同機分頁皆可即時同步）'));
             mpEmit({type:'hello'});
           }else if(type===3){
             const tLen=(buf[off]<<8)|buf[off+1];
@@ -1483,10 +1611,10 @@ function mpConnectTransport(roomCode){
         mp.wsConnected=false;
         clearInterval(mp.pingTimer);
         if(!opened&&idx+1<MP_BROKERS.length){tryBroker(idx+1);}
-        else{mpSetStatus(ui('⚠️ 雲端通道暫時斷線，已改用本機分頁同步（同瀏覽器仍可對戰）。'));}
+        else{mpSetStatus(ui('雲端通道暫時斷線，已改用本機分頁同步（同瀏覽器仍可對戰）。'));}
       };
     }catch(e){
-      mpSetStatus(ui('⚠️ 目前離線中，僅支援同瀏覽器多開分頁對戰。'));
+      mpSetStatus(ui('目前離線中，僅支援同瀏覽器多開分頁對戰。'));
     }
   };
   tryBroker(mp.brokerIdx);
@@ -1590,7 +1718,7 @@ function mpRenderLobby(){
     const div=document.createElement('div');div.className='mp-player-chip';
     div.innerHTML=mpCarSvg(p.color)+'<div style="min-width:0;flex:1"><div class="mp-player-name"></div></div><span class="mp-badge'+(p.isHost?' host':'')+'"></span>';
     div.querySelector('.mp-player-name').textContent=p.nick+(p.id===mp.myId?ui('（你）'):'');
-    div.querySelector('.mp-badge').textContent=p.isHost?ui('👑 房主'):ui('🎮 挑戰者');
+    div.querySelector('.mp-badge').textContent=p.isHost?ui('房主'):ui('挑戰者');
     frag.append(div);
   }
   wrap.append(frag);
@@ -1599,12 +1727,11 @@ function mpRenderTrack(){
   const list=mpSortedPlayers();
   const wrap=$('mpRaceLanes');wrap.replaceChildren();
   const frag=document.createDocumentFragment();
-  const medals=['🥇','🥈','🥉'];
   list.forEach((p,idx)=>{
     const pill=document.createElement('div');
     pill.className='mp-rank-pill'+(p.id===mp.myId?' me':'');
-    const rankStr=idx<3?medals[idx]:'#'+(idx+1);
-    const doneMark=p.finished?' 🏁':'';
+    const rankStr='#'+(idx+1);
+    const doneMark=p.finished?' ✓':'';
     pill.innerHTML='<span class="mp-rank-pos"></span><span class="mp-rank-dot"></span><span class="mp-rank-name"></span><span class="mp-rank-chars"></span>';
     pill.querySelector('.mp-rank-pos').textContent=rankStr;
     pill.querySelector('.mp-rank-dot').style.background=p.color;
@@ -1649,7 +1776,7 @@ function mpStartLocalCountdown(payload){
   autoDoc={id:payload.raceId,name:payload.title,text:payload.text,sentenceCount:payload.text.split('。').filter(Boolean).length,domainCount:payload.domainCount||0};
   duration=mp.raceDuration;updateDurationUI();
   reset(true);renderDocs();
-  $('mpTrackRoomLabel').textContent=ui('🏁 房號 ')+mp.room;
+  $('mpTrackRoomLabel').textContent=ui('房號 ')+mp.room;
   document.body.classList.add('test-mode','mp-racing');
   mpRenderTrack();
   $('mpCountdown').hidden=false;
@@ -1706,7 +1833,7 @@ function mpOnLocalFinish(result,seconds){
   if(!$('mpPodiumModal').open)$('mpPodiumModal').showModal();
 }
 function mpRenderPodium(){
-  const list=mpSortedPlayers(), medals=['🥇','🥈','🥉'];
+  const list=mpSortedPlayers(), medals=['#1','#2','#3'];
   const top3=$('mpPodiumTop3'), rest=$('mpPodiumRest');
   top3.replaceChildren();rest.replaceChildren();
   list.slice(0,3).forEach((p,idx)=>{
@@ -1743,11 +1870,22 @@ $('mpJoinBtn').onclick=()=>{
   mpEnterRoom(code,false);
 };
 $('mpCopyCodeBtn').onclick=$('mpLobbyCode').onclick=()=>{
-  navigator.clipboard?.writeText(mp.room).then(()=>{mpSetStatus(ui('📋 已複製房號：')+mp.room);showToast(ui('已複製房號：')+mp.room);}).catch(()=>mpSetStatus(ui('房號：')+mp.room));
+  navigator.clipboard?.writeText(mp.room).then(()=>{mpSetStatus(ui('已複製房號：')+mp.room);showToast(ui('已複製房號：')+mp.room);}).catch(()=>mpSetStatus(ui('房號：')+mp.room));
 };
 $('mpCopyLinkBtn').onclick=()=>{
   const url=location.href.split('?')[0]+'?room='+mp.room;
-  navigator.clipboard?.writeText(url).then(()=>{mpSetStatus(ui('🔗 已複製邀請連結！朋友點開即可直接加入。'));showToast(ui('已複製邀請連結。'));}).catch(()=>mpSetStatus(ui('邀請連結：')+url));
+  navigator.clipboard?.writeText(url).then(()=>{mpSetStatus(ui('已複製邀請連結！朋友點開即可直接加入。'));showToast(ui('已複製邀請連結。'));}).catch(()=>mpSetStatus(ui('邀請連結：')+url));
+};
+if($('mpSharePodiumBtn'))$('mpSharePodiumBtn').onclick=()=>{
+  const list=mpSortedPlayers();
+  const myIdx=list.findIndex(p=>p.id===mp.myId);
+  const me=list[myIdx];
+  const topLines=list.slice(0,3).map((p,i)=>'#'+(i+1)+' '+p.nick+' '+p.net.toFixed(1)+ui(' 字/分（')+p.accuracy.toFixed(1)+'%）').join(' · ');
+  const summary=me
+    ? ui('字速練習室多人對戰戰報（房號 ')+mp.room+ui('）：我在 ')+list.length+ui(' 人中拿下第 ')+(myIdx+1)+ui(' 名！正確字速 ')+me.net.toFixed(1)+ui(' 字／分、正確率 ')+me.accuracy.toFixed(1)+'%'+(topLines?'\n'+topLines:'')
+    : ui('字速練習室多人對戰戰報（房號 ')+mp.room+'）：'+topLines;
+  const shareUrl=location.protocol==='file:'?'':(PUBLIC_URL+(mp.room?'?room='+encodeURIComponent(mp.room):''));
+  shareContent(ui('字速練習室多人對戰戰報'),summary,shareUrl);
 };
 $('mpStartRaceBtn').onclick=mpHostLaunchRace;
 $('mpRematchBtn').onclick=mpHostLaunchRace;
@@ -1846,14 +1984,14 @@ applyUiPrefs();generateAutoDoc();reset();renderDocs();renderHistory();renderWeak
 <script>
 // Download the pristine artifact, never the running editor.
 (() => {
-  const APP_VERSION = 'v014';
+  const APP_VERSION = 'v015';
   const el=id=>document.getElementById(id);
   const help=el('appHelp'), button=el('update'), status=el('updateStatus'), link=el('download');
   const installedMode=navigator.standalone===true || matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches;
   let message='';
   function render(){
     const cn=document.documentElement.lang==='zh-CN';
-    help.setAttribute('aria-label',ui('使用說明'));
+    help.setAttribute('aria-label',ui('設定與說明'));
     el('appVersion').textContent=APP_VERSION;
     if(el('headerVersion'))el('headerVersion').textContent=APP_VERSION;
     const moreApps=el('moreApps');
@@ -1866,27 +2004,6 @@ applyUiPrefs();generateAutoDoc();reset();renderDocs();renderHistory();renderWeak
   }
   render();
   document.addEventListener('interfacechange',render);
-  const PUBLIC_URL='https://peterkuo.github.io/typing-test-zh/';
-  async function shareContent(title,text){
-    const copyText=text+'\n'+PUBLIC_URL;
-    if(navigator.share){
-      try{
-        await navigator.share({title,text,url:PUBLIC_URL});
-        return;
-      }catch(err){
-        if(err&&err.name==='AbortError')return;
-      }
-    }
-    try{
-      if(navigator.clipboard&&navigator.clipboard.writeText){
-        await navigator.clipboard.writeText(copyText);
-        showToast(ui('已複製分享連結與摘要。'));
-        tell(ui('已複製分享連結與摘要。'));
-        return;
-      }
-    }catch{}
-    window.prompt(ui('請複製以下分享內容：'),copyText);
-  }
   if(el('shareAppBtn'))el('shareAppBtn').onclick=()=>shareContent(
     ui('字速練習室｜中打測速（防背題版）'),
     ui('每次依詞頻即時組句，沒有固定題庫可背，來測測你的真實中文打字速度！')

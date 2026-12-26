@@ -72,6 +72,7 @@ async function custom(p){
   await p.click('#editBtn');
   assert.equal(await p.inputValue('#articleText'),'練習學習與測驗。測試私人文章。');
   await p.click('#cancelEditor');
+  if(!await p.isVisible('#exportBtn'))await p.click('#customPanel .adv-options summary');
   const exp=await save(p,()=>p.click('#exportBtn'),false);
   assert(exp.includes('私用MARK_578')&&exp.includes('練習學習與測驗'));
   return exp;
@@ -249,6 +250,12 @@ async function brokerOutage(b){
   await ctx.close();
   console.log('EMQX only, outage and two local players OK');
 }
+async function setLang(p,val){
+  const open=await p.evaluate(()=>document.getElementById('appGuide').open);
+  if(!open)await p.click('#appHelp');
+  await p.selectOption('#langSelect',val);
+  if(!open)await p.click('#closeGuide');
+}
 async function main(b){
   const ctx=await b.newContext({locale:'zh-TW',serviceWorkers:'block'});
   const p=await page(ctx);
@@ -256,7 +263,7 @@ async function main(b){
   console.log(b.version(),await p.title(),await p.innerText('#appVersion'));
   assert.equal(await p.innerText('#appVersion'),version);
   const orig=await p.innerText('#reference');
-  await p.selectOption('#langSelect','zh-CN');
+  await setLang(p,'zh-CN');
   assert.equal(await p.innerText('#reference'),orig);
   assert.equal(await p.innerText('#startBtn'),'开始测验');
   await testInput(p,'zh-CN');
@@ -266,7 +273,7 @@ async function main(b){
   assert.match(await p.innerText('#scriptHint'),/简体/);
   assert.match(await p.innerText('#reference'),/[们为们场这时长车会计备门应么问题习发]/);
   assert.match(await p.locator('#freqProfile option').first().textContent(),/jieba/);
-  await p.selectOption('#langSelect','zh-TW');
+  await setLang(p,'zh-TW');
   await testInput(p,'zh-TW');
   const exp=await custom(p);
   await save(p,()=>p.keyboard.press('Control+s'));
@@ -307,12 +314,12 @@ async function main(b){
   assert.equal(await p.title(),names['zh-TW']);
   await p.addInitScript(()=>Object.defineProperty(navigator,'languages',{value:['pl-PL','zh-CN']}));
   await p.reload();
-  await p.selectOption('#langSelect','auto');
+  await setLang(p,'auto');
   assert.equal(await p.title(),names.en);
   await p.reload();
   assert.equal(await p.title(),names.en);
   await p.goto(root+'?lang=zh-CN&keep=1');
-  await p.selectOption('#langSelect','auto');
+  await setLang(p,'auto');
   assert.equal(await p.title(),names.en);
   assert(p.url().endsWith('?keep=1'));
   console.log('18 names, preference, auto, history and isolation OK');
@@ -336,7 +343,7 @@ async function main(b){
   await checkLayout(f,true);await expectRow(f,3);
   await f.setViewportSize({width:1280,height:720});
   await f.click('#fsFinishBtn');
-  await f.selectOption('#langSelect','zh-TW');
+  await setLang(f,'zh-TW');
   await testInput(f,'zh-TW');
   await custom(f);
   await f.click('#appHelp');

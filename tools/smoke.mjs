@@ -75,15 +75,16 @@ async function runBrowserSmoke() {
       await page.goto(url, { waitUntil: 'networkidle' });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
       if (overflow) failures.push(`[${vp.name}] horizontal overflow`);
-      for (const sel of ['#startBtn', '#shareAppBtn', '#appHelp', '#mpOpenBtn']) {
+      for (const sel of ['#startBtn', '#shareAppBtn', '#appHelp', '#mpOpenBtn', '#typingOverlayBtn']) {
         if (!await page.isVisible(sel)) failures.push(`[${vp.name}] ${sel} not visible`);
       }
+      if (await page.isVisible('.live-bar')) failures.push(`[${vp.name}] .live-bar should be hidden in ready state`);
       if (vp.name === 'desktop') {
         await page.keyboard.press('Shift+?');
         await page.waitForFunction(() => document.getElementById('appGuide').open);
+        await page.click('[data-theme-btn="dark"]');
         await page.keyboard.press('Escape');
         await page.waitForFunction(() => !document.getElementById('appGuide').open);
-        await page.click('[data-theme-btn="dark"]');
         await page.reload({ waitUntil: 'networkidle' });
         const theme = await page.evaluate(() => document.body.dataset.theme);
         if (theme !== 'dark') failures.push(`[desktop] theme did not persist: ${theme}`);
