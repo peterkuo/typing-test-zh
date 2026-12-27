@@ -400,7 +400,7 @@ body { padding-top: calc(env(safe-area-inset-top,0px) + clamp(14px,3svh,32px)) }
 #updateStatus:not(:empty) { margin-top: 8px }
 #toast { position: fixed; inset: auto; margin: 0; border: 0; left: 50%; bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px)); transform: translate(-50%, 10px); z-index: 300; display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px; background: #182d35; color: #f1f7f4; font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px #00000038; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; max-width: calc(100vw - 32px); text-align: center }
 #toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto }
-#toast:not(.show):not(:popover-open) { visibility: hidden }
+#toast:not(:popover-open):not(.show) { display: none; }
 #toastUndoBtn { border: 1px solid currentColor; background: transparent; color: inherit; min-height: 32px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer }
 #toastUndoBtn:hover { opacity: .85; background: rgba(255,255,255,.14) }
 body[data-theme="eyecare"] #toast { background: #2d3a33; color: #fbf8ef }
@@ -2683,7 +2683,7 @@ applyUiPrefs();generateAutoDoc();reset();renderDocs();renderHistory();renderWeak
 
 // Download the pristine artifact, never the running editor.
 (() => {
-  const APP_VERSION = 'v015';
+  const APP_VERSION = 'v016';
   const el=id=>document.getElementById(id);
   const help=el('appHelp'), button=el('update'), status=el('updateStatus'), link=el('download');
   let message='';
