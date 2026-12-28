@@ -445,7 +445,7 @@ async function modes(b){
 }
 
 (async()=>{
- const b=await chromium.launch({channel:'msedge',headless:true});
+ const b=await chromium.launch({channel:'chrome',headless:true});
  try{
    await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
    root='http://127.0.0.1:'+server.address().port+'/';
