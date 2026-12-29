@@ -73,3 +73,6 @@
 - **離線同題代碼（Seeded PRNG）**：將 `Math.random()` 換成可選種子的 Mulberry32 PRNG，讓封閉內網環境也能輸入 6 碼題號考同一篇防背題文章。
 - **頒獎台戰報匯出**：在 `#mpPodiumModal` 加上一鍵複製文字戰報或下載 CSV 成績表。
 - **自訂 MQTT Broker**：若學校／企業內網封鎖公開 broker，只需替換 `MP_BROKERS` 陣列即可指向自架的 Mosquitto / EMQX WebSocket 節點。
+
+
+維護「中打對位與組字」前、送驗與交付前，先讀 [知識庫第一層](docs/KNOWLEDGE.md) 的 `keep-typing-test-zh` 及原決議。依 [驗收索引](tools/test-profile.json) 與前版獨立封存比對。缺件、衝突或改變真人取捨時，暫停相關自動改寫及放行，保留原始證據。 執行 `node --test tests/constitution.test.mjs`。指紋異動須核對前一份獨立封存與取代授權，不得為使測試通過而重建。

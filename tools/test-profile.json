@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "keyboard",
+  "checkedVersion": "v017",
+  "sources": [
+    {
+      "id": "keep-typing-test-zh",
+      "kind": "approved",
+      "source": "docs/KNOWLEDGE.md",
+      "section": "🎯 第一層：願景、憲法與真人原話（神聖不可動區）",
+      "scope": "中打對位與組字",
+      "reason": "核對原決議、例外與後續取代範圍，保留已定操作。",
+      "version": "v017"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "name": "中打對位與組字",
+      "sources": [
+        "keep-typing-test-zh"
+      ],
+      "environments": [
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": [
+            "keyboard",
+            "mouse"
+          ],
+          "hardware": [],
+          "orientation": "any",
+          "css": {
+            "min": [
+              1024,
+              640
+            ],
+            "sample": [
+              1280,
+              800
+            ],
+            "max": [
+              1920,
+              1080
+            ]
+          },
+          "dpr": [
+            1,
+            2
+          ],
+          "minimum": "核心內容不遮擋",
+          "fallback": "鍵盤可達主要操作",
+          "reason": "實體鍵盤輸入與閱讀"
+        },
+        {
+          "id": "mobile",
+          "level": "secondary",
+          "mobile": true,
+          "inputs": [
+            "touch",
+            "keyboard"
+          ],
+          "hardware": [],
+          "orientation": "any",
+          "css": {
+            "min": [
+              320,
+              320
+            ],
+            "sample": [
+              390,
+              844
+            ],
+            "max": [
+              1366,
+              1366
+            ]
+          },
+          "dpr": [
+            1,
+            2,
+            3
+          ],
+          "minimum": "說明與結果可讀",
+          "fallback": "不以觸控代判鍵盤速度",
+          "reason": "行動閱讀與外接鍵盤分驗"
+        }
+      ]
+    }
+  ]
+}
