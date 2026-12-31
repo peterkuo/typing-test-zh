@@ -891,6 +891,7 @@ SOFTWARE.
 </pre></details>
   </div>
   <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-verbatim>查看 TaiOne 的其他應用程式 ↗</a>
+  <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=typing-test-zh&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
 </dialog>
 <div id="toast" popover="manual" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastUndoBtn" hidden="">復原</button></div>
 <div id="errorBanner" role="alert" hidden=""><span>發生未預期的錯誤，已保護你的頁面。你可以重新載入或重設設定。</span><div class="row" style="gap:8px;margin:0"><button type="button" id="errReloadBtn">重新載入</button><button type="button" id="errResetBtn">重設設定</button><button type="button" id="errDismissBtn" aria-label="關閉">×</button></div></div>
@@ -2009,7 +2010,7 @@ applyUiPrefs();generateAutoDoc();reset();renderDocs();renderHistory();renderWeak
 <script>
 // Download the pristine artifact, never the running editor.
 (() => {
-  const APP_VERSION = 'v017';
+  const APP_VERSION = 'v018';
   const el=id=>document.getElementById(id);
   const help=el('appHelp'), button=el('update'), status=el('updateStatus'), link=el('download');
   const installedMode=navigator.standalone===true || matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches;
